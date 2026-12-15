@@ -157,6 +157,7 @@ nav.tabs a[aria-current=page]{color:var(--acc)}
 .ser{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}.ser h3{margin-bottom:2px}.ser .pb{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden;margin:10px 0 6px}.ser .pb i{display:block;height:100%;background:var(--acc)}
 .vols{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.vols button{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-weight:800}.vols .g{background:var(--acc);color:#1b1510;border-color:var(--acc)}.vols .l{background:var(--sec);color:#14201b;border-color:var(--sec)}.vols .w{border-style:dashed}.aw .yrs{color:var(--acc);font-weight:700;font-size:13px}
 .aw .pb{height:6px;border-radius:3px;background:var(--bg2);margin-top:8px;overflow:hidden}.aw .pb i{display:block;height:100%;background:var(--acc)}
+.cam{position:fixed;inset:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px calc(28px + env(safe-area-inset-bottom))}.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.camframe{position:absolute;left:50%;top:42%;width:min(80vw,340px);height:140px;transform:translate(-50%,-50%);border:3px solid var(--acc);border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.camframe i{position:absolute;left:8px;right:8px;top:50%;height:2px;background:#e0533d;opacity:.8;animation:camln 1.6s ease-in-out infinite alternate}@keyframes camln{from{transform:translateY(-50px)}to{transform:translateY(50px)}}.cam p{position:relative;color:#fff;text-align:center;font-weight:700;margin:0 0 14px;text-shadow:0 1px 4px #000}.cam .btn{position:relative}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
 .panel{background:var(--bg);width:100%;max-width:640px;max-height:94%;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px max(16px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-bottom))}
@@ -301,12 +302,13 @@ textarea.in{height:110px;padding:10px 12px;resize:vertical}
   <a href="#erfolge" data-v="erfolge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg>Erfolge</a>
 </div></nav>
 
+<div class="cam" id="isbnCam" hidden><video id="camVid" playsinline muted autoplay></video><div class="camframe"><i></i></div><p id="camTxt">Halte den Strichcode auf der Rückseite in den Rahmen.</p><button class="btn" id="camClose">Abbrechen</button></div>
 <div class="sheet" id="edit" role="dialog" aria-modal="true" aria-labelledby="edTitle"><div class="panel">
   <div class="top"><h2 id="edTitle">Buch hinzufügen</h2><button class="ibtn" data-close aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div id="lookupBox">
     <label for="lq">Suchen nach Titel, Autor:in oder ISBN</label>
     <div class="row" style="flex-wrap:nowrap"><input class="in" id="lq" type="search" placeholder="z. B. Der Zauberberg oder 9783596294312"><button class="btn p" id="lgo" style="flex:none">Suchen</button></div>
-    <div class="row" style="margin-top:10px"><label class="btn" for="f-scan" id="scanBtn" style="display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--ink)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>Per Foto erkennen</label><input type="file" id="f-scan" accept="image/*" capture="environment" hidden><span class="note" style="margin:0;flex:1">Fotografiere das Cover oder die Rückseite mit ISBN.</span></div>
+    <div class="row" style="margin-top:10px"><label class="btn" for="f-scan" id="scanBtn" style="display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--ink)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>Per Foto erkennen</label><input type="file" id="f-scan" accept="image/*" capture="environment" hidden><button class="btn" id="isbnBtn" hidden style="display:inline-flex;align-items:center;gap:8px;margin:0"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>ISBN scannen</button><span class="note" id="scanNote" style="margin:0;flex:1">Fotografiere das Cover oder die Rückseite mit ISBN.</span></div>
     <p class="note" id="lnote"></p>
     <div class="res" id="lres"></div>
   </div>
@@ -401,7 +403,7 @@ const DICT={
 'Fotografiere das Cover oder die Rückseite mit ISBN.':'Take a photo of the cover or the back with the ISBN.',
 'Dieses Buch stammt aus deiner Liste 2026. Sobald du speicherst, wandert es mit deinen Änderungen in deine eigenen Bücher.':'This book comes from your 2026 list. When you save, it moves into your own books with your changes.',
 'Titel':'Title','Autor:in':'Author','Erscheinungsjahr':'Year published','Seiten':'Pages','Reihe (optional)':'Series (optional)','Band':'Volume','Wunschliste':'Wishlist',
-'Wo steht das Buch?':'Where is this book?','SuB heißt „Stapel ungelesener Bücher“: alles, was du schon hast, aber noch nicht angefangen hast.':'TBR means “to be read”: everything you already own but haven’t started yet.','SuB = Stapel ungelesener Bücher: Du hast es, aber noch nicht angefangen.':'TBR = to be read: you own it but haven’t started it yet.','Format':'Format','Hörbuch':'Audiobook','Cover':'Cover','Foto wählen':'Choose photo','Entfernen':'Remove',
+'Wo steht das Buch?':'Where is this book?','ISBN scannen':'Scan ISBN','Abbrechen':'Cancel','Halte den Strichcode auf der Rückseite in den Rahmen.':'Hold the barcode on the back inside the frame.','Die Kamera ist nicht erlaubt. Erlaube sie in den Einstellungen deines Handys für den Browser und versuch es noch einmal.':'The camera is not allowed. Allow it for your browser in your phone settings and try again.','Die Kamera ließ sich nicht starten. Gib die ISBN einfach von Hand ein.':'The camera could not start. Just type in the ISBN.','Scanne den Strichcode (ISBN) auf der Rückseite.':'Scan the barcode (ISBN) on the back.','SuB heißt „Stapel ungelesener Bücher“: alles, was du schon hast, aber noch nicht angefangen hast.':'TBR means “to be read”: everything you already own but haven’t started yet.','SuB = Stapel ungelesener Bücher: Du hast es, aber noch nicht angefangen.':'TBR = to be read: you own it but haven’t started it yet.','Format':'Format','Hörbuch':'Audiobook','Cover':'Cover','Foto wählen':'Choose photo','Entfernen':'Remove',
 'Ein Foto vom Buch oder ein Screenshot reicht.':'A photo of the book or a screenshot is enough.','Gekauft am':'Bought on','Preis (€, optional)':'Price (€, optional)',
 'Angefangen':'Started','Beendet':'Finished','Bewertung':'Rating','Gedanken zum Buch':'Thoughts on the book','Löschen':'Delete','Speichern':'Save','Einstellungen':'Settings',
 'Dein Name':'Your name','Jahresziel (Bücher)':'Yearly goal (books)','Farbpalette':'Colour palette',
@@ -474,6 +476,8 @@ const DICT={
 const pl=(n,one,many)=>(+String(n).replace(/[.,]/g,'')===1?one:many);
 const dec=s=>String(s).replace(/(\d),(\d)/g,'$1.$2');
 const PAT=[
+[/^Übernommen\. Erkannt als Band (\S+) der Reihe „(.+)“\. Bitte kurz prüfen\.$/,(m,a,b)=>`Added. Recognised as volume ${a} of the series “${b}”. Please check.`],
+[/^Übernommen\. Gehört zur Reihe „(.+)“\. Trag die Bandnummer ein, wenn du sie weißt\.$/,(m,a)=>`Added. Part of the series “${a}”. Enter the volume number if you know it.`],
 [/^Willkommen zurück, (.+)$/,(m,a)=>`Welcome back, ${a}`],
 [/^Ziel um (\d+) Bücher übertroffen\. Großartig!$/,(m,a)=>`Goal beaten by ${a} books. Wonderful!`],
 [/^Du liegst (\d+) (?:Buch|Bücher) vor deinem Plan\.$/,(m,a)=>`You are ${a} ${pl(a,'book','books')} ahead of plan.`],
@@ -558,7 +562,7 @@ const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov',
 const MONL=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const FMT=EN?{print:'Print',ebook:'E-book',audio:'Audiobook'}:{print:'Print',ebook:'E-Book',audio:'Hörbuch'};
 /* ---------- about: change version and credits here ---------- */
-const APP={build:'dev-1.4.2',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
+const APP={build:'dev-1.5',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
 const CHANGES=[
  ['1.0','Dezember 2026',['Gemütliche Leseecke, die mit den Jahreszeiten wechselt','Jahresregal, Statistik und Auszeichnungen, auch als Bild zum Teilen','Wunschliste, Reihen, Buchsuche und Erkennung per Foto','Helle und dunkle Farben, auf Wunsch passend zur Jahreszeit','Deutsch und Englisch'],['A cozy reading nook that changes with the seasons','Year shelf, stats and awards, also as images to share','Wishlist, series, book search and photo recognition','Light and dark colours, optionally matching the season','German and English']]];
 const LS='readid.v1';
@@ -983,15 +987,27 @@ function shrink(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL
 /* ---------- lookup: Open Library where reachable, otherwise Claude ---------- */
 let found=[];
 async function olSearch(q){
-  const isbn=q.replace(/[^0-9X]/gi,'');const url=/^(97[89])?\d{9}[\dX]$/i.test(isbn)?`https://openlibrary.org/search.json?isbn=${isbn}&limit=6`:`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=6&fields=title,author_name,first_publish_year,number_of_pages_median,cover_i`;
+  const isbn=q.replace(/[^0-9X]/gi,'');const url=/^(97[89])?\d{9}[\dX]$/i.test(isbn)?`https://openlibrary.org/search.json?isbn=${isbn}&limit=6`:`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=6&fields=title,subtitle,author_name,first_publish_year,number_of_pages_median,cover_i`;
   const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
   const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw 0;const j=await r.json();
-  return(j.docs||[]).map(d=>({title:d.title,author:(d.author_name||[]).join(', '),year:d.first_publish_year||'',pages:d.number_of_pages_median||'',coverUrl:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:''}))}
+  const out=(j.docs||[]).map(d=>({title:d.title,author:(d.author_name||[]).join(', '),year:d.first_publish_year||'',pages:d.number_of_pages_median||'',coverUrl:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:'',...serOf(d.title,d.subtitle)}));
+  if(/^(97[89])?\d{9}[\dX]$/i.test(isbn)){try{const a2=new AbortController();setTimeout(()=>a2.abort(),4000);const e=await(await fetch(`https://openlibrary.org/isbn/${isbn}.json`,{signal:a2.signal})).json();
+    const sr=serOf(e.title,e.subtitle,e.series);const ed={title:e.title||'',author:'',year:'',pages:e.number_of_pages||'',coverUrl:e.covers&&e.covers[0]>0?`https://covers.openlibrary.org/b/id/${e.covers[0]}-M.jpg`:'',...sr};
+    if(out[0]){if(!out[0].series&&sr.series)Object.assign(out[0],sr);if(!out[0].pages&&ed.pages)out[0].pages=ed.pages}else if(ed.title)out.push(ed)}catch(_){}}
+  return out}
+/* recognise "volume n of a series" from series data or title patterns */
+function serOf(title,sub,series){title=String(title||'');sub=String(sub||'');
+  const own=[...new Set(all().map(x=>x.series).filter(Boolean))];
+  for(const sr of[].concat(series||[])){const m=String(sr).match(/^(.*?)[\s,;:(#-]*(?:Bd\.?|Band|Book|Buch|Vol\.?|Volume|Teil|Nr\.?|#)?\s*(\d{1,3})\)?\s*$/i);if(m&&m[1].trim())return{series:m[1].trim(),vol:+m[2]}}
+  let m=title.match(/^(.+?)\s+(?:Band|Bd\.|Teil|Book|Buch|Vol\.?)?\s*(\d{1,2})\s*[:–—-]\s*\S/i);if(m)return{series:m[1].trim(),vol:+m[2]};
+  m=(title+' '+sub).match(/\(([^()]*?)[,\s]*(?:(?:Band|Bd\.|Teil|Book|Buch|Vol\.?|#)\s*)?(\d{1,3})\)/i);if(m&&!/[A-Za-zÄÖÜäöüß]/.test(m[1])&&!/(?:Band|Bd|Teil|Book|Buch|Vol|#)/i.test(m[0]))m=null;if(m)return{series:m[1].trim()||(own.find(o=>title.toLowerCase().startsWith(o.toLowerCase()))||''),vol:+m[2]};
+  m=sub.match(/(?:^|\W)(?:Band|Bd\.|Teil|Book|Buch|Vol\.?)\s*(\d{1,3})\b/i);const o=own.find(x=>title.toLowerCase().startsWith(x.toLowerCase()));
+  if(m||o)return{series:o||(m?title.replace(/[.:,\s]+$/,''):''),vol:m?+m[1]:''};return{}}
 async function aiSearch(q){
   const sample=await window.claude?.use?.('sample');if(!sample)throw 0;
-  const v=await sample.json(`Du hilfst in einer Lese-App, ein Buch zu finden. Suchanfrage (Titel, Autor:in oder ISBN): "${q.replace(/"/g,"'")}". Gib bis zu 4 passende, real existierende Bücher als JSON-Array zurück, jedes Objekt mit: title (${tl('Titel der deutschen Ausgabe, falls es eine gibt','title of the English edition')}), author, year (Jahr der Erstveröffentlichung, Zahl), pages (ungefähre Seitenzahl der gängigen deutschen Ausgabe, Zahl). Wenn du dir bei einem Feld nicht sicher bist, setze null. Erfinde keine Bücher. Bei einer ISBN, die du nicht sicher kennst, gib ein leeres Array zurück.`,{modelTier:'quick'});
+  const v=await sample.json(`Du hilfst in einer Lese-App, ein Buch zu finden. Suchanfrage (Titel, Autor:in oder ISBN): "${q.replace(/"/g,"'")}". Gib bis zu 4 passende, real existierende Bücher als JSON-Array zurück, jedes Objekt mit: title (${tl('Titel der deutschen Ausgabe, falls es eine gibt','title of the English edition')}), author, year (Jahr der Erstveröffentlichung, Zahl), pages (ungefähre Seitenzahl der gängigen deutschen Ausgabe, Zahl), series (Name der Buchreihe, falls das Buch zu einer gehört, sonst null), vol (Nummer des Bandes in dieser Reihe, Zahl oder null). Wenn du dir bei einem Feld nicht sicher bist, setze null. Erfinde keine Bücher. Bei einer ISBN, die du nicht sicher kennst, gib ein leeres Array zurück.`,{modelTier:'quick'});
   const arr=Array.isArray(v)?v:(v&&Array.isArray(v.books)?v.books:[]);
-  return arr.filter(x=>x&&x.title).map(x=>({title:String(x.title),author:String(x.author||''),year:x.year?String(x.year):'',pages:x.pages||''}))}
+  return arr.filter(x=>x&&x.title).map(x=>({title:String(x.title),author:String(x.author||''),year:x.year?String(x.year):'',pages:x.pages||'',...(x.series?{series:String(x.series),vol:+x.vol||''}:serOf(x.title))}))}
 $('#lgo').onclick=doLookup;$('#lq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doLookup()}});
 async function doLookup(){
   const q=$('#lq').value.trim();if(!q)return;$('#lnote').textContent='Suche läuft …';$('#lres').innerHTML='';let src='Open Library';
@@ -999,11 +1015,33 @@ async function doLookup(){
   if(!found){$('#lnote').textContent='Die Suche ist hier gerade nicht erreichbar. Trag das Buch einfach von Hand ein.';return}
   if(!found.length){$('#lnote').textContent='Nichts gefunden. Probier es mit weniger Wörtern oder trag es von Hand ein.';return}
   $('#lnote').textContent=src==='Claude'?'Vorschläge von Claude. Bitte kurz prüfen, besonders Seitenzahl und Jahr.':'Ergebnisse von Open Library.';
-  $('#lres').innerHTML=found.map((r,i)=>`<button data-i="${i}">${r.coverUrl?`<img src="${esc(r.coverUrl)}" alt="" onerror="this.remove()">`:''}<span><b>${esc(r.title)}</b><br><span class="note">${esc(r.author)}${r.year?' · '+esc(r.year):''}${r.pages?' · '+esc(r.pages)+' S.':''}</span></span></button>`).join('')}
+  $('#lres').innerHTML=found.map((r,i)=>`<button data-i="${i}">${r.coverUrl?`<img src="${esc(r.coverUrl)}" alt="" onerror="this.remove()">`:''}<span><b>${esc(r.title)}</b><br><span class="note">${esc(r.author)}${r.year?' · '+esc(r.year):''}${r.pages?' · '+esc(r.pages)+' S.':''}${r.series?'<br>'+esc(r.series)+(r.vol?' · Bd. '+esc(r.vol):''):''}</span></span></button>`).join('')}
 $('#lres').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=found[+b.dataset.i];
   $('#f-title').value=r.title;$('#f-author').value=r.author;$('#f-year').value=r.year||'';$('#f-pages').value=r.pages||'';
-  $('#lres').innerHTML='';$('#lnote').textContent='Übernommen. Ergänze jetzt Format und Daten.';covPrev();
+  if(r.series){$('#f-series').value=r.series;$('#f-vol').value=r.vol||''}
+  $('#lres').innerHTML='';$('#lnote').textContent=r.series?(r.vol?`Übernommen. Erkannt als Band ${r.vol} der Reihe „${r.series}“. Bitte kurz prüfen.`:`Übernommen. Gehört zur Reihe „${r.series}“. Trag die Bandnummer ein, wenn du sie weißt.`):'Übernommen. Ergänze jetzt Format und Daten.';covPrev();
   if(r.coverUrl){try{const res=await fetch(r.coverUrl);if(res.ok){curCover=await shrink(await res.blob());covPrev()}}catch(_){}}};
+
+/* ---------- ISBN barcode scan ---------- */
+const SCAN_LIB='vendor/zxing.min.js';
+let camReader=null,camStream=null,camTimer=null,libP=null;
+const canScan=()=>!!navigator.mediaDevices?.getUserMedia&&(!!SCAN_LIB||'BarcodeDetector'in window);
+function loadLib(){return libP||(libP=new Promise((res,rej)=>{if(window.ZXing)return res();const sc=document.createElement('script');sc.src=SCAN_LIB;sc.onload=res;sc.onerror=()=>{libP=null;rej()};document.head.appendChild(sc)}))}
+function isbnOk(c){c=String(c).replace(/\D/g,'');if(c.length!==13||!/^97[89]/.test(c))return'';let t=0;for(let i=0;i<12;i++)t+=(+c[i])*(i%2?3:1);return(10-t%10)%10===+c[12]?c:''}
+function camStop(){clearInterval(camTimer);camTimer=null;try{camReader&&camReader.reset()}catch(_){}camReader=null;if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}const v=$('#camVid');v.srcObject=null;$('#isbnCam').hidden=true}
+function camHit(code){const c=isbnOk(code);if(!c)return false;camStop();if(navigator.vibrate)navigator.vibrate(60);$('#lq').value=c;doLookup();return true}
+async function camStart(){$('#isbnCam').hidden=false;$('#camTxt').textContent='Halte den Strichcode auf der Rückseite in den Rahmen.';const v=$('#camVid');
+  const cons={audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}};
+  try{
+    if(SCAN_LIB){await loadLib();const h=new Map();h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13]);
+      camReader=new ZXing.BrowserMultiFormatReader(h,250);
+      await camReader.decodeFromConstraints(cons,v,r=>{if(r)camHit(r.getText())})}
+    else{camStream=await navigator.mediaDevices.getUserMedia(cons);v.srcObject=camStream;await v.play();
+      const bd=new BarcodeDetector({formats:['ean_13']});
+      camTimer=setInterval(async()=>{if(v.readyState<2)return;try{const r=await bd.detect(v);for(const x of r)if(camHit(x.rawValue))break}catch(_){}},250)}
+  }catch(e){camStop();toast(e&&e.name==='NotAllowedError'?'Die Kamera ist nicht erlaubt. Erlaube sie in den Einstellungen deines Handys für den Browser und versuch es noch einmal.':'Die Kamera ließ sich nicht starten. Gib die ISBN einfach von Hand ein.')}}
+$('#isbnBtn').onclick=camStart;$('#camClose').onclick=camStop;
+if(canScan())$('#isbnBtn').hidden=false;
 
 /* ---------- photo recognition ---------- */
 function toJpeg(blob,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=rej;im.src=u})}
@@ -1232,7 +1270,7 @@ $('#s-imp').onclick=()=>{$('#s-txt').hidden=false;$('#s-txt').value='';$('#s-imp
 $('#s-impgo').onclick=async()=>{try{const o=JSON.parse($('#s-txt').value);if(!Array.isArray(o.books))throw 0;let n=0;for(const b of o.books){if(b&&b.id&&b.title&&!b.demo){await putBook({...b});n++}}if(o.settings){Object.assign(S.settings,o.settings);putSettings()}render();setUI();$('#s-txt').hidden=true;$('#s-impact').hidden=true;toast(n+' Bücher importiert.')}catch(_){toast('Das sieht nicht nach einer Eselsohr-Sicherung aus.')}};
 
 /* ---------- boot ---------- */
-if(!window.claude){const r=$('#scanBtn')?.closest('.row');if(r)r.hidden=true}
+if(!window.claude){$('#scanBtn').hidden=true;$('#scanNote').textContent='Scanne den Strichcode (ISBN) auf der Rückseite.';if(!canScan())$('#scanBtn').closest('.row').hidden=true}
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 route();render();
 (async()=>{
