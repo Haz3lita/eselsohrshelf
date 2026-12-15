@@ -49,4 +49,4 @@ Ideas or found a problem? Write to esel.und.ohr@gmail.com.
 ---
 
 Gemacht von / Made by Venita, mit Hilfe von / with help from Claude.
-Schriften / Fonts: Fraunces, Nunito (SIL Open Font License 1.1). Barcode: [ZXing](https://github.com/zxing-js/library) (MIT, see `vendor/zxing-LICENSE.txt`).
+Schriften / Fonts: Fraunces, Nunito (SIL Open Font License 1.1). Barcode: [ZXing](https://github.com/zxing-js/library) (Apache License 2.0, see `vendor/zxing-LICENSE.txt`).
