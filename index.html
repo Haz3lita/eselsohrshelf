@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eselsohr</title>
+<meta name="theme-color" content="#1f2a24">
+<meta name="description" content="Eselsohr: ein gemütlicher Buch-Tracker fürs Handy. Deine Bücher bleiben auf deinem Gerät.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/eselsohr-symbol.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eselsohr">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:dark;
+--bg:#1d2822;--bg2:#16201b;--card:#27352d;--card2:#304037;--line:#3d4f44;
+--ink:#f3eadb;--mute:#c2b9a8;--acc:#e0ad5e;--sec:#9cc3b4;--wood:#6b4430;--wood2:#4b2f21;--wall:#25362d;--rug:#7a3b35;--chair:#8a3f36}
+:root[data-pal=bordeaux]{--bg:#2a1a1f;--bg2:#1f1216;--card:#3a252b;--card2:#462e34;--line:#5a3c43;--ink:#f6e9e0;--mute:#cdb7ad;--acc:#ecc27a;--sec:#e79a9a;--wood:#7a5236;--wood2:#553724;--wall:#3e2128;--rug:#2f4a46;--chair:#2f5650}
+:root[data-pal=pflaume]{--bg:#251c2b;--bg2:#1b1420;--card:#33283a;--card2:#3e3146;--line:#54435d;--ink:#f4ebf2;--mute:#c9bccb;--acc:#f0a08e;--sec:#b9c98f;--wood:#5e4636;--wood2:#3f2e23;--wall:#34263c;--rug:#7d5a2f;--chair:#b0625a}
+:root[data-pal=huette]{--bg:#23211b;--bg2:#1a1813;--card:#312e26;--card2:#3c382e;--line:#524c3d;--ink:#f4efe2;--mute:#c7bfa9;--acc:#a9c98f;--sec:#e7b779;--wood:#6d5236;--wood2:#4a3724;--wall:#383325;--rug:#5a3e66;--chair:#6f7f4a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:24px;margin:0 0 12px}
+h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 110px max(16px,env(safe-area-inset-right))}
+header{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 0 10px}
+header h1{font-size:30px;flex:1}.ear-i{width:34px;height:34px;margin-left:8px;vertical-align:-4px;border-radius:9px}
+header h1 small{display:block;font:600 13px Nunito,sans-serif;color:var(--mute);letter-spacing:0}
+.ibtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.ibtn svg{width:22px;height:22px}
+select.yr{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-weight:700;font-size:16px}
+.hero{position:relative;overflow:hidden;background:var(--wall);margin:0 calc(-1 * max(16px,env(safe-area-inset-left))) 0;border-radius:0 0 26px 26px;box-shadow:0 14px 24px -14px rgba(0,0,0,.6)}
+@media(min-width:620px){.hero{margin:0;border-radius:26px}}
+.hero{height:calc(100vh - 168px - env(safe-area-inset-bottom) - env(safe-area-inset-top));height:calc(100svh - 168px - env(safe-area-inset-bottom) - env(safe-area-inset-top));min-height:320px;max-height:980px}
+.hero #scene,.hero #scene svg{width:100%;height:100%;display:block}
+.hero .qt{position:absolute;top:0;left:0;right:0;margin:0;padding:16px 20px 48px;color:#fbf3e6;text-shadow:0 1px 4px rgba(0,0,0,.6);background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.18) 60%,transparent)}.hero .qt span{color:#eadfcd}
+.hero .gline{position:absolute;left:12px;right:12px;bottom:12px;margin:0;background:rgba(22,16,12,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);border-radius:18px;color:#fbf3e6}.hero .gline .gb span{color:#eadfcd}.hero .gline .gb i{background:rgba(255,255,255,.15)}
+.hero+*{margin-top:16px}
+.qt{cursor:pointer;margin:14px 4px 16px;font-family:Fraunces,serif;font-size:clamp(17px,4.4vw,21px);line-height:1.3;color:var(--ink)}.qt.long{font-size:clamp(15px,3.8vw,18px)}.qt span{display:block;font:600 13px Nunito,sans-serif;color:var(--mute);margin-top:6px}
+.gline{display:flex;align-items:center;gap:12px;padding:14px 16px}.gline b{font:700 22px Fraunces,serif;color:var(--acc);white-space:nowrap}.gline .gb{flex:1;min-width:0}.gline .gb span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}.gline .gb i{display:block;height:8px;border-radius:5px;background:var(--bg2);overflow:hidden}.gline .gb i em{display:block;height:100%;background:var(--acc);border-radius:5px}
+.sp.yf{outline:2px solid #f3cf7a;outline-offset:1px;box-shadow:0 0 14px 3px rgba(255,213,138,.55),inset -4px 0 0 rgba(0,0,0,.18)}.sp .sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.55) 45%,transparent 60%);background-size:100% 300%;background-position:0 120%}.slot.yfs{position:relative}.slot.yfs::before,.slot.yfs::after{content:'✦';position:absolute;color:#ffe3a0;text-shadow:0 0 6px #ffd58a;font-size:14px;z-index:2;pointer-events:none}.slot.yfs::before{top:-12px;right:-6px}.slot.yfs::after{top:28%;left:-8px;font-size:10px}
+@media (prefers-reduced-motion:no-preference){.slot.yfs::before{animation:tw 2.2s ease-in-out infinite}.slot.yfs::after{animation:tw 2.2s ease-in-out -1.1s infinite}}
+@media (prefers-reduced-motion:no-preference){.sp.yf{animation:yfg 3s ease-in-out infinite alternate}.sp .sh{animation:yfs 4.5s ease-in-out infinite}}@keyframes yfg{from{box-shadow:0 0 8px 1px rgba(255,213,138,.35),inset -4px 0 0 rgba(0,0,0,.18)}to{box-shadow:0 0 20px 6px rgba(255,213,138,.7),inset -4px 0 0 rgba(0,0,0,.18)}}@keyframes yfs{0%,55%{background-position:0 120%}100%{background-position:0 -120%}}
+.pick{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}.pick button{flex:none;width:88px;border:0;background:none;color:var(--ink);font:600 12px/1.25 Nunito,sans-serif;text-align:center;scroll-snap-align:start;cursor:pointer;padding:0}.pick button .cov{margin:0 auto 6px}.pick small{display:block;color:var(--mute);font-weight:400}
+.hero svg{display:block;width:100%;height:auto}
+.hero .ov{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;align-items:flex-end;gap:12px}
+.hero .ov p{cursor:pointer;color:#fbf3e6;margin:0;font-family:Fraunces,serif;font-size:clamp(17px,4.2vw,22px);line-height:1.25;flex:1;text-shadow:0 1px 3px #000}
+.hero .ov p.long{font-size:clamp(15px,3.6vw,18px)}
+.hero .ov p span{display:block;font:600 13px Nunito,sans-serif;color:#eadfcd;margin-top:4px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:16px;padding:12px}
+.kpi b{display:block;font:700 clamp(22px,6.6vw,30px)/1.1 Fraunces,serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.a b{color:var(--acc)}
+.goal{display:flex;gap:16px;align-items:center}
+.ring{width:96px;height:96px;flex:none}
+.goal p{margin:2px 0;color:var(--mute)}
+.goal strong{color:var(--ink);font-size:18px}
+.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.rtabs .chip{height:36px;padding:0 12px;font-size:14px}.rtabs .chip small{font-weight:600;opacity:.65;margin-left:5px}.rtabs .chip[aria-pressed=true]{background:var(--acc);color:#1b1510;border-color:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chip{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);color:#1b1510;border-color:var(--acc)}
+.search{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);padding:0 14px;font-size:16px;margin-bottom:12px}
+.books{display:grid;gap:10px}
+.book{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:10px;border:0;text-align:left;width:100%;align-items:center}
+.cov{width:56px;height:84px;flex:none;position:relative;align-self:center}
+.cov .fc{position:absolute;inset:0;overflow:hidden}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.gen{display:flex;flex-direction:column;justify-content:space-between;padding:6px 5px 5px 8px;font-family:Fraunces,serif;font-size:9px;line-height:1.15;color:#f8efe0;height:100%}
+.gen span,.reading small{overflow-wrap:anywhere;hyphens:auto}
+.gen i{font-style:normal;font-family:Nunito,sans-serif;font-size:8px;opacity:.85}
+.big .gen{font-size:13px;padding:10px 8px 8px 12px}.big .gen i{font-size:11px}
+.cov.pr .fc{border-radius:3px 7px 7px 3px;box-shadow:2px 3px 8px rgba(0,0,0,.45)}
+.cov.pr .fc::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.15) 60%,rgba(0,0,0,.2))}
+.cov.pr::before{content:"";position:absolute;right:-3px;top:3px;bottom:3px;width:4px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(#efe6d2 0 1px,#c9bda6 1px 2px)}
+.cov.eb{border-radius:9px;background:linear-gradient(160deg,#3a3a3c,#151516);box-shadow:2px 3px 8px rgba(0,0,0,.45)}
+.cov.eb .fc{inset:4px 4px 12px;border-radius:2px;filter:saturate(.8)}
+.cov.eb::after{content:"";position:absolute;left:50%;bottom:4px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:#555}
+.big.eb .fc{inset:7px 7px 18px}.big.eb::after{bottom:7px;width:18px;margin-left:-9px}
+.cov.au{width:72px;height:72px}
+.book .cov:not(.au){margin-inline:8px}
+.cov.au .fc{border-radius:12px;box-shadow:2px 3px 8px rgba(0,0,0,.45)}
+.cov.au .gen{justify-content:center;text-align:center;padding:6px}
+.big.au{width:120px;height:120px}
+.cov .hp{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1b1510;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.cov .hp svg{width:16px;height:16px}
+.big .hp{width:38px;height:38px}.big .hp svg{width:22px;height:22px}
+.cov.big{width:96px;height:144px}.cov.big.au{width:120px;height:120px}
+.bi{flex:1}
+.bi b{display:block;font-family:Fraunces,serif;font-size:17px;line-height:1.2}
+.bi .au{color:var(--mute);font-size:14px}
+.bi .meta{font-size:13px;color:var(--mute);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:10px;background:var(--card2);color:var(--ink)}
+.tag.r{background:var(--acc);color:#1b1510}
+.tag.l{background:var(--sec);color:#14201b}
+.stars{color:var(--acc);letter-spacing:1px}
+.ytop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--acc);border-radius:16px;overflow:hidden;margin-bottom:10px}
+.ytop div{text-align:center;padding:10px 4px}.ytop div+div{border-left:2px solid var(--acc)}
+.ytop b{display:block;font:700 28px/1.1 Fraunces,serif;color:var(--acc)}.ytop span{font-size:14px;color:var(--mute)}
+.ymsg{text-align:center;color:var(--acc);font-weight:700;margin:6px 0 14px}
+.case{background:var(--bg2);border:10px solid var(--wood2);border-top-width:14px;border-radius:8px;padding-top:10px;box-shadow:inset 0 10px 18px rgba(0,0,0,.35)}
+.mlab{display:flex;justify-content:space-between;padding:0 14px;font-size:13px;color:var(--mute);font-weight:700}
+.mlab b{font-family:Fraunces,serif;color:var(--ink);font-size:15px}
+.shelf{display:flex;flex-wrap:wrap;row-gap:12px;column-gap:3px;padding:0 10px 12px;margin-bottom:12px;box-shadow:0 8px 10px -6px rgba(0,0,0,.5);background:repeating-linear-gradient(to bottom,transparent 0 172px,var(--wood) 172px 184px)}
+.slot{height:172px;display:flex;align-items:flex-end}
+.sp{position:relative;display:flex;justify-content:center;align-items:flex-start;-webkit-appearance:none;appearance:none;border:0;padding:8px 0 18px;border-radius:4px 4px 1px 1px;color:#f8efe0;font:600 13px/1.15 Fraunces,serif;text-align:start;overflow:hidden;box-shadow:inset -4px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.1)}
+.sp span{display:block;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:mixed;height:100%;max-height:100%;max-width:2.35em;overflow:hidden;overflow-wrap:anywhere}
+.sp::before,.sp::after{content:"";position:absolute;left:0;right:0;height:3px;background:rgba(255,255,255,.22)}.sp::before{top:5px}.sp::after{bottom:13px}
+.sp .fi{position:absolute;left:50%;bottom:2px;width:12px;height:12px;margin-left:-6px;writing-mode:horizontal-tb;color:rgba(255,248,232,.85)}
+.sp .rb{position:absolute;top:0;left:2px;width:7px;height:22px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.sp.demo{opacity:.92}
+.deco{width:64px;height:92px;display:block}
+.pause{align-self:center;font-size:13px;color:var(--mute);padding:0 8px;height:auto}
+.empty{text-align:center;padding:28px 12px;color:var(--mute)}
+.empty svg{width:120px;margin:0 auto 8px;display:block}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg2);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(8px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-bottom));z-index:5}
+nav.tabs div{display:flex;max-width:760px;width:100%;align-items:center}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);text-decoration:none;padding:6px 0;min-height:48px}
+nav.tabs a svg{width:24px;height:24px}
+nav.tabs a[aria-current=page]{color:var(--acc)}
+.fab{width:58px;height:58px;border-radius:50%;background:var(--acc);color:#1b1510;border:0;display:grid;place-items:center;margin:-26px 6px 0;box-shadow:0 6px 16px rgba(0,0,0,.45);flex:none}
+.fab svg{width:28px;height:28px}
+.view{display:none}.view.on{display:block}
+.months{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:170px;margin-top:8px}
+.mo{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;border:0;background:none;padding:0;border-radius:8px}
+.mo[aria-pressed=true]{background:var(--card2)}
+.mo .bars{display:flex;gap:2px;align-items:flex-end;height:140px;width:100%;justify-content:center}
+.mo .bars i{display:block;width:42%;max-width:12px;border-radius:4px 4px 0 0;min-height:2px}
+.mo .bars i.k{background:var(--sec)}.mo .bars i.g{background:var(--acc)}
+.mo span{font-size:12px;color:var(--mute);margin-top:4px;font-weight:700;height:20px;line-height:20px}
+.pace{position:absolute;left:0;right:0;border-top:2px dashed var(--sec);pointer-events:none}
+.dec{display:grid;grid-template-columns:4.2em minmax(0,1fr) 1.6em;gap:8px;align-items:center;margin:6px 0;font-size:14px}.dec i{display:block;height:14px;border-radius:7px;background:var(--acc);min-width:4px}.dec b{text-align:right}
+.fav{display:flex;gap:14px;align-items:center}.fav q{display:block;font-style:italic;color:var(--mute);margin-top:6px;font-size:15px}
+.leg{display:flex;gap:16px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:8px 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{background:var(--card2);border-radius:14px;padding:10px 12px}
+.fact b{display:block;font:700 20px/1.2 Fraunces,serif}
+.fact span{font-size:13px;color:var(--mute)}
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.aw{background:var(--card);border-radius:16px;padding:14px 12px;text-align:center}
+.aw svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+.aw b{display:block;font-family:Fraunces,serif;font-size:16px;line-height:1.2}
+.aw p{margin:4px 0 0;font-size:13px;color:var(--mute);line-height:1.35}
+.aw.lock{opacity:.55}
+.ser{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}.ser h3{margin-bottom:2px}.ser .pb{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden;margin:10px 0 6px}.ser .pb i{display:block;height:100%;background:var(--acc)}
+.vols{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.vols button{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-weight:800}.vols .g{background:var(--acc);color:#1b1510;border-color:var(--acc)}.vols .l{background:var(--sec);color:#14201b;border-color:var(--sec)}.vols .w{border-style:dashed}.aw .yrs{color:var(--acc);font-weight:700;font-size:13px}
+.aw .pb{height:6px;border-radius:3px;background:var(--bg2);margin-top:8px;overflow:hidden}.aw .pb i{display:block;height:100%;background:var(--acc)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:94%;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px max(16px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-bottom))}
+.panel .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.panel .top h2{flex:1;margin:0}
+label{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:12px 0 4px}
+.in{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:0 12px;font-size:16px}
+textarea.in{height:110px;padding:10px 12px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;height:44px;border:0;background:var(--bg2);font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#1b1510}
+.rate{display:flex;gap:4px}
+.rate button{width:44px;height:44px;border:0;background:none;padding:0;color:var(--line)}
+.rate button.on{color:var(--acc)}
+.rate svg{width:34px;height:34px}
+.btn{height:48px;border-radius:14px;border:0;padding:0 18px;font-weight:800;font-size:16px;background:var(--card2)}
+.btn.p{background:var(--acc);color:#1b1510}
+.btn.d{background:none;color:#f19b8f;border:1px solid #7b4741}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.acts .p{flex:1}
+.res{display:grid;gap:8px;margin-top:8px}
+.res button{display:flex;gap:10px;text-align:left;background:var(--card);border:0;border-radius:12px;padding:10px;align-items:center}
+.res button img{width:40px;height:60px;object-fit:cover;border-radius:3px}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.covrow{display:flex;gap:14px;align-items:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;z-index:20;display:none;gap:12px;align-items:center;max-width:92vw}
+.toast.on{display:flex}
+.toast button{background:none;border:0;color:var(--bg);text-decoration:underline;font-weight:800;min-height:36px}
+.cpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cpick label{margin:0;display:flex;flex-direction:column;gap:4px;font-size:13px}.cpick input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px}
+.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pal{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);text-align:left;font-weight:700}
+.pal[aria-pressed=true]{border-color:var(--acc)}
+.pal .sw{display:flex;gap:4px;margin-bottom:6px}.pal .sw i{width:22px;height:22px;border-radius:6px}
+.demo{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+.reading{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+.reading button{background:none;border:0;padding:0;text-align:left;width:110px;flex:none}
+.reading .cov{width:96px;height:144px}.reading .cov.au{width:96px;height:96px;margin-top:48px}
+.reading small{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.3}
+.mlist{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.mlist p{margin:4px 0;font-size:15px}
+.status{font-size:13px;color:var(--mute);text-align:center;margin:0 0 10px}
+.cham{fill:#5aa35c;stroke:#5aa35c}.cham path{stroke-linejoin:round}
+.bat{transform:translate(300px,30px)}.peek{transform:translateY(22px)}.bfly{transform:translate(260px,110px)}
+@media(prefers-reduced-motion:no-preference){
+.flame,.flame2,.tail,.wag,.ear,.steam,.cham,.eye,.blink,.glow,.snow circle,.rain line,.ember,.cflame{transform-box:fill-box}
+.flame{animation:fl 1.3s ease-in-out infinite alternate;transform-origin:50% 100%}.flame2{animation:fl 0.9s ease-in-out infinite alternate-reverse;transform-origin:50% 100%}
+@keyframes fl{0%{transform:scale(1,1)}50%{transform:scale(.95,1.1) skewX(2deg)}100%{transform:scale(1.04,.94) skewX(-2deg)}}
+.ember{animation:em 2.2s ease-in-out infinite alternate}@keyframes em{from{opacity:.25}to{opacity:.6}}
+.cflame{animation:fl .8s ease-in-out infinite alternate;transform-origin:50% 100%}
+.glow{animation:gl 5s ease-in-out infinite alternate}@keyframes gl{from{opacity:.85}to{opacity:1}}
+.rain line{animation:rn 1.1s linear infinite}@keyframes rn{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+.snow circle{animation:sn 7s linear infinite}@keyframes sn{from{transform:translateY(-60px)}to{transform:translateY(60px)}}
+.steam{animation:st 3s ease-in-out infinite}@keyframes st{0%{opacity:0;transform:translateY(4px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-8px)}}
+.tail{animation:tl 3s ease-in-out infinite;transform-origin:0 100%}@keyframes tl{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(-14deg)}}
+.wag{animation:wg .5s ease-in-out infinite alternate;transform-origin:0 100%}@keyframes wg{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.ear{animation:er 6s ease-in-out infinite;transform-origin:50% 0}@keyframes er{0%,90%,100%{transform:rotate(0)}95%{transform:rotate(12deg)}}
+.blink{animation:bl 5s infinite;transform-origin:50% 50%}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.twinkle{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}
+.leaf{animation:lf 6s linear infinite;transform-origin:50% 50%}@keyframes lf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(14px,100px) rotate(320deg)}}
+.bat{animation:bt 9s linear infinite}@keyframes bt{0%{transform:translate(250px,30px)}25%{transform:translate(330px,14px)}50%{transform:translate(380px,40px)}75%{transform:translate(300px,60px)}100%{transform:translate(250px,30px)}}
+.bat path{animation:fp .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fp{to{transform:scaleY(.4)}}
+.boat{animation:bo 14s ease-in-out infinite alternate}@keyframes bo{to{transform:translateX(50px)}}
+.rays{animation:ry 30s linear infinite;transform-box:view-box;transform-origin:0 0}@keyframes ry{to{transform:rotate(360deg)}}
+.swing{animation:sw 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.bird{animation:bd 12s linear infinite}@keyframes bd{from{transform:translateX(-70px)}to{transform:translateX(50px)}}
+.bfly{animation:bf 10s ease-in-out infinite}@keyframes bf{0%{transform:translate(280px,120px)}30%{transform:translate(250px,96px)}60%{transform:translate(200px,110px)}100%{transform:translate(280px,120px)}}
+.bfly path{animation:fp .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.sway{animation:sy 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes sy{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.step{animation:sp 5s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 100%}@keyframes sp{0%,70%,100%{transform:rotate(0)}80%,90%{transform:rotate(-18deg)}}
+.peek{transform:translateY(22px);animation:pk 9s ease-in-out infinite;transform-box:view-box}@keyframes pk{0%,55%,100%{transform:translateY(22px)}62%,78%{transform:translateY(0)}70%{transform:translateY(1px) rotate(0)}}
+.petal{animation-duration:9s}
+.cham{animation:ch 10s ease-in-out infinite alternate}@keyframes ch{0%{fill:#5aa35c;stroke:#5aa35c}35%{fill:#3f9a8c;stroke:#3f9a8c}70%{fill:#c9a23a;stroke:#c9a23a}100%{fill:#d86b4a;stroke:#d86b4a}}
+.eye{animation:ey 4s ease-in-out infinite}@keyframes ey{0%,100%{transform:translate(0,0)}30%{transform:translate(-1.5px,.5px)}60%{transform:translate(1.5px,-1px)}}
+}
+.about{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);text-align:center}.about h3{font-size:20px;margin:0 0 4px}.about p{margin:6px 0;color:var(--mute);font-size:14px;line-height:1.45}.about .ver{font-weight:700;color:var(--acc)}.about .acts{justify-content:center}.news{text-align:left;margin:12px 0 4px;background:var(--card2);border-radius:14px;padding:10px 14px}.news summary{cursor:pointer;font-weight:700;color:var(--ink)}.news div{margin-top:10px;font-size:14px}.news span{color:var(--mute)}.news ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
+[hidden]{display:none!important}
+
+:root[data-pal=l-fruehling]{color-scheme:light;--bg:#f5f0e6;--bg2:#ebe3d3;--card:#fffaf2;--card2:#f3ece0;--line:#e0d5c2;--ink:#3a2e2a;--mute:#7a6c62;--acc:#c95c79;--sec:#6f9a5a;--wood:#b08a62;--wood2:#8a6a48;--wall:#eadfcb;--rug:#9fc08a;--chair:#d9738f}
+:root[data-pal=l-sommer]{color-scheme:light;--bg:#eef5f4;--bg2:#dfecea;--card:#ffffff;--card2:#f1f7f6;--line:#cfe0dd;--ink:#213a40;--mute:#5d7479;--acc:#e09a2a;--sec:#3f8fa6;--wood:#c49a6c;--wood2:#9a7550;--wall:#d3e6e3;--rug:#e8c27a;--chair:#3f8fa6}
+:root[data-pal=l-herbst]{color-scheme:light;--bg:#f3ebdf;--bg2:#e7dbc9;--card:#fcf6ec;--card2:#f2e8d8;--line:#dfcfb8;--ink:#3b2a1e;--mute:#7d6957;--acc:#c0602f;--sec:#7d8a3a;--wood:#8a5a3a;--wood2:#66412a;--wall:#e6d3b8;--rug:#b5793a;--chair:#a64b2a}
+:root[data-pal=l-winter]{color-scheme:light;--bg:#eef1f4;--bg2:#e0e5eb;--card:#ffffff;--card2:#f2f5f8;--line:#d3dbe3;--ink:#1f2a36;--mute:#5e6b78;--acc:#5b84ad;--sec:#b5535a;--wood:#8c7a6a;--wood2:#6a5a4c;--wall:#dbe3eb;--rug:#b5535a;--chair:#4a6b8c}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Eselsohr<svg class="ear-i" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="eN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2240"/><stop offset="1" stop-color="#4a2e4a"/></linearGradient><radialGradient id="eG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".42"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#eN)"/><circle cx="50" cy="34" r="30" fill="url(#eG)"/><g fill="#fff"><circle cx="18" cy="16" r="1.1"/><circle cx="86" cy="50" r=".9"/><circle cx="24" cy="42" r=".8"/><path d="M82 16l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></g><g transform="translate(38 62) rotate(-14) scale(1)"><polygon points="0,2 -13,-18 -11,-34 -1,-50 9,-32 13,-14 10,2" fill="#e6dac4"/><polygon points="-13,-18 -11,-34 -1,-50 -2,-14" fill="#d3c4a6"/><polygon points="-6,-12 -4,-34 4,-30 5,-12" fill="#e9b4a8" opacity=".6"/></g><g transform="translate(62 61) rotate(12) scale(1)"><polygon points="0,2 -13,-18 -11,-34 9,-32 13,-14 10,2" fill="#f6efe2"/><polygon points="-13,-18 -11,-34 -2,-33 -3,-14" fill="#e6dac4"/><polygon points="-3,-14 -2,-33 9,-32 13,-14 10,2 0,2" fill="#efe6d4"/><polygon points="-6,-12 -4,-30 4,-29 5,-12" fill="#e9b4a8" opacity=".7"/><polygon points="-11,-34 9,-32 4,-18" fill="#e0ad5e"/><polygon points="-11,-34 4,-18 -2,-22" fill="#c08a3e"/></g><rect x="14" y="80" width="72" height="9" rx="2" fill="#8c3b32"/><rect x="18" y="71" width="64" height="9" rx="2" fill="#2f5d50"/><rect x="22" y="62" width="56" height="9" rx="2" fill="#c08a3e"/><path d="M78 62v4l-4-4z" fill="#f3eadb"/><path d="M14 83h72M18 74h64M22 65h56" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/></svg><small id="greet">Deine Leseecke</small></h1>
+  <select class="yr" id="year" aria-label="Jahr"></select>
+  <button class="ibtn" id="openSet" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<p class="status" id="status" hidden></p>
+
+<section class="view" id="v-start">
+  <div class="hero"><div id="scene"></div><p class="qt" id="quote"></p><div class="card gline" id="goalCard"></div></div>
+  <div class="card" id="readingCard"><h3 style="margin-bottom:10px">Gerade auf dem Lesesessel</h3><div class="reading" id="reading"></div></div>
+  <div class="card" id="lastAward"></div>
+</section>
+
+<section class="view" id="v-regal">
+  <h2 style="margin:0 0 10px">Dein Regal</h2>
+  <div class="rtabs" id="rtabs"></div>
+  <div class="card gline" id="regGoal" style="margin-bottom:14px"></div>
+  <div id="yshelf"></div>
+  <div id="rlist">
+  <input class="search" id="q" type="search" placeholder="Titel oder Autor:in suchen" aria-label="Regal durchsuchen">
+  <div class="card" id="wishBar" hidden><h3>Deine Wunschliste</h3><p class="note" style="margin:4px 0 10px">Perfekt für Weihnachten und Geburtstage: Schick sie an Familie und Freund:innen.</p><div class="acts" style="margin:0"><button class="btn p" id="wishShare">Wunschliste teilen</button></div><textarea class="in" id="wishTxt" hidden readonly style="margin-top:10px;height:160px"></textarea></div>
+  <div class="card" id="serBar" hidden><h3>Reihen</h3><p class="note" style="margin:4px 0 10px">Lege alle Bände einer Reihe auf einmal an und sieh, bei welchem Band du gerade bist.</p><div class="acts" style="margin:0"><button class="btn p" id="serNew">Reihe anlegen</button></div></div>
+  <p class="note" id="subNote" hidden style="margin:-4px 0 12px">SuB heißt „Stapel ungelesener Bücher“: alles, was du schon hast, aber noch nicht angefangen hast.</p>
+  <div class="books" id="list"></div>
+  </div>
+</section>
+
+<section class="view" id="v-statistik">
+  <h2 id="stTitle">Statistik</h2>
+  <div class="kpis" id="stKpis"></div>
+  <div class="card">
+    <h3>Gelesen pro Monat</h3>
+    <div class="leg" style="margin-top:6px"><span><i style="background:var(--acc)"></i>beendete Bücher</span><span id="paceLeg"><i style="background:none;border-top:2px dashed var(--sec);border-radius:0;height:0;vertical-align:4px"></i>Ziel-Tempo</span></div>
+    <p class="note" id="paceTxt"></p>
+    <div class="months" id="months"></div>
+    <div class="mlist" id="mlist"></div>
+  </div>
+  <div class="card" id="favCard"></div>
+  <div class="card"><h3>Zeitreise durch die Jahrzehnte</h3><p class="note" style="margin:2px 0 10px">Aus welchen Zeiten deine Bücher dieses Jahr stammen.</p><div id="decades"></div></div>
+  <div class="card"><h3>Formate</h3><div id="formats"></div></div>
+  <div class="card"><h3 style="margin-bottom:10px">Kleine Rekorde</h3><div class="facts" id="facts"></div></div>
+</section>
+
+<section class="view" id="v-erfolge">
+  <h2 id="awTitle">Auszeichnungen</h2>
+  <p class="note" style="margin:-6px 0 10px" id="awSum"></p>
+  <div class="acts" style="margin:0 0 14px"><button class="btn p" id="awShot">Auszeichnungen als Bild speichern</button></div>
+  <div class="awards" id="awards"></div>
+</section>
+</div>
+
+<nav class="tabs"><div>
+  <a href="#start" data-v="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>Leseecke</a>
+  <a href="#regal" data-v="regal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2.5 15.5-3.5 1z"/></svg>Regal</a>
+  <button class="fab" id="addBtn" aria-label="Buch hinzufügen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></button>
+  <a href="#statistik" data-v="statistik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Statistik</a>
+  <a href="#erfolge" data-v="erfolge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/></svg>Erfolge</a>
+</div></nav>
+
+<div class="sheet" id="edit" role="dialog" aria-modal="true" aria-labelledby="edTitle"><div class="panel">
+  <div class="top"><h2 id="edTitle">Buch hinzufügen</h2><button class="ibtn" data-close aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="lookupBox">
+    <label for="lq">Suchen nach Titel, Autor:in oder ISBN</label>
+    <div class="row" style="flex-wrap:nowrap"><input class="in" id="lq" type="search" placeholder="z. B. Der Zauberberg oder 9783596294312"><button class="btn p" id="lgo" style="flex:none">Suchen</button></div>
+    <div class="row" style="margin-top:10px"><label class="btn" for="f-scan" id="scanBtn" style="display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--ink)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>Per Foto erkennen</label><input type="file" id="f-scan" accept="image/*" capture="environment" hidden><span class="note" style="margin:0;flex:1">Fotografiere das Cover oder die Rückseite mit ISBN.</span></div>
+    <p class="note" id="lnote"></p>
+    <div class="res" id="lres"></div>
+  </div>
+  <p class="note" id="demoEdit" hidden>Dieses Buch stammt aus deiner Liste 2026. Sobald du speicherst, wandert es mit deinen Änderungen in deine eigenen Bücher.</p>
+  <label>Wo steht das Buch?</label>
+  <div class="seg" id="f-st"><button data-s="wunsch">Wunsch</button><button data-s="sub">SuB</button><button data-s="lese">Lese ich</button><button data-s="gelesen">Gelesen</button></div>
+  <p class="note" id="f-stnote" hidden style="margin:6px 0 0">SuB = Stapel ungelesener Bücher: Du hast es, aber noch nicht angefangen.</p>
+  <label for="f-title">Titel</label><input class="in" id="f-title" autocomplete="off">
+  <label for="f-author">Autor:in</label><input class="in" id="f-author" autocomplete="off">
+  <div class="grid2">
+    <div><label for="f-year">Erscheinungsjahr</label><input class="in" id="f-year" inputmode="numeric"></div>
+    <div><label for="f-pages">Seiten</label><input class="in" id="f-pages" inputmode="numeric"></div>
+  </div>
+  <div class="grid2">
+    <div><label for="f-series">Reihe (optional)</label><input class="in" id="f-series" list="seriesList" autocomplete="off" placeholder="z. B. Die Tribute von Panem"></div>
+    <div><label for="f-vol">Band</label><input class="in" id="f-vol" inputmode="numeric"></div>
+  </div><datalist id="seriesList"></datalist>
+  <label>Format</label>
+  <div class="seg" id="f-format"><button data-f="print">Print</button><button data-f="ebook">E-Book</button><button data-f="audio">Hörbuch</button></div>
+  <label>Cover</label>
+  <div class="covrow"><div id="f-cov"></div><div><label class="btn" for="f-file" style="display:inline-flex;align-items:center;margin:0;color:var(--ink)">Foto wählen</label><input type="file" id="f-file" accept="image/*" hidden><button class="btn" id="f-covdel" style="margin-left:6px">Entfernen</button><p class="note">Ein Foto vom Buch oder ein Screenshot reicht.</p></div></div>
+  <div class="grid2">
+    <div><label for="f-bought">Gekauft am</label><input class="in" type="date" id="f-bought"></div>
+    <div><label for="f-price">Preis (€, optional)</label><input class="in" id="f-price" inputmode="decimal"></div>
+    <div><label for="f-start">Angefangen</label><input class="in" type="date" id="f-start"></div>
+    <div><label for="f-end">Beendet</label><input class="in" type="date" id="f-end"></div>
+  </div>
+  <label>Bewertung</label>
+  <div class="rate" id="f-rate"></div>
+  <label for="f-notes">Gedanken zum Buch</label><textarea class="in" id="f-notes" placeholder="Was hat dich berührt, überrascht, geärgert?"></textarea>
+  <div class="acts"><button class="btn d" id="f-del">Löschen</button><button class="btn p" id="f-save">Speichern</button></div>
+</div></div>
+
+<div class="sheet" id="sets" role="dialog" aria-modal="true" aria-labelledby="setTitle"><div class="panel">
+  <div class="top"><h2 id="setTitle">Einstellungen</h2><button class="ibtn" data-close aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <label>Sprache</label><div class="seg" id="s-lang"><button data-l="de">Deutsch</button><button data-l="en">English</button></div>
+  <label for="s-name">Dein Name</label><input class="in" id="s-name" placeholder="optional">
+  <label for="s-goal">Jahresziel (Bücher)</label><input class="in" id="s-goal" inputmode="numeric">
+  <label>Farbpalette</label><div class="pals" id="s-pal"></div><p class="note" id="s-palnote"></p>
+  <div id="s-custom" hidden><p class="note">Sechs Farben als Hex-Code (#RRGGBB). Tippe auf ein Feld oder füge alle sechs auf einmal ein.</p><div class="cpick" id="s-cols"></div>
+  <input class="in" id="s-hex" placeholder="#1d2822, #27352d, #e0ad5e, #9cc3b4, #6b4430, #8a3f36" style="margin-top:8px"></div>
+  <label>Bild der Leseecke</label><div class="chips" id="s-motif" style="flex-wrap:wrap"></div><p class="note" id="s-motifnote"></p>
+  <label>Wer sitzt im Sessel?</label><div class="seg" id="s-pet"><button data-t="katze">Katze</button><button data-t="hund">Hund</button><button data-t="chamaeleon">Chamäleon</button><button data-t="keins">Niemand</button></div>
+  <div hidden>  <label>Deine Liste 2026</label><div class="seg" id="s-demo"><button data-d="1">Anzeigen</button><button data-d="0">Ausblenden</button></div><div class="acts" style="margin-top:8px"><button class="btn" id="s-take">In meine Bücher übernehmen</button></div><p class="note">Danach kannst du jedes Buch bearbeiten, bewerten und Gedanken ergänzen.</p></div>
+  <label>Sicherung</label>
+  <p class="note" id="s-where"></p>
+  <div class="acts" style="margin-top:8px"><button class="btn" id="s-copy">Daten kopieren</button><button class="btn" id="s-imp">Daten einfügen</button></div>
+  <textarea class="in" id="s-txt" hidden placeholder="Kopierte Daten hier einfügen"></textarea>
+  <div class="acts" id="s-impact" hidden><button class="btn p" id="s-impgo">Importieren</button></div>
+  <div class="about" id="about"></div>
+  <div class="acts"><button class="btn p" id="s-save">Fertig</button></div>
+</div></div>
+
+<div class="sheet" id="ser" role="dialog" aria-modal="true" aria-labelledby="serTitle"><div class="panel">
+  <div class="top"><h2 id="serTitle">Reihe anlegen</h2><button class="ibtn" data-close aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <label for="r-name">Name der Reihe</label><input class="in" id="r-name" placeholder="z. B. Das Lied von Eis und Feuer">
+  <label for="r-author">Autor:in</label><input class="in" id="r-author">
+  <div class="grid2"><div><label for="r-n">Anzahl Bände</label><input class="in" id="r-n" inputmode="numeric" value="3"></div><div><label for="r-from">Ab Band</label><input class="in" id="r-from" inputmode="numeric" value="1"></div></div>
+  <label>Format</label><div class="seg" id="r-format"><button data-f="print">Print</button><button data-f="ebook">E-Book</button><button data-f="audio">Hörbuch</button></div>
+  <label>Die Bände sind …</label><div class="seg" id="r-state"><button data-s="sub">schon gekauft</button><button data-s="wunsch">auf der Wunschliste</button></div>
+  <label for="r-titles">Titel der Bände (optional, einer pro Zeile)</label><textarea class="in" id="r-titles" placeholder="Leer lassen für „Reihe – Band 1, 2, 3 …“"></textarea>
+  <div class="acts" style="margin-top:8px"><button class="btn" id="r-ai" hidden>Bandtitel von Claude vorschlagen</button></div><p class="note" id="r-note"></p>
+  <div class="acts"><button class="btn p" id="r-go">Bände anlegen</button></div>
+</div></div>
+<div class="sheet" id="pic" role="dialog" aria-modal="true" aria-labelledby="picTitle"><div class="panel">
+  <div class="top"><h2 id="picTitle">Dein Lesejahr als Bild</h2><button class="ibtn" data-close aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="seg" id="picFmt" hidden style="margin-bottom:12px"><button data-f="feed">Beitrag 4:5</button><button data-f="story">Story 9:16</button></div>
+  <img id="picImg" alt="Jahresregal als Bild" style="width:100%;border-radius:12px;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto">
+  <p class="note" id="picNote">Tipp auf „Teilen“ und wähle „Bild sichern“, dann landet es in deinen Fotos. Von dort kannst du es auch direkt posten.</p>
+  <div class="acts"><button class="btn p" id="picShare" hidden>Teilen</button><button class="btn" id="picSave">Als Datei speichern</button></div>
+</div></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo" hidden>Rückgängig</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+/* ---------- language: German (default) or English, chosen per device ---------- */
+const LANG=(()=>{try{return localStorage.getItem('readid.lang')==='en'?'en':'de'}catch(_){return'de'}})(),EN=LANG==='en';
+const tl=(de,en)=>EN?en:de;
+const DICT={
+'Deine Leseecke':'Your reading nook','Gerade auf dem Lesesessel':'In the reading chair right now','Dein Regal':'Your shelf','Jahresregal':'Year shelf','Liste':'List',
+'Deine Wunschliste':'Your wishlist','Perfekt für Weihnachten und Geburtstage: Schick sie an Familie und Freund:innen.':'Perfect for Christmas and birthdays: send it to family and friends.',
+'Wunschliste teilen':'Share wishlist','Reihen':'Series','Lege alle Bände einer Reihe auf einmal an und sieh, bei welchem Band du gerade bist.':'Add every volume of a series at once and see which one you are on.',
+'Reihe anlegen':'Add a series','Statistik':'Stats','Gelesen pro Monat':'Read per month','beendete Bücher':'finished books','Ziel-Tempo':'Goal pace',
+'Zeitreise durch die Jahrzehnte':'Time travel through the decades','Aus welchen Zeiten deine Bücher dieses Jahr stammen.':'When this year’s books were first published.',
+'Formate':'Formats','Kleine Rekorde':'Little records','Auszeichnungen':'Awards','Auszeichnungen als Bild speichern':'Save awards as image','Leseecke':'Nook','Regal':'Shelf','Erfolge':'Awards',
+'Buch hinzufügen':'Add a book','Buch bearbeiten':'Edit book','Suchen nach Titel, Autor:in oder ISBN':'Search by title, author or ISBN','Suchen':'Search','Per Foto erkennen':'Recognise from photo',
+'Fotografiere das Cover oder die Rückseite mit ISBN.':'Take a photo of the cover or the back with the ISBN.',
+'Dieses Buch stammt aus deiner Liste 2026. Sobald du speicherst, wandert es mit deinen Änderungen in deine eigenen Bücher.':'This book comes from your 2026 list. When you save, it moves into your own books with your changes.',
+'Titel':'Title','Autor:in':'Author','Erscheinungsjahr':'Year published','Seiten':'Pages','Reihe (optional)':'Series (optional)','Band':'Volume','Wunschliste':'Wishlist',
+'Wo steht das Buch?':'Where is this book?','SuB heißt „Stapel ungelesener Bücher“: alles, was du schon hast, aber noch nicht angefangen hast.':'TBR means “to be read”: everything you already own but haven’t started yet.','SuB = Stapel ungelesener Bücher: Du hast es, aber noch nicht angefangen.':'TBR = to be read: you own it but haven’t started it yet.','Format':'Format','Hörbuch':'Audiobook','Cover':'Cover','Foto wählen':'Choose photo','Entfernen':'Remove',
+'Ein Foto vom Buch oder ein Screenshot reicht.':'A photo of the book or a screenshot is enough.','Gekauft am':'Bought on','Preis (€, optional)':'Price (€, optional)',
+'Angefangen':'Started','Beendet':'Finished','Bewertung':'Rating','Gedanken zum Buch':'Thoughts on the book','Löschen':'Delete','Speichern':'Save','Einstellungen':'Settings',
+'Dein Name':'Your name','Jahresziel (Bücher)':'Yearly goal (books)','Farbpalette':'Colour palette',
+'Sechs Farben als Hex-Code (#RRGGBB). Tippe auf ein Feld oder füge alle sechs auf einmal ein.':'Six colours as hex codes (#RRGGBB). Tap a field or paste all six at once.',
+'Bild der Leseecke':'Reading nook scene','Wer sitzt im Sessel?':'Who sits in the armchair?','Katze':'Cat','Hund':'Dog','Chamäleon':'Chameleon','Niemand':'Nobody',
+'Deine Liste 2026':'Your 2026 list','Anzeigen':'Show','Ausblenden':'Hide','In meine Bücher übernehmen':'Move into my books',
+'Danach kannst du jedes Buch bearbeiten, bewerten und Gedanken ergänzen.':'Then you can edit, rate and add thoughts to every book.',
+'Sicherung':'Backup','Daten kopieren':'Copy data','Daten einfügen':'Paste data','Importieren':'Import','Fertig':'Done','Sprache':'Language',
+'Name der Reihe':'Series name','Anzahl Bände':'Number of volumes','Ab Band':'From volume','Die Bände sind …':'The volumes are …','schon gekauft':'already bought','auf der Wunschliste':'on the wishlist',
+'Titel der Bände (optional, einer pro Zeile)':'Volume titles (optional, one per line)','Bandtitel von Claude vorschlagen':'Let Claude suggest volume titles','Bände anlegen':'Add volumes',
+'Dein Lesejahr als Bild':'Your reading year as an image','Beitrag 4:5':'Post 4:5','Story 9:16':'Story 9:16',
+'Tipp auf „Teilen“ und wähle „Bild sichern“, dann landet es in deinen Fotos. Von dort kannst du es auch direkt posten.':'Tap “Share” and choose “Save Image” to put it in your Photos. You can post it straight from there.',
+'Auf dem Handy kannst du das Bild lange drücken und „Zu Fotos hinzufügen“ wählen.':'On your phone, press and hold the image and choose “Add to Photos”.',
+'Teilen ist hier leider gesperrt. Drück das Bild lange und wähle „Zu Fotos hinzufügen“, oder speichere es als Datei.':'Sharing is blocked here. Press and hold the image and choose “Add to Photos”, or save it as a file.',
+'Teilen':'Share','Als Datei speichern':'Save as file','Rückgängig':'Undo','Jahr':'Year','Titel oder Autor:in suchen':'Search title or author','Regal durchsuchen':'Search your shelf','Schließen':'Close',
+'z. B. Der Zauberberg oder 9783596294312':'e.g. The Magic Mountain or 9780679772873','z. B. Die Tribute von Panem':'e.g. The Hunger Games','Was hat dich berührt, überrascht, geärgert?':'What moved, surprised or annoyed you?',
+'optional':'optional','Kopierte Daten hier einfügen':'Paste copied data here','z. B. Das Lied von Eis und Feuer':'e.g. A Song of Ice and Fire','Leer lassen für „Reihe – Band 1, 2, 3 …“':'Leave empty for “Series – Volume 1, 2, 3 …”',
+'Jahresregal als Bild':'Year shelf as image','Nächsten Band hinzufügen':'Add next volume',
+'Weihnachtliche Leseecke mit Kaminfeuer, Lichterkette und Adventskranz':'Christmas reading nook with a fire, fairy lights and an Advent wreath',
+'Leseecke an einem Winterabend mit Schneefall und Kerzenlicht':'Reading nook on a winter evening with snowfall and candlelight',
+'Österliche Leseecke mit Osterstrauch und Frühlingswiese':'Easter reading nook with an Easter tree and a spring meadow',
+'Leseecke im Frühling mit blühendem Baum vor dem Fenster':'Spring reading nook with a blossoming tree outside the window',
+'Sommerliche Leseecke mit Blick aufs Meer':'Summer reading nook with a view of the sea','Herbstliche Leseecke mit fallenden Blättern':'Autumn reading nook with falling leaves',
+'Halloween-Leseecke mit Kürbislaternen und Fledermäusen':'Halloween reading nook with jack-o’-lanterns and bats',
+'Ziel erreicht. Alles ab hier ist Zugabe!':'Goal reached. Everything from here is a bonus!','Du liegst genau im Plan.':'You are right on track.',
+'Das Jahr beginnt bald. Der Sessel ist schon warm.':'The year starts soon. The armchair is already warm.','Jahresziel erreicht.':'Yearly goal reached.','Ziel erreicht':'Goal reached',
+'Alle':'All','Lese ich':'Reading','SuB':'TBR','Gelesen':'Read','Wunsch':'Wish','Liste 2026':'List 2026','gelesen':'read','Lesetage':'reading days','Tage am Stück':'day streak',
+'neue Autor:innen':'new authors','Ø Sterne':'avg. stars','Gelesen:':'Read:','nichts':'nothing','Tippe auf einen Monat für Details.':'Tap a month for details.',
+'Trag beim Buch das Erscheinungsjahr ein, dann startet die Reise.':'Add the year a book was published and the journey begins.',
+'Ø pro Buch':'avg. per book','Seiten pro Lesetag':'pages per reading day','Sobald du ein Buch beendest, erscheinen hier deine Rekorde.':'Your records appear here once you finish a book.',
+'Nichts gefunden.':'Nothing found.','Noch keine Wünsche. Tippe auf das Plus und wähle „Wunsch“.':'No wishes yet. Tap the plus and choose “Wish”.',
+'Hier ist noch Platz im Regal. Tippe auf das Plus, um dein erstes Buch einzustellen.':'There is still room on the shelf. Tap the plus to add your first book.',
+'Speicher voll: bitte ältere Cover entfernen.':'Storage full: please remove some older covers.',
+'Deine Bücher werden in deinem privaten Bereich gespeichert und erscheinen auf jedem Gerät, auf dem du angemeldet bist. Niemand sonst kann sie sehen.':'Your books are saved in your private space and appear on every device where you are signed in. Nobody else can see them.',
+'Deine Bücher werden auf diesem Gerät gespeichert. Kopiere ab und zu eine Sicherung, damit nichts verloren geht.':'Your books are saved on this device. Copy a backup now and then so nothing gets lost.',
+'Bitte einen Titel eingeben.':'Please enter a title.','Das Enddatum liegt vor dem Start.':'The end date is before the start.','Ins Regal gestellt.':'Put on the shelf.','Gespeichert.':'Saved.',
+'Das Bild ließ sich nicht laden.':'The image could not be loaded.','Suche läuft …':'Searching …','Die Suche ist hier gerade nicht erreichbar. Trag das Buch einfach von Hand ein.':'Search is not available here right now. Just enter the book by hand.',
+'Nichts gefunden. Probier es mit weniger Wörtern oder trag es von Hand ein.':'Nothing found. Try fewer words or enter it by hand.',
+'Vorschläge von Claude. Bitte kurz prüfen, besonders Seitenzahl und Jahr.':'Suggestions from Claude. Please check them, especially pages and year.','Ergebnisse von Open Library.':'Results from Open Library.',
+'Übernommen. Ergänze jetzt Format und Daten.':'Done. Now add the format and dates.','Foto wird gelesen …':'Reading photo …',
+'Die Foto-Erkennung ist hier nicht verfügbar. Das Foto ist als Cover übernommen, Titel und Autor:in bitte von Hand eintragen.':'Photo recognition is not available here. The photo is used as the cover; please enter title and author by hand.',
+'Auf dem Foto war kein Titel zu erkennen. Probier es mit mehr Licht und dem Cover formatfüllend.':'No title could be read in the photo. Try more light and fill the frame with the cover.',
+'Du hast die Foto-Erkennung nicht erlaubt. Titel und Autor:in bitte von Hand eintragen.':'You did not allow photo recognition. Please enter title and author by hand.',
+'Das hat gerade nicht geklappt. Versuch es gleich noch einmal oder trag das Buch von Hand ein.':'That did not work just now. Try again in a moment or enter the book by hand.',
+'Jahresziel erreicht!':'Yearly goal reached!','Lesepause':'Reading break','Eselsohr · meine Leseecke':'Eselsohr · my reading nook','Ohne Titel':'Untitled',
+'Das Bild ließ sich nicht erstellen.':'The image could not be created.','Bild wird gemalt …':'Painting the picture …','Regal als Bild speichern':'Save shelf as image','Bild gespeichert.':'Image saved.',
+'Hier kann nicht gespeichert werden. Drück das Bild lange, um es zu sichern.':'Saving is not possible here. Press and hold the image to keep it.','Speichern hat nicht geklappt.':'Saving did not work.',
+'Deine Auszeichnungen als Bild':'Your awards as an image','Alle eingetragenen Bände gelesen. Gibt es mehr? Mit ＋ fügst du den nächsten Band hinzu.':'All listed volumes read. Are there more? Add the next one with ＋.',
+'Gold: gelesen · Grün: liest du gerade · gestrichelt: Wunschliste':'Gold: read · green: reading now · dashed: wishlist',
+'Noch keine Reihen. Lege eine an oder trag bei einem Buch die Reihe und den Band ein.':'No series yet. Add one, or enter the series and volume on a book.',
+'Bitte zuerst den Namen der Reihe eintragen.':'Please enter the series name first.','Claude sucht die Bände …':'Claude is looking up the volumes …',
+'Claude kennt diese Reihe nicht sicher. Trag die Titel bitte selbst ein.':'Claude does not know this series for sure. Please enter the titles yourself.',
+'Vorschlag übernommen. Bitte kurz prüfen.':'Suggestion added. Please check it.','Das hat gerade nicht geklappt. Trag die Titel bitte selbst ein.':'That did not work just now. Please enter the titles yourself.',
+'Bitte einen Namen eingeben.':'Please enter a name.','Deine Wunschliste ist noch leer.':'Your wishlist is still empty.','Wunschliste kopiert. Füge sie in eine Nachricht ein.':'Wishlist copied. Paste it into a message.',
+'Text markiert: bitte selbst kopieren.':'Text selected: please copy it yourself.','Dein liebstes Buch des Jahres':'Your favourite book of the year','Anders entscheiden':'Choose again',
+'Sobald du Bücher ausgelesen hast, darfst du hier dein liebstes Buch des Jahres wählen.':'Once you have finished some books, you can pick your favourite of the year here.',
+'Hier sind deine 5-Sterne-Bücher, die Eselsöhrchen der Monate. Tipp auf dein liebstes.':'Here are your 5-star books, the dog-ears of the months. Tap your favourite.',
+'Tipp auf das Buch, das dir am meisten bedeutet hat.':'Tap the book that meant the most to you.','Alle gelesenen Bücher zeigen':'Show all books read',
+'Ein neues Regal wartet auf dich. Das erste Buch kommt bestimmt bald.':'A new shelf is waiting for you. The first book is surely coming soon.',
+'Jedes beendete Buch bekommt einen Platz im Monat, in dem du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.':'Every finished book gets a place in the month you finished it. Height and width follow the page count, a bookmark ribbon marks 5-star books, and your dog-ear of the year shimmers gold. You choose it in Stats.',
+'Hintergrund':'Background','Karten':'Cards','Akzent':'Accent','Zweitfarbe':'Second colour','Holz':'Wood','Sessel':'Armchair','Bibliothek':'Library','Pflaume':'Plum','Waldhütte':'Forest cabin','Mit der Jahreszeit · hell':'With the season · light','Mit der Jahreszeit · dunkel':'With the season · dark','Frühlingsmorgen':'Spring morning','Sommertag':'Summer day','Herbstlicht':'Autumn light','Wintermorgen':'Winter morning','Eigene Farben':'Own colours',
+'Nach Kalender':'By calendar','Über Eselsohr':'About Eselsohr','Fehler melden':'Report a problem','Fehlerbericht teilen':'Share problem report','E-Mail schreiben':'Email us',
+'Eselsohr hat keine Werbung und kein Tracking. Deine Bücher gehören dir. Bei der Buchsuche geht nur dein Suchbegriff oder das Foto an die Suche hinaus.':'Eselsohr has no ads and no tracking. Your books belong to you. A book search only sends your search term or photo.',
+'Cover stammen aus deinen eigenen Fotos oder von Open Library. Die Zitate sind gemeinfrei.':'Covers come from your own photos or from Open Library. The quotes are in the public domain.',
+'Was ist neu':'What’s new','Die Liste ist schon übernommen.':'The list has already been moved.','Keine Hex-Codes gefunden.':'No hex codes found.','Farben übernommen.':'Colours applied.',
+'Sicherung kopiert. Füge sie z. B. in eine Notiz ein.':'Backup copied. Paste it into a note, for example.','Das sieht nicht nach einer Eselsohr-Sicherung aus.':'That does not look like an Eselsohr backup.',
+'Deine Bücher werden noch geladen …':'Your books are still loading …',
+'Das ist deine Leseliste 2026. Tipp ein Buch an, um es zu bewerten. Deine 5-Sterne-Bücher werden zu Eselsöhrchen des Monats.':'This is your 2026 reading list. Tap a book to rate it. Your 5-star books become dog-ears of the month.',
+'Lesejahr':'Reading year'};
+const pl=(n,one,many)=>(+String(n).replace(/[.,]/g,'')===1?one:many);
+const dec=s=>String(s).replace(/(\d),(\d)/g,'$1.$2');
+const PAT=[
+[/^Willkommen zurück, (.+)$/,(m,a)=>`Welcome back, ${a}`],
+[/^Ziel um (\d+) Bücher übertroffen\. Großartig!$/,(m,a)=>`Goal beaten by ${a} books. Wonderful!`],
+[/^Du liegst (\d+) (?:Buch|Bücher) vor deinem Plan\.$/,(m,a)=>`You are ${a} ${pl(a,'book','books')} ahead of plan.`],
+[/^Noch (\d+) bis zum Ziel\. Ein gemütlicher Abend hilft schon\.$/,(m,a)=>`${a} to go. A cozy evening will help.`],
+[/^Ziel um (\d+) (?:Buch|Bücher) übertroffen!$/,(m,a)=>`Goal beaten by ${a} ${pl(a,'book','books')}!`],
+[/^(\d+) fehlten zum Ziel\.$/,(m,a)=>`${a} short of the goal.`],
+[/^Bücher gelesen von deinem Jahresziel (\d+)$/,(m,a)=>`books read toward your ${a} goal`],
+[/^Jahresziel (\d+)$/,(m,a)=>`Yearly goal ${a}`],
+[/^seit (.+)$/,(m,a)=>`since ${a}`],
+[/^Nächste Auszeichnung: (.+)$/,(m,a)=>`Next award: ${a}`],
+[/^(.*) Stand: ([\d.,]+) von ([\d.,]+)\.$/,(m,a,b,c)=>`${a} Progress: ${b} of ${c}.`],
+[/^Alle (\d+) Auszeichnungen gesammelt!$/,(m,a)=>`All ${a} awards collected!`],
+[/^Nur (\d+)$/,(m,a)=>`Only ${a}`],
+[/^Gelesen (.+)$/,(m,a)=>`Read ${a}`],
+[/^(.+) · Bd\. (.+)$/,(m,a,b)=>`${a} · Vol. ${b}`],
+[/^Statistik (\d+)$/,(m,a)=>`Stats ${a}`],
+[/^(\S+): (\d+) gelesen$/,(m,a,b)=>`${a}: ${b} read`],
+[/^Für (\d+) Bücher brauchst du etwa ([\d,]+) pro Monat\.$/,(m,a,b)=>`For ${a} books you need about ${dec(b)} a month.`],
+[/^Ziel-Tempo: ([\d,]+) Bücher pro Monat\. (?:Du bist (gut dabei|durchgekommen): (\d+) statt ([\d,]+) erwartet\.|Bis (jetzt|Jahresende) wären ([\d,]+) im Plan, du hast (\d+)\.)(?: Aktuell liest du seit (\d+) Tagen am Stück\.)?$/,
+ (m,a,ok,n,ex,when,ex2,n2,run)=>`Goal pace: ${dec(a)} books a month. `+(ok?`${ok==='gut dabei'?'You are doing well':'You made it'}: ${n} instead of ${dec(ex)} expected.`:`${when==='jetzt'?'By now':'By the end of the year'} ${dec(ex2)} would be on plan, you have ${n2}.`)+(run?` You have read ${run} days in a row.`:'')],
+[/^([\d.,]+) Seiten(?:\. Eselsöhrchen des Monats: (.+))?$/,(m,a,b)=>`${a} pages`+(b?`. Dog-ears of the month: ${b}`:'')],
+[/^Stärkster Lesemonat: (\S+) mit (\d+) Büchern\. Tippe auf einen Monat für Details\.$/,(m,a,b)=>`Best reading month: ${a} with ${b} books. Tap a month for details.`],
+[/^(\d{4})er$/,(m,a)=>`${a}s`],
+[/^(\d+) Jahrzehnte? bereist, von den (\d{4})ern bis in die (\d{4})er\.$/,(m,a,b,c)=>`${a} ${pl(a,'decade','decades')} visited, from the ${b}s to the ${c}s.`],
+[/^dickstes Buch(?: · ([\d.,]+) S\.)?$/,(m,a)=>'thickest book'+(a?` · ${a} p.`:'')],
+[/^am schnellsten(?: · (\d+) Tage?)?$/,(m,a)=>'fastest'+(a?` · ${a} ${pl(a,'day','days')}`:'')],
+[/^(\d+) Tage?$/,(m,a)=>`${a} ${pl(a,'day','days')}`],
+[/^meistgelesen(?: · (\d+)×)?$/,(m,a)=>'most read'+(a?` · ${a}×`:'')],
+[/^ältestes Buch(?: · (\d+))?$/,(m,a)=>'oldest book'+(a?` · ${a}`:'')],
+[/^Auszeichnungen (\d+)$/,(m,a)=>`Awards ${a}`],
+[/^(\d+) von (\d+) in (\d+) gesammelt\. Jedes Jahr startet die Sammlung neu, frühere Jahre wählst du oben aus\.$/,(m,a,b,c)=>`${a} of ${b} collected in ${c}. The collection starts fresh every year; pick earlier years at the top.`],
+[/^(\d+)× verdient: (.+)$/,(m,a,b)=>`Earned ${a}×: ${b}`],
+[/^Verdient: (.+)$/,(m,a)=>`Earned: ${a}`],
+[/^(\d) von 5 Sternen$/,(m,a)=>`${a} of 5 stars`],
+[/^(\d) Sterne$/,(m,a)=>`${a} ${pl(a,'star','stars')}`],
+[/^Band (\S+): (.+)$/,(m,a,b)=>`Volume ${a}: ${b}`],
+[/^(.+), beendet am (.+)$/,(m,a,b)=>`${a}, finished on ${b}`],
+[/^Neue Auszeichnung: (.+)!$/,(m,a)=>`New award: ${a}!`],
+[/^„(.+)“ gelöscht\.$/,(m,a)=>`“${a}” deleted.`],
+[/^Erkannt: „(.+)“\. Bitte kurz prüfen, besonders Jahr und Seitenzahl\.$/,(m,a)=>`Recognised: “${a}”. Please check it, especially year and pages.`],
+[/^Band (\d+) auf die Wunschliste gesetzt\. Tippe ihn an, um den Titel einzutragen\.$/,(m,a)=>`Volume ${a} added to your wishlist. Tap it to enter the title.`],
+[/^(\d+) Bände von „(.+)“ angelegt\.$/,(m,a,b)=>`${a} volumes of “${b}” added.`],
+[/^Dein Eselsöhrchen (\d+) ist gewählt\.$/,(m,a)=>`Your dog-ear of ${a} is chosen.`],
+[/^Dein Eselsöhrchen (\d+)$/,(m,a)=>`Your dog-ear of ${a}`],
+[/^Welches war dein liebstes Buch (\d+)\?$/,(m,a)=>`Which was your favourite book of ${a}?`],
+[/^Text kopiert\. Füg ihn in eine E-Mail an (.+) ein\.$/,(m,a)=>`Text copied. Paste it into an email to ${a}.`],
+[/^Kopier den Text und schick ihn an (.+)\.$/,(m,a)=>`Copy the text and send it to ${a}.`],
+[/^(\d+) Bücher übernommen\. Viel Spaß beim Bewerten!$/,(m,a)=>`${a} books moved. Have fun rating them!`],
+[/^(\d+) Bücher importiert\.$/,(m,a)=>`${a} books imported.`],
+[/^Glückwunsch! Ziel (\d+) um (\d+) (?:Buch|Bücher) übertroffen\.$/,(m,a,b)=>`Congratulations! ${a} goal beaten by ${b} ${pl(b,'book','books')}.`],
+[/^Glückwunsch! Du hast dein Jahresziel (\d+) erreicht\.$/,(m,a)=>`Congratulations! You reached your ${a} goal.`],
+[/^Noch (\d+) (?:Buch|Bücher) bis zum Ziel\.$/,(m,a)=>`${a} more ${pl(a,'book','books')} to reach the goal.`],
+[/^Noch (\d+) bis zum Ziel$/,(m,a)=>`${a} to go`],
+[/^(\d+) (?:Buch|Bücher)$/,(m,a)=>`${a} ${pl(a,'book','books')}`],
+[/^(\d+) (?:Buch|Bücher) gelesen$/,(m,a)=>`${a} ${pl(a,'book','books')} read`],
+[/^Gerade zu sehen: (.+)\.$/,(m,a)=>`Showing now: ${a}.`],
+[/^Mit Liebe gemacht von (.+), mit Hilfe von Claude\.$/,(m,a)=>`Made with love by ${a}, with help from Claude.`],
+[/^(.+) · tippen für ein neues Zitat$/,(m,a)=>`${a} · tap for a new quote`],
+[/^Du liest gerade Band (\S+): (.+)$/,(m,a,b)=>`You are reading volume ${a}: ${b}`],
+[/^Als Nächstes: Band (\S+)( \(auf der Wunschliste\))?$/,(m,a,b)=>`Next up: volume ${a}`+(b?' (on your wishlist)':'')],
+[/^(\d+) von (\d+) gelesen\.$/,(m,a,b)=>`${a} of ${b} read.`],
+[/^Mein Lesejahr (\d+)$/,(m,a)=>`My reading year ${a}`],
+[/^Meine Auszeichnungen (\d+)$/,(m,a)=>`My awards ${a}`],
+[/^(\d+) von (\d+) gesammelt · (\d+) Bücher gelesen$/,(m,a,b,c)=>`${a} of ${b} collected · ${c} books read`],
+];
+function tr(s){if(!EN||s==null)return s;const str=String(s),t=str.trim();if(!t)return str;
+  let out=DICT[t];if(out==null){for(const[re,f]of PAT){const m=t.match(re);if(m){out=f(...m);break}}}
+  return out==null?str:str.replace(t,out)}
+const TRA=['placeholder','aria-label','title','alt'];
+function trNode(root){if(!EN)return;
+  if(root.nodeType===3){const v=tr(root.nodeValue);if(v!==root.nodeValue)root.nodeValue=v;return}
+  if(root.nodeType!==1||root.closest?.('[data-nt]')||root.tagName==='SCRIPT'||root.tagName==='STYLE'||root.tagName==='TEXTAREA')return;
+  TRA.forEach(a=>{if(root.hasAttribute(a)){const v=root.getAttribute(a),n=tr(v);if(n!==v)root.setAttribute(a,n)}});
+  const w=document.createTreeWalker(root,5);let n;while((n=w.nextNode())){if(n.nodeType===3){const p=n.parentNode;if(p&&(p.closest('[data-nt]')||p.tagName==='TEXTAREA'||p.tagName==='SCRIPT'||p.tagName==='STYLE'))continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+    else TRA.forEach(a=>{if(n.hasAttribute(a)){const v=n.getAttribute(a),x=tr(v);if(x!==v)n.setAttribute(a,x)}})}}
+if(EN){document.documentElement.lang='en';trNode(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target)}})
+   .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TRA})}
+
+const fmtD=s=>s?s.slice(8,10)+(EN?'/':'.')+s.slice(5,7)+(EN?'/':'.')+s.slice(0,4):'';
+const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const MONL=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const FMT=EN?{print:'Print',ebook:'E-book',audio:'Audiobook'}:{print:'Print',ebook:'E-Book',audio:'Hörbuch'};
+/* ---------- about: change version and credits here ---------- */
+const APP={build:'dev-1.4.2',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
+const CHANGES=[
+ ['1.0','Dezember 2026',['Gemütliche Leseecke, die mit den Jahreszeiten wechselt','Jahresregal, Statistik und Auszeichnungen, auch als Bild zum Teilen','Wunschliste, Reihen, Buchsuche und Erkennung per Foto','Helle und dunkle Farben, auf Wunsch passend zur Jahreszeit','Deutsch und Englisch'],['A cozy reading nook that changes with the seasons','Year shelf, stats and awards, also as images to share','Wishlist, series, book search and photo recognition','Light and dark colours, optionally matching the season','German and English']]];
+const LS='readid.v1';
+const star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+
+/* ---------- state ---------- */
+let S={books:{},settings:{name:'',goal:24,pal:'bibliothek',motif:'auto',cat:1,demo:0}};
+try{const raw=localStorage.getItem(LS);if(raw){const o=JSON.parse(raw);S.books=o.books||{};Object.assign(S.settings,o.settings||{})}}catch(e){}
+let db=null,col=null,cloud=false,localOnly=false;
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+
+/* ---------- demo data 2026 ---------- */
+const DEMO={};
+
+const petOf=()=>S.settings.pet||(S.settings.cat===0?'keins':'katze');
+const all=()=>{const b=Object.values(S.books);const g=S.settings.gone||[];return S.settings.demo?b.concat(Object.values(DEMO).filter(d=>!S.books[d.id]&&!g.includes(d.id))):b};
+const status=b=>b.end?'gelesen':b.start?'lese':b.wish&&!b.bought?'wunsch':'sub';
+
+/* ---------- quotes ---------- */
+const QDE=[['Ein Raum ohne Bücher ist wie ein Körper ohne Seele.','Cicero'],['Bücher sind nur dickere Briefe an Freunde.','Jean Paul'],['Ein Buch muss die Axt sein für das gefrorene Meer in uns.','Franz Kafka'],['Lesen ist für den Geist, was Gymnastik für den Körper ist.','Joseph Addison'],['Es gibt kein Vergnügen, das dem Lesen gleichkommt.','Jane Austen'],['Wer liest, lebt tausend Leben.','nach einem alten Sprichwort'],['Bücher lesen heißt wandern gehen in ferne Welten.','Jean Paul'],['Ein gutes Buch ist ein Garten, den man in der Tasche trägt.','arabisches Sprichwort'],['Man sollte alle Tage wenigstens ein kleines Lied hören, ein gutes Gedicht lesen.','Johann Wolfgang von Goethe'],['Die Lektüre guter Bücher ist ein Gespräch mit den edelsten Menschen vergangener Zeiten.','René Descartes'],['Bücher haben Ehrgefühl. Wenn man sie verleiht, kommen sie nicht mehr zurück.','Theodor Fontane'],['Wenn ich die Wahl habe, nehme ich das Buch.','Lewis Carroll, frei nach Alice']];
+const QEN=[['A room without books is like a body without a soul.','Cicero'],['Books are but longer letters to friends.','after Jean Paul'],['A book must be the axe for the frozen sea within us.','Franz Kafka'],['Reading is to the mind what exercise is to the body.','Joseph Addison'],['There is no enjoyment like reading!','Jane Austen'],['A reader lives a thousand lives before he dies.','George R. R. Martin, after an old saying'],['A book is a garden carried in the pocket.','Arabic proverb'],['I have always imagined that Paradise will be a kind of library.','Jorge Luis Borges'],['The reading of all good books is like a conversation with the finest minds of past centuries.','René Descartes'],['Books may well be the only true magic.','Alice Hoffman'],['What is the use of a book without pictures or conversations?','Lewis Carroll, Alice'],['Reading is dreaming with open eyes.','old saying'],['It is a great thing to start life with a small number of really good books which are your very own.','Arthur Conan Doyle'],['Books are the quietest and most constant of friends.','Charles W. Eliot'],['There is no frigate like a book to take us lands away.','Emily Dickinson'],['So many books, so little time.','Frank Zappa'],['The man who does not read has no advantage over the man who cannot read.','after Mark Twain']];
+const Q=EN?QEN:QDE;
+
+Q.push(['Lesen heißt, durch fremde Hand träumen.','Fernando Pessoa'],['Das Lesen ist ein großes Wunder.','Marie von Ebner-Eschenbach'],['Es ist mit Büchern wie mit Menschen: Wenige haben große Bedeutung für uns, die meisten verlieren sich in der Menge.','Voltaire'],['Ein Buch ist ein Spiegel: Wenn ein Affe hineinguckt, so kann kein Apostel heraussehen.','Georg Christoph Lichtenberg'],['Der Leser hat’s gut: Er kann sich seine Schriftsteller aussuchen.','Kurt Tucholsky']);
+let qi=-1;try{const last=+localStorage.getItem('readid.q');do{qi=Math.floor(Math.random()*Q.length)}while(Q.length>1&&qi===last);localStorage.setItem('readid.q',qi)}catch(_){qi=Math.floor(Math.random()*Q.length)}
+function showQuote(){const q=Q[qi];$('#quote').classList.toggle('long',q[0].length>70);$('#quote').innerHTML=`${tl('„','“')}${esc(q[0])}${tl('“','”')}<span>${esc(q[1])} · tippen für ein neues Zitat</span>`}
+$('#quote').addEventListener('click',()=>{qi=(qi+1+Math.floor(Math.random()*(Q.length-1)))%Q.length;try{localStorage.setItem('readid.q',qi)}catch(_){}showQuote()});
+/* ---------- scene ---------- */
+const SPINE=['#8c3b32','#2f5d50','#c08a3e','#4a4f7a','#7a5a8c','#a8643a','#3f6f86','#b8a37a','#5c7a3a','#93524f','#d1b07a','#365248'];
+const SEASONS=EN?{weihnachten:'Christmas',winter:'Winter',ostern:'Easter',fruehling:'Spring',sommer:'Summer',herbst:'Autumn',halloween:'Halloween'}:{weihnachten:'Weihnachten',winter:'Winter',ostern:'Ostern',fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',halloween:'Halloween'};
+const motifOf=()=>SEASONS[S.settings.motif]?S.settings.motif:'auto';
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return Date.UTC(y,mo-1,da)/864e5}
+function totensonntag(y){const d=new Date(Date.UTC(y,11,24));const adv4=Date.UTC(y,11,24)/864e5-((d.getUTCDay()+7)%7||7);return adv4-28}
+function seasonOf(dt){const y=dt.getFullYear(),mo=dt.getMonth()+1,day=dt.getDate(),n=Date.UTC(y,mo-1,day)/864e5,E=easter(y);
+  if((mo===1&&day===1)||n>totensonntag(y))return'weihnachten';
+  if(mo===10)return'halloween';
+  if(n>=E-7&&n<=E+1)return'ostern';
+  if(mo<=2)return'winter';if(mo<=5)return'fruehling';if(mo<=8)return'sommer';return'herbst'}
+let sceneKey='';
+function fitScene(){const el=$('#scene'),sv=el&&el.querySelector('svg');if(!sv)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+  const H=Math.max(270,400*h/w),E=H-270,t=Math.min(E*.62,E-0);sv.setAttribute('viewBox',`0 ${-t.toFixed(1)} 400 ${H.toFixed(1)}`);sv.setAttribute('preserveAspectRatio',H>270?'xMidYMid meet':'xMidYMid slice');const c=sv.querySelector('#ceil');if(c)c.setAttribute('transform',`translate(0 ${-t.toFixed(1)})`)}
+if(window.ResizeObserver)new ResizeObserver(fitScene).observe(document.getElementById('scene'));addEventListener('resize',fitScene);
+function scene(){
+  const st=S.settings,season=motifOf()==='auto'?seasonOf(new Date()):motifOf(),key=season+'|'+petOf();if(key===sceneKey)return;sceneKey=key;let spines='';let x=22;
+  for(let sh=0;sh<4;sh++){x=22;let i=sh*7;while(x<128){const w=7+((i*37)%7),h=34+((i*53)%14);spines+=`<rect x="${x}" y="${42+sh*52+(46-h)}" width="${w}" height="${h}" rx="1.5" fill="${SPINE[i%12]}"/><rect x="${x+1}" y="${42+sh*52+(46-h)+6}" width="${w-2}" height="2" fill="rgba(255,255,255,.25)"/>`;x+=w+1+((i%5)?0:6);i++}}
+  const kamin=`
+    <rect x="232" y="70" width="128" height="118" fill="var(--wood2)"/><rect x="224" y="58" width="144" height="16" rx="3" fill="var(--wood)"/>
+    <path d="M250 188v-76a46 34 0 0 1 92 0v76z" fill="#140c08"/>
+    <g class="flame"><path d="M296 186c-26 0-30-22-14-40 2 12 8 14 10 4 4-14-4-22 6-34 4 16 18 22 20 40 2 18-6 30-22 30z" fill="#f08a2a"/></g><g class="flame2"><path d="M296 186c-12 0-16-12-8-22 2 6 6 6 8-2 6 8 14 12 12 18-2 4-6 6-12 6z" fill="#ffd36b"/></g><ellipse class="ember" cx="296" cy="184" rx="44" ry="10" fill="#ff9a3c"/>
+    <rect x="262" y="180" width="68" height="8" rx="3" fill="#5a3826"/>`;
+  const SKY={night:['#1b2b44','#2c3f5e'],day:['#8fc6e6','#e3f1f6'],dusk:['#5a4a78','#e59a5c']};
+  const win=(sky,inner,sill)=>`<rect x="236" y="34" width="120" height="122" rx="4" fill="var(--wood)"/>
+    <rect x="244" y="42" width="104" height="106" fill="url(#sky)"/><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[sky][0]}"/><stop offset="1" stop-color="${SKY[sky][1]}"/></linearGradient>
+    <g clip-path="url(#wclip)">${inner}</g>
+    <rect x="294" y="42" width="4" height="106" fill="var(--wood)"/><rect x="244" y="93" width="104" height="4" fill="var(--wood)"/>
+    <rect x="230" y="152" width="132" height="8" rx="2" fill="var(--wood2)"/>${sill||''}`;
+  const flakes=n=>'<g class="snow">'+[...Array(n)].map((_,i)=>`<circle cx="${248+(i*29)%98}" cy="${50+(i*41)%86}" r="${1+(i%3)*.6}" fill="#fff" style="animation-delay:-${(i*0.7)%7}s;animation-duration:${5+(i%4)}s"/>`).join('')+'</g>';
+  const lights=(x0,x1,y)=>{let o=`<path d="M${x0} ${y}Q${(x0+x1)/2} ${y+14} ${x1} ${y}" stroke="#2f5d50" stroke-width="4" fill="none"/>`;const C=['#f2c94c','#d9534f','#7fc6e8','#f2c94c','#e58fa6'];for(let i=1;i<10;i++){const t=i/10,x=x0+(x1-x0)*t,yy=y+28*t*(1-t)*1;o+=`<circle class="twinkle" cx="${x}" cy="${yy+2}" r="2.4" fill="${C[i%5]}" style="animation-delay:-${i*.37}s"/>`}return o};
+  const tea=`<path d="M306 160h14v12a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="#efe6d2"/><path d="M320 163a4 4 0 0 1 0 8" stroke="#efe6d2" stroke-width="2" fill="none"/><path class="steam" d="M310 156q2-6 0-10" stroke="#efe6d2" stroke-width="1.2" fill="none"/><path class="steam" style="animation-delay:-1.4s" d="M315 156q2-6 0-10" stroke="#efe6d2" stroke-width="1.2" fill="none"/>`;
+  const pumpkin=(x,y,k,face)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="-7" cy="0" rx="8" ry="9" fill="#d8782f"/><ellipse cx="7" cy="0" rx="8" ry="9" fill="#d8782f"/><ellipse cx="0" cy="0" rx="7" ry="10" fill="#e88a3a"/><path d="M0-9q0-5 4-6" stroke="#5c7a3a" stroke-width="2" fill="none"/>${face?'<path class="twinkle" d="M-6-3l3-3 3 3zM1-3l3-3 3 3zM-7 3q7 6 14 0l-3 1-2-2-2 2-2-2-2 2z" fill="#ffd36b"/>':''}</g>`;
+  const bat=(d)=>`<g class="bat" style="animation-delay:${d}s"><path d="M0 0q-6-6-12-2 4 0 4 4 2-2 4 0 2-3 4-2zM0 0q6-6 12-2-4 0-4 4-2-2-4 0-2-3-4-2z" fill="#151018"/></g>`;
+  const sun=`<g transform="translate(324 64)"><g class="rays" stroke="#f6d36b" stroke-width="2">${[...Array(8)].map((_,i)=>`<line x1="0" y1="-15" x2="0" y2="-20" transform="rotate(${i*45})"/>`).join('')}</g><circle r="11" fill="#f6d36b"/></g>`;
+  const hills=c=>`<path d="M244 130q26-16 52-6t52-8v32H244z" fill="${c}"/>`;
+  const advN=(()=>{const d=new Date(),n=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5,a1=totensonntag(d.getFullYear())+7;return n<a1?(d.getMonth()===0?4:0):Math.min(4,Math.floor((n-a1)/7)+1)})();
+  const pedestal=`<rect x="344" y="222" width="40" height="7" rx="1" fill="#2f5d50"/><rect x="347" y="215" width="35" height="7" rx="1" fill="#8c3b32"/>`;
+  const fcand=(x,y,h,lit)=>`<rect x="${x-3}" y="${y-h}" width="6" height="${h}" rx="1" fill="#b5352e"/><rect x="${x-3}" y="${y-h}" width="2" height="${h}" fill="rgba(255,255,255,.25)"/>${lit?`<path class="cflame" d="M${x} ${y-h}q-3-4 0-8 3 4 0 8z" fill="#ffcf6b"/><circle class="glow" cx="${x}" cy="${y-h-4}" r="12" fill="url(#glow)"/>`:`<path d="M${x} ${y-h}v-3" stroke="#2a2320" stroke-width="1"/>`}`;
+  const wreath=pedestal+`<ellipse cx="364" cy="213" rx="19" ry="6" fill="#2f5d50"/><ellipse cx="364" cy="211" rx="19" ry="5" fill="#3f6f4f"/>${[[350,211],[357,208],[371,208],[378,211],[364,215],[354,214],[374,214]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?1.6:1.3}" fill="${i%3?'#d9534f':'#6f9a6a'}"/>`).join('')}`+[[352,211],[360,208],[368,208],[376,211]].map(([x,y],i)=>fcand(x,y,13,i<advN)).join('');
+  const bigCandle=`<ellipse cx="364" cy="232" rx="13" ry="3" fill="#8a6a3a"/><rect x="356" y="200" width="16" height="31" rx="2" fill="#efe6d2"/><rect x="356" y="200" width="5" height="31" fill="rgba(255,255,255,.35)"/><path d="M356 202q8 3 16 0" stroke="#d9ccb0" stroke-width="1.5" fill="none"/><path d="M364 200v-3" stroke="#2a2320" stroke-width="1.2"/><circle class="glow" cx="364" cy="192" r="26" fill="url(#glow)"/><path class="cflame" d="M364 198q-5-6 0-13 5 7 0 13z" fill="#ffcf6b"/><path class="cflame" d="M364 197q-2-3 0-6 2 3 0 6z" fill="#fff4cf"/>`;
+  const SC={
+   weihnachten:{right:kamin+lights(226,366,72)+`<path d="M258 74h10v16l-3 6h-9q-2-4 2-6z" fill="#b5352e"/><path d="M258 74h10v4h-10z" fill="#f3eadb"/><path d="M322 74h10v16l-3 6h-9q-2-4 2-6z" fill="#2f5d50"/><path d="M322 74h10v4h-10z" fill="#f3eadb"/><rect x="290" y="40" width="12" height="18" rx="2" fill="#efe6d2"/><path class="cflame" d="M296 40q-4-5 0-10 4 5 0 10z" fill="#ffcf6b"/>`,
+     top:`<g transform="translate(110 0)"><path d="M12 2l10 22H2z" fill="#2f5d50"/><circle class="twinkle" cx="10" cy="14" r="1.6" fill="#f2c94c"/><circle class="twinkle" style="animation-delay:-.6s" cx="15" cy="19" r="1.6" fill="#d9534f"/><circle cx="12" cy="2" r="2.5" fill="#f2c94c"/></g>`,table:tea,floor:wreath,label:'Weihnachtliche Leseecke mit Kaminfeuer, Lichterkette und Adventskranz'},
+   winter:{right:win('night',`<circle cx="322" cy="66" r="12" fill="#f4e6b8"/>${flakes(24)}<path d="M244 136q30-14 52-4t52-6v22H244z" fill="#e6eef5"/>`,'<path d="M232 152q30-6 60 0t66 0v-4H232z" fill="#e6eef5"/>'),
+     chair:`<defs><pattern id="plaid" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#d9c9a3"/><rect width="12" height="3" y="4" fill="#8c3b32" opacity=".75"/><rect width="3" height="12" x="4" fill="#8c3b32" opacity=".55"/><rect width="12" height="1" y="10" fill="#2f5d50" opacity=".6"/></pattern></defs>
+<path d="M231 176C236 164 262 160 272 170C275 178 276 196 275 214Q270 219 265 214Q260 219 255 214Q250 219 245 214Q240 219 234 214C232 200 230 186 231 176Z" fill="url(#plaid)"/>
+<path d="M231 176C236 164 262 160 272 170C266 168 246 168 236 178Z" fill="rgba(255,255,255,.18)"/>
+<path d="M266 168C272 176 273 196 271 214" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/>
+<path d="M236 216v5M241 217v5M246 216v5M251 217v5M256 216v5M261 217v5M266 216v5M271 216v5" stroke="#d9c9a3" stroke-width="1.4" stroke-linecap="round"/>`,table:tea,floor:bigCandle,label:'Leseecke an einem Winterabend mit Schneefall und Kerzenlicht'},
+   ostern:{right:win('day',sun+`<g class="peek"><ellipse cx="324" cy="124" rx="3.4" ry="11" transform="rotate(-10 324 124)" fill="#e8dccb"/><ellipse cx="324" cy="125" rx="1.5" ry="8" transform="rotate(-10 324 125)" fill="#eab0b0"/><ellipse cx="334" cy="124" rx="3.4" ry="11" transform="rotate(12 334 124)" fill="#e8dccb"/><ellipse cx="334" cy="125" rx="1.5" ry="8" transform="rotate(12 334 125)" fill="#eab0b0"/></g>`+hills('#8fbf6a')+[0,1,2,3,4].map(i=>`<circle cx="${256+i*20}" cy="${138-(i%2)*4}" r="3" fill="${['#f2c94c','#e58fa6','#fff'][i%3]}"/>`).join('')),
+     top:`<g transform="translate(96 4)"><ellipse cx="12" cy="16" rx="9" ry="7" fill="#e8dccb"/><circle cx="5" cy="10" r="5" fill="#e8dccb"/><ellipse class="ear" cx="2" cy="1" rx="2" ry="6" fill="#e8dccb"/><ellipse cx="6" cy="0" rx="2" ry="6" fill="#e8dccb"/><circle cx="21" cy="17" r="2.5" fill="#fff"/></g>`,
+     table:`<path d="M306 176h14l-2-14h-10z" fill="#7fa8c9"/><path d="M313 162l-10-20M313 162l2-24M313 162l12-18" stroke="#6b4430" stroke-width="1.5" fill="none"/>${[[304,146,'#e58fa6'],[315,142,'#f2c94c'],[323,148,'#7fc6e8'],[308,154,'#9fc08a']].map(([x,y,c],i)=>`<ellipse class="swing" style="animation-delay:-${i*.5}s" cx="${x}" cy="${y}" rx="3" ry="4" fill="${c}"/>`).join('')}`,label:'Österliche Leseecke mit Osterstrauch und Frühlingswiese'},
+   fruehling:{right:win('day',sun+hills('#9fc08a')+`<g transform="translate(320 124) scale(1.15)"><path d="M0 0v-16M0-10l-6-6M0-12l5-5" stroke="#6b4430" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-8" cy="-20" r="7" fill="#e9a3bb"/><circle cx="7" cy="-21" r="7" fill="#e9a3bb"/><circle cx="0" cy="-27" r="8" fill="#f4bfd0"/><circle cx="-4" cy="-19" r="6" fill="#f4bfd0"/><circle cx="5" cy="-17" r="5" fill="#f7cfdc"/><circle cx="-2" cy="-29" r="4" fill="#fbe1ea"/><circle cx="-9" cy="-24" r="3" fill="#fbe1ea"/></g><g transform="translate(262 130) scale(0.6)"><path d="M0 0v-16M0-10l-6-6M0-12l5-5" stroke="#6b4430" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-8" cy="-20" r="7" fill="#e9a3bb"/><circle cx="7" cy="-21" r="7" fill="#e9a3bb"/><circle cx="0" cy="-27" r="8" fill="#f4bfd0"/><circle cx="-4" cy="-19" r="6" fill="#f4bfd0"/><circle cx="5" cy="-17" r="5" fill="#f7cfdc"/><circle cx="-2" cy="-29" r="4" fill="#fbe1ea"/><circle cx="-9" cy="-24" r="3" fill="#fbe1ea"/></g>${[...Array(6)].map((_,i)=>`<circle class="leaf petal" style="animation-delay:-${i*1.3}s" cx="${306+(i*7)%26}" cy="${92+(i*5)%10}" r="1.4" fill="#f4bfd0"/>`).join('')}<path class="bird" d="M300 80q4-4 8 0 4-4 8 0" stroke="#2a2320" stroke-width="1.5" fill="none"/>`),
+     table:`<path d="M306 176h14l-2-12h-10z" fill="#c8d6cf"/><path d="M309 164q-2-10 0-16M313 164v-18M317 164q2-10 0-16" stroke="#5c7a3a" stroke-width="2" fill="none"/>${[[309,146,'#e58fa6'],[313,143,'#d9534f'],[317,146,'#f2c94c']].map(([x,y,c])=>`<path d="M${x-4} ${y}q0-8 4-8 4 0 4 8z" fill="${c}"/>`).join('')}`,label:'Leseecke im Frühling mit blühendem Baum vor dem Fenster'},
+   sommer:{right:win('day',sun+`<rect x="244" y="118" width="104" height="30" fill="#3f8fb0"/><path d="M244 118h104" stroke="#cfe8f0" stroke-width="1.5"/><g class="boat"><path d="M262 118h18l-3 5h-12z" fill="#efe6d2"/><path d="M271 117v-16l8 14z" fill="#fff"/></g><path d="M244 140q50-8 104 0v8H244z" fill="#e8d3a0"/>`),
+     table:`<path d="M306 160h12l-1 16h-10z" fill="rgba(240,220,120,.75)" stroke="#efe6d2" stroke-width="1"/><circle cx="316" cy="160" r="4" fill="#f6d36b"/><path d="M311 160l4-12" stroke="#d9534f" stroke-width="1.5"/>`,label:'Sommerliche Leseecke mit Blick aufs Meer'},
+   herbst:{right:win('dusk',`<path d="M244 140q50-8 104 0v8H244z" fill="#4a3a2e"/><g transform="translate(300 146)"><path d="M-3 0C-2-10-4-18-2-28L2-28C3-18 3-10 4 0Z" fill="#4a3226"/><path d="M-1-14L-14-26M1-18L12-30M0-24L-4-36M1-22L6-40" stroke="#4a3226" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-18" cy="-34" r="11" fill="#8f3f25"/><circle cx="16" cy="-32" r="11" fill="#8f3f25"/><circle cx="0" cy="-44" r="13" fill="#9c4a28"/><circle cx="-12" cy="-40" r="12" fill="#c7642e"/><circle cx="12" cy="-40" r="12" fill="#b5523b"/><circle cx="0" cy="-30" r="12" fill="#c7642e"/><circle cx="-22" cy="-26" r="8" fill="#d8873a"/><circle cx="22" cy="-24" r="8" fill="#c7642e"/><circle cx="-6" cy="-48" r="9" fill="#d8873a"/><circle cx="8" cy="-50" r="8" fill="#e2b04a"/><circle cx="-14" cy="-46" r="6" fill="#e9a94c"/><circle cx="4" cy="-36" r="7" fill="#e2b04a"/><circle cx="-4" cy="-26" r="6" fill="#d8873a"/><circle cx="14" cy="-28" r="6" fill="#e9a94c"/><path d="M-1-14L-14-26M1-18L12-30" stroke="#4a3226" stroke-width="1.6" fill="none" opacity=".6"/><ellipse cx="-26" cy="-1" rx="2.4" ry="1.2" fill="#d8873a"/><ellipse cx="-16" cy="1" rx="2.4" ry="1.2" fill="#b5523b"/><ellipse cx="18" cy="0" rx="2.4" ry="1.2" fill="#e2b04a"/><ellipse cx="30" cy="-1" rx="2.4" ry="1.2" fill="#c7642e"/><ellipse cx="8" cy="2" rx="2.4" ry="1.2" fill="#d8873a"/></g>`+[...Array(8)].map((_,i)=>`<path class="leaf" style="animation-delay:-${i*.9}s" d="M${252+i*12} 50q4-4 8 0-4 4-8 0z" fill="${['#d8873a','#b5523b','#e2b04a'][i%3]}"/>`).join('')),
+     floor:pumpkin(352,226,1.4,0),table:tea,label:'Herbstliche Leseecke mit fallenden Blättern'},
+   halloween:{right:kamin+pumpkin(250,52,1,1)+pumpkin(340,52,1.2,1)+`<rect x="290" y="40" width="12" height="18" rx="2" fill="#efe6d2"/><path class="cflame" d="M296 40q-4-5 0-10 4 5 0 10z" fill="#ffcf6b"/>`,
+     top:`<path d="M0 0h56M0 0l40 40M0 0v52M0 14q10 4 14-14M0 28q22 6 28-28M0 42q34 8 40-42" stroke="rgba(255,255,255,.25)" stroke-width="1" fill="none" transform="translate(344 0) scale(-1 1) translate(-56 0)"/>`,
+     extra:bat(0)+bat(-3.2),floor:pumpkin(352,228,1.3,1),table:tea,label:'Halloween-Leseecke mit Kürbislaternen und Fledermäusen'}};
+  const sc=SC[season];
+  const pet=petOf(),PET={
+katze:`<g transform="translate(182 205)">
+<path class="tail" d="M22-8C40-10 44-30 32-42" stroke="#7d7a76" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M-28 0C-31-26-12-37 6-35C25-33 33-18 30 0Z" fill="#8d8a86"/>
+<path d="M14-30q6 8 4 18M20-26q5 7 4 16M-22-20q4 6 2 14" stroke="#5a5753" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="-7" cy="-14" rx="11" ry="13" fill="#ece6dc"/>
+<ellipse cx="-14" cy="-1.5" rx="6.5" ry="3.8" fill="#ece6dc"/><ellipse cx="1" cy="-1.5" rx="6.5" ry="3.8" fill="#ece6dc"/>
+<path d="M-16-2v2M-13-2v2M-1-2v2M2-2v2" stroke="#b9b2a6" stroke-width=".8"/>
+<path d="M-24-50L-26-67L-12-55ZM8-50L10-67L-4-55Z" fill="#8d8a86"/>
+<path d="M-23-53L-24-63L-15-56ZM7-53L8-63L-1-56Z" fill="#e6a9a4"/>
+<ellipse cx="-8" cy="-42" rx="17" ry="14" fill="#8d8a86"/>
+<path d="M-12-55q4 5 0 9M-8-56v8M-4-55q-4 5 0 9" stroke="#5a5753" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="-8" cy="-34" rx="8" ry="5.5" fill="#ece6dc"/>
+<g class="blink"><ellipse cx="-14.5" cy="-43" rx="3.6" ry="3" fill="#b9d36a"/><ellipse cx="-1.5" cy="-43" rx="3.6" ry="3" fill="#b9d36a"/><ellipse cx="-14.5" cy="-43" rx="1" ry="2.6" fill="#1a1a1a"/><ellipse cx="-1.5" cy="-43" rx="1" ry="2.6" fill="#1a1a1a"/><circle cx="-13.6" cy="-44" r=".7" fill="#fff"/><circle cx="-.6" cy="-44" r=".7" fill="#fff"/></g>
+<path d="M-10-37.5h4l-2 2.2z" fill="#d98a8a"/>
+<path d="M-8-35.3q-1 2.6-3.6 2M-8-35.3q1 2.6 3.6 2" stroke="#4a4744" stroke-width=".9" fill="none"/>
+<path d="M-16-36l-14-2M-16-34.5l-13 1.5M0-36l14-2M0-34.5l13 1.5" stroke="#f4efe6" stroke-width=".6" opacity=".9"/>
+</g>`,
+hund:`<g transform="translate(198 207)">
+<path class="wag" d="M34-12q14-6 14-22" stroke="#b9783f" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M-24 0C-26-20-6-28 16-26C36-24 44-12 40 0Z" fill="#c9894c"/>
+<ellipse cx="26" cy="-9" rx="13" ry="9" fill="#b9783f"/>
+<path d="M-18-2C-18-14-10-20 0-18C4-10 2-4-2 0Z" fill="#f3e6cf"/>
+<rect x="-34" y="-7" width="20" height="7" rx="3.5" fill="#f3e6cf"/><rect x="-30" y="-3" width="20" height="5" rx="2.5" fill="#e8d8bc"/>
+<path d="M-32-5v3M-29-5v3M-28-1v2M-25-1v2" stroke="#c9b896" stroke-width=".8"/>
+<path d="M-12-25q8 4 16 2" stroke="#b5352e" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="-1" cy="-20" r="2.4" fill="#e2b04a"/>
+<ellipse cx="-18" cy="-36" rx="14" ry="12.5" fill="#c9894c"/>
+<path d="M-25-48C-31-49-36-44-35-38C-34-35-30-35-29-38C-28-42-26-45-25-48Z" fill="#8a5a30"/><path d="M-27-46C-31-45-33-42-33-39" stroke="#a06a3a" stroke-width="1" fill="none"/>
+<ellipse cx="-25" cy="-29" rx="10" ry="7" fill="#f3e6cf"/>
+<ellipse cx="-33" cy="-31" rx="3.4" ry="2.6" fill="#2a2320"/><circle cx="-34" cy="-32" r=".9" fill="#fff"/>
+<path d="M-33-28.5q1 4 6 4M-33-28.5q-2 3-4 3" stroke="#6b4a32" stroke-width="1" fill="none"/>
+<g class="blink"><ellipse cx="-24" cy="-38" rx="2.6" ry="2.8" fill="#2a2320"/><circle cx="-24.8" cy="-39" r=".9" fill="#fff"/><ellipse cx="-13" cy="-39" rx="2.4" ry="2.6" fill="#2a2320"/><circle cx="-13.7" cy="-40" r=".8" fill="#fff"/></g>
+<path d="M-27-42q3-2 5 0M-16-43q3-2 5 0" stroke="#8a5a30" stroke-width="1" fill="none"/>
+<path class="ear" d="M-8-44C2-44 4-30 2-18C0-12-6-12-8-18C-10-26-12-36-8-44Z" fill="#8a5a30"/>
+</g>`,
+chamaeleon:`<g transform="translate(184 124) rotate(-7) scale(1.3)"><g class="sway"><g class="cham">
+<path d="M30-10C44-8 48 8 40 18C34 24 25 20 27 13C29 8 35 9 34 14" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M-14-6C-16-22-2-32 14-30C28-28 36-18 32-8C28-2 18 0 8-1C-2-2-10-2-14-6Z"/>
+<path d="M-11-17L-19-32L-37-15L-33-8L-12-5Z"/>
+<path d="M-2-4Q-6 0-11 1M18-3Q22 0 19 2M25-6Q30-2 28 2" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<path class="step" d="M-8-6Q-15-6-18-11" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+</g>
+<path d="M-6-26q3-3 6-1t6-1 6 0 6 1 5 3" stroke="rgba(0,0,0,.22)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M-12-8C0-3 16-3 30-9" stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M2-28q3 10 0 24M11-29q3 11 0 25M20-27q2 9 0 20" stroke="rgba(0,0,0,.13)" stroke-width="3" fill="none"/>
+<circle cx="6" cy="-17" r="1.4" fill="rgba(255,255,255,.4)"/><circle cx="15" cy="-20" r="1.2" fill="rgba(255,255,255,.4)"/><circle cx="24" cy="-15" r="1.1" fill="rgba(255,255,255,.4)"/>
+<path d="M-35-12Q-28-9-18-9" stroke="rgba(0,0,0,.45)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<path d="M-20-30l7 11" stroke="rgba(255,255,255,.35)" stroke-width="1.2" fill="none"/>
+<circle cx="-26" cy="-18" r="5.6" fill="rgba(0,0,0,.14)"/><circle cx="-26" cy="-18" r="4.4" fill="rgba(255,255,255,.28)"/>
+<circle class="eye" cx="-26" cy="-18" r="1.9" fill="#1e2a1a"/>
+</g></g>`,
+keins:''};
+  const cat=PET[pet]||'';
+  $('#scene').innerHTML=`<svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${sc.label}">
+  <defs><radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffd58a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+  <clipPath id="wclip"><rect x="244" y="42" width="104" height="106"/></clipPath><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wood)"/><stop offset="1" stop-color="var(--wood2)"/></linearGradient></defs>
+  <rect y="-1200" width="400" height="1470" fill="var(--wall)"/>
+  <g opacity=".12" stroke="#000">${[...Array(12)].map((_,i)=>`<line x1="${i*36}" y1="-1200" x2="${i*36}" y2="220"/>`).join('')}</g>
+  <g id="ceil"><rect width="400" height="10" fill="var(--wood2)"/><rect y="10" width="400" height="3" fill="rgba(0,0,0,.25)"/></g>
+  <g transform="translate(34 -96)"><rect width="86" height="62" rx="2" fill="var(--wood)"/><rect x="6" y="6" width="74" height="50" fill="#c9b48a"/><path d="M6 44q18-16 34-6t40-10v28H6z" fill="#6f8a5a"/><path d="M6 50q24-10 44-2t30-4v12H6z" fill="#4f6a46"/><circle cx="62" cy="20" r="6" fill="#f2d48a"/><path d="M43 0l-20-20h40z" fill="none" stroke="#3a2a20" stroke-width="1.2"/></g>
+  <g transform="translate(300 -74)"><path d="M0-34v-14" stroke="#3a2a20" stroke-width="1.2"/><circle r="22" fill="var(--wood)"/><circle r="18" fill="#efe6d2"/>${[...Array(12)].map((_,i)=>`<rect x="-.8" y="-16" width="1.6" height="${i%3?2:4}" fill="#3a2a20" transform="rotate(${i*30})"/>`).join('')}<rect id="handH" x="-1.2" y="-9" width="2.4" height="10" rx="1" fill="#3a2a20"/><rect id="handM" x="-.8" y="-14" width="1.6" height="15" rx=".8" fill="#3a2a20"/><circle r="1.8" fill="var(--acc)"/></g>
+  <rect x="12" y="24" width="126" height="216" rx="3" fill="var(--wood2)"/>
+  ${[0,1,2,3].map(i=>`<rect x="12" y="${88+i*52}" width="126" height="6" fill="var(--wood)"/>`).join('')}
+  <rect x="12" y="24" width="126" height="8" fill="var(--wood)"/>
+  ${spines}${sc.top||''}
+  ${sc.right}
+  <rect x="0" y="222" width="400" height="900" fill="var(--wood2)"/><rect x="0" y="222" width="400" height="48" fill="url(#fl)"/>
+  <g stroke="rgba(0,0,0,.18)" stroke-width="1">${[...Array(30)].map((_,i)=>`<line x1="0" y1="${236+i*16}" x2="400" y2="${236+i*16}"/><line x1="${(i*97)%400}" y1="${236+i*16}" x2="${(i*97)%400}" y2="${252+i*16}"/>`).join('')}</g>
+  <g transform="translate(26 300)"><rect width="56" height="11" rx="2" fill="#2f5d50"/><rect x="4" y="-11" width="50" height="11" rx="2" fill="#8c3b32"/><rect x="2" y="-22" width="46" height="11" rx="2" fill="#c08a3e"/><path d="M4 3h50M8-8h44M6-19h40" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/></g>
+  <ellipse cx="200" cy="246" rx="150" ry="18" fill="var(--rug)"/><ellipse cx="200" cy="246" rx="132" ry="13" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-dasharray="4 5"/>
+  <circle class="glow" cx="210" cy="80" r="110" fill="url(#glow)"/>
+  <path d="M206 40h30l-8-24h-14z" fill="var(--acc)"/><rect x="219" y="40" width="4" height="190" fill="#3a2a20"/><ellipse cx="221" cy="232" rx="16" ry="4" fill="#3a2a20"/>
+  <g><rect x="146" y="120" width="112" height="98" rx="30" fill="var(--chair)"/><path d="M228 120h0a30 30 0 0 1 30 30v38a30 30 0 0 1-30 30h0z" fill="rgba(0,0,0,.18)"/>
+  <rect x="134" y="168" width="34" height="58" rx="15" fill="var(--chair)"/><rect x="236" y="168" width="34" height="58" rx="15" fill="var(--chair)"/>
+  <rect x="160" y="178" width="84" height="30" rx="10" fill="rgba(255,255,255,.12)"/>
+  <rect x="142" y="224" width="8" height="12" fill="#2c1f17"/><rect x="254" y="224" width="8" height="12" fill="#2c1f17"/>
+  <rect x="200" y="142" width="34" height="26" rx="8" fill="#d9c5a0" transform="rotate(-12 217 155)"/>${sc.chair||''}</g>
+  ${cat}
+  <g><rect x="292" y="196" width="46" height="6" rx="2" fill="var(--wood)"/><rect x="298" y="202" width="5" height="32" fill="var(--wood2)"/><rect x="327" y="202" width="5" height="32" fill="var(--wood2)"/>
+  <rect x="296" y="186" width="36" height="6" fill="#8c3b32"/><rect x="299" y="180" width="32" height="6" fill="#2f5d50"/><rect x="297" y="174" width="34" height="6" fill="#c08a3e"/>
+  ${sc.table}</g>${sc.floor||''}${sc.extra||''}
+  </svg>`;
+  fitScene();setClock();
+}
+function setClock(){const d=new Date(),m=d.getMinutes(),h=d.getHours()%12+m/60,hm=document.getElementById('handM'),hh=document.getElementById('handH');if(hm)hm.setAttribute('transform',`rotate(${m*6})`);if(hh)hh.setAttribute('transform',`rotate(${h*30})`)}
+setInterval(setClock,20000);addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setClock()});
+
+/* ---------- year select ---------- */
+function years(){const ys=new Set([new Date().getFullYear(),2027]);all().forEach(b=>['bought','start','end'].forEach(k=>b[k]&&ys.add(+b[k].slice(0,4))));return[...ys].sort((a,b)=>b-a)}
+let Y=Math.max(new Date().getFullYear(),2026);
+function fillYears(){const ys=years();if(!ys.includes(Y))Y=ys[0];$('#year').innerHTML=ys.map(y=>`<option value="${y}"${y===Y?' selected':''}>${y}</option>`).join('')}
+$('#year').onchange=e=>{Y=+e.target.value;selM=null;render()};
+
+/* ---------- covers ---------- */
+function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+const HP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg>';
+function cover(b,big){const f=b.format==='ebook'?'eb':b.format==='audio'?'au':'pr',c='cov '+f+(big?' big':'');
+  let inner;
+  if(b.cover&&/^data:image\//.test(b.cover))inner=`<img src="${esc(b.cover)}" alt="">`;
+  else{const h=hash(b.title+b.author),c1=SPINE[h%12],c2=SPINE[(h>>4)%12];
+    inner=`<div class="gen" style="background:linear-gradient(160deg,${c1},${c1} 62%,${c2})"><span>${esc(b.title||'Ohne Titel')}</span><i>${esc(b.author||'')}</i></div>`}
+  return`<div class="${c}" title="${FMT[b.format]||'Print'}"><div class="fc">${inner}</div>${f==='au'?`<span class="hp">${HP}</span>`:''}</div>`}
+const stars=n=>n?`<span class="stars" aria-label="${n} von 5 Sternen">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`:'';
+
+/* ---------- stats ---------- */
+function stats(y){
+  const B=all(),ys=String(y);
+  const bought=B.filter(b=>b.bought&&b.bought.startsWith(ys)),read=B.filter(b=>b.end&&b.end.startsWith(ys));
+  const yEnd=ys+'-12-31',cut=today()<yEnd?today():yEnd;
+  const sub=B.filter(b=>b.bought&&b.bought<=cut&&!(b.start&&b.start<=cut));
+  const pages=read.reduce((s,b)=>s+(+b.pages||0),0),spent=bought.reduce((s,b)=>s+(+b.price||0),0);
+  const pm=MON.map((_,i)=>{const k=ys+'-'+pad(i+1);return{g:read.filter(b=>b.end.startsWith(k))}});
+  const rated=read.filter(b=>b.rating);
+  const y0=dnum(ys+'-01-01'),y1=dnum(cut),days=new Set();
+  B.forEach(b=>{if(!b.start)return;const a=Math.max(dnum(b.start),y0),e=Math.min(b.end?dnum(b.end):y1,y1);for(let d=a;d<=e;d++)days.add(d)});
+  let best=0,run=0;for(let d=y0;d<=y1;d++){run=days.has(d)?run+1:0;best=Math.max(best,run)}
+  let curRun=0;for(let d=y1;days.has(d);d--)curRun++;
+  const before=new Set(B.filter(b=>b.end&&b.end<ys).map(b=>(b.author||'').trim().toLowerCase()));
+  const newAu=new Set(read.map(b=>(b.author||'').trim().toLowerCase()).filter(a=>a&&!before.has(a)));
+  return{bought,read,sub,pages,spent,pm,days:days.size,best,curRun,newAu:newAu.size,avg:rated.length?rated.reduce((s,b)=>s+b.rating,0)/rated.length:0};
+}
+const nf=n=>n.toLocaleString(EN?'en-GB':'de-DE');
+const eur=n=>n.toLocaleString(EN?'en-GB':'de-DE',{style:'currency',currency:'EUR'});
+
+/* ---------- awards ---------- */
+function awardCtx(y){
+  const B=all(),R=B.filter(b=>b.end&&b.end.startsWith(String(y))).sort((a,b)=>a.end<b.end?-1:1);
+  const pages=R.reduce((s,b)=>s+(+b.pages||0),0);
+  const months={};R.forEach(b=>{const k=b.end.slice(0,7);months[k]=(months[k]||0)+1});
+  let streak=0,best=0,prev=null;Object.keys(months).sort().forEach(k=>{const[y,m]=k.split('-').map(Number),n=y*12+m;streak=prev!==null&&n===prev+1?streak+1:1;best=Math.max(best,streak);prev=n});
+  const byYear={};R.forEach(b=>{const y=b.end.slice(0,4);byYear[y]=(byYear[y]||0)+1});
+  return{R,pages,maxMonth:Math.max(0,...Object.values(months)),streak:best,goalHit:R.length>=(+S.settings.goal||1e9),goalOver:R.length>=1.5*(+S.settings.goal||1e9),
+    formats:new Set(R.map(b=>b.format)).size,old:R.filter(b=>+b.year&&+b.year<=new Date().getFullYear()-100).length,
+    notes:R.filter(b=>(b.notes||'').trim().length>10).length,five:R.filter(b=>b.rating===5).length,
+    subRescued:R.filter(b=>b.bought&&b.start&&dnum(b.start)-dnum(b.bought)>30).length,authors:new Set(R.map(b=>(b.author||'').trim().toLowerCase()).filter(Boolean)).size,
+    thick:R.filter(b=>+b.pages>=600).length,quick:R.filter(b=>b.start&&dnum(b.end)-dnum(b.start)<=3).length};
+}
+const AW=[
+ ['kaninchen','Hinab in den Kaninchenbau','Das erste Buch des Jahres ausgelesen. Wie bei Alice beginnt hier alles.',c=>[c.R.length,1],'#c08a3e'],
+ ['schatz','Die Schatzinsel','5 Bücher gelesen. Die Karte führt weiter.',c=>[c.R.length,5],'#a8643a'],
+ ['odyssee','Die Odyssee','10 Bücher gelesen. Eine Heimreise voller Abenteuer.',c=>[c.R.length,10],'#3f6f86'],
+ ['monte','Der Schatz von Monte Christo','25 Bücher gelesen. Ein wahrer Schatz im Regal.',c=>[c.R.length,25],'#7a5a8c'],
+ ['krieg','Krieg und Frieden','50 Bücher gelesen. Tolstoi wäre stolz.',c=>[c.R.length,50],'#8c3b32'],
+ ['wal','Den weißen Wal gesichtet','1.000 Seiten gelesen. Ahoi, Kapitän Ahab!',c=>[c.pages,1000],'#e6eef5'],
+ ['mittelpunkt','Reise zum Mittelpunkt der Erde','5.000 Seiten gelesen. Tief hinab, wie bei Jules Verne.',c=>[c.pages,5000],'#a8643a'],
+ ['meer','Zwanzigtausend Seiten unter dem Meer','20.000 Seiten gelesen. Die Nautilus grüßt.',c=>[c.pages,20000],'#2f5d50'],
+ ['zauberberg','Den Zauberberg bezwungen','Ein Buch mit 600 Seiten oder mehr beendet.',c=>[c.thick,1],'#5c7a3a'],
+ ['faust','Verweile doch!','3 Bücher in einem Monat. Ein Augenblick, so schön wie bei Faust.',c=>[c.maxMonth,3],'#c08a3e'],
+ ['robinson','Robinsons Ausdauer','6 Monate in Folge mindestens ein Buch beendet.',c=>[c.streak,6],'#b8a37a'],
+ ['erwartungen','Große Erwartungen erfüllt','Das Jahresziel erreicht. Dickens applaudiert.',c=>[c.goalHit?1:0,1],'#d1b07a'],
+ ['unendlich','Die unendliche Geschichte','Das Jahresziel um mindestens die Hälfte übertroffen. Dein Lesehunger kennt kein Ende.',c=>[c.goalOver?1:0,1],'#7a5a8c'],
+ ['jekyll','Dr. Jekyll und Mr. Hyde','Print, E-Book und Hörbuch: alle drei Gestalten gelesen.',c=>[c.formats,3],'#4a4f7a'],
+ ['zeitmaschine','Die Zeitmaschine','Ein Buch gelesen, das über 100 Jahre alt ist.',c=>[c.old,1],'#93524f'],
+ ['werther','Werthers Briefe','Zu 10 Büchern deine Gedanken festgehalten.',c=>[c.notes,10],'#365248'],
+ ['stolz','Stolz und Vorurteil','Ein 5-Sterne-Buch im Jahr. Liebe auf den zweiten Blick?',c=>[c.five,1],'#c08a3e'],
+ ['dornroeschen','Dornröschen geweckt','5 Bücher gelesen, die über 30 Tage im SuB schlummerten.',c=>[c.subRescued,5],'#93524f'],
+ ['grimm','Die Sammlung der Brüder Grimm','Bücher von 10 verschiedenen Autor:innen gelesen.',c=>[c.authors,10],'#5c7a3a'],
+ ['fogg','Schneller als Phileas Fogg','Ein Buch in höchstens 3 Tagen ausgelesen.',c=>[c.quick,1],'#3f6f86']];
+if(EN){const AWE={kaninchen:['Down the Rabbit Hole','Finished your first book of the year. Like Alice, it all starts here.'],schatz:['Treasure Island','5 books read. The map leads on.'],odyssee:['The Odyssey','10 books read. A homeward journey full of adventure.'],monte:['The Count of Monte Cristo','25 books read. A true treasure on your shelf.'],krieg:['War and Peace','50 books read. Tolstoy would be proud.'],wal:['Thar She Blows','1,000 pages read. Ahoy, Captain Ahab!'],mittelpunkt:['Journey to the Centre of the Earth','5,000 pages read. Deep down, just like Jules Verne.'],meer:['Twenty Thousand Pages Under the Sea','20,000 pages read. The Nautilus says hello.'],zauberberg:['Conquered the Magic Mountain','Finished a book with 600 pages or more.'],faust:['Stay a While!','3 books in one month. A moment as beautiful as Faust’s.'],robinson:['Robinson’s Endurance','At least one book finished 6 months in a row.'],erwartungen:['Great Expectations Met','Yearly goal reached. Dickens applauds.'],unendlich:['The Neverending Story','Beat your yearly goal by at least half. Your hunger for books never ends.'],jekyll:['Dr Jekyll and Mr Hyde','Print, e-book and audiobook: read all three forms.'],zeitmaschine:['The Time Machine','Read a book that is more than 100 years old.'],werther:['Werther’s Letters','Wrote down your thoughts on 10 books.'],stolz:['Pride and Prejudice','A 5-star book this year. Love at second sight?'],dornroeschen:['Sleeping Beauty Awakened','Read 5 books that slept in your TBR pile for over 30 days.'],grimm:['The Brothers Grimm Collection','Read books by 10 different authors.'],fogg:['Faster than Phileas Fogg','Finished a book in 3 days or less.']};
+  AW.forEach(a=>{const e=AWE[a[0]];if(e){a[1]=e[0];a[2]=e[1]}})}
+function medal(col,lock){return`<svg viewBox="0 0 64 64"><path d="M20 4h10l4 18-10 2zM44 4H34l-4 18 10 2z" fill="${lock?'#555':'var(--sec)'}"/><circle cx="32" cy="38" r="20" fill="${lock?'#4a4a4a':col}"/><circle cx="32" cy="38" r="15" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"/><path d="M24 32h7c1 0 1 .5 1 1v12c0-.6-.4-1-1-1h-7zM40 32h-7c-1 0-1 .5-1 1v12c0-.6.4-1 1-1h7z" fill="${lock?'#777':'#fff8e8'}"/></svg>`}
+function awards(y=Y){const c=awardCtx(y);return AW.map(([id,t,d,f,col])=>{const[v,g]=f(c);return{id,t,d,col,v:Math.min(v,g),g,done:v>=g}})}
+
+/* ---------- render ---------- */
+let filt='alle',selM=null;
+function render(){
+  fillYears();scene();const st=S.settings,s=stats(Y);
+  $('#greet').textContent=st.name?'Willkommen zurück, '+st.name:'Deine Leseecke';
+  showQuote();
+  /* goal */
+  const goal=+st.goal||0,n=s.read.length,p=goal?Math.min(1,n/goal):0,C=2*Math.PI*40;
+  const now=new Date(),cy=now.getFullYear();let pace='';
+  if(goal&&Y===cy){const doy=(Date.now()-new Date(cy,0,1))/864e5/365,exp=goal*doy,diff=Math.round(n-exp);pace=n>=goal*1.5?`Ziel um ${n-goal} Bücher übertroffen. Großartig!`:n>=goal?'Ziel erreicht. Alles ab hier ist Zugabe!':diff>0?`Du liegst ${diff} ${diff===1?'Buch':'Bücher'} vor deinem Plan.`:diff<0?`Noch ${goal-n} bis zum Ziel. Ein gemütlicher Abend hilft schon.`:'Du liegst genau im Plan.'}
+  else if(goal&&Y>cy)pace='Das Jahr beginnt bald. Der Sessel ist schon warm.';
+  else if(goal)pace=n>goal?`Ziel um ${n-goal} ${n-goal===1?'Buch':'Bücher'} übertroffen!`:n>=goal?'Jahresziel erreicht.':`${goal-n} fehlten zum Ziel.`;
+  $('#regGoal').hidden=!goal;$('#regGoal').innerHTML=`<b>${n} / ${goal}</b><div class="gb"><span>${n>=goal?esc(pace||'Ziel erreicht'):'Bücher gelesen von deinem Jahresziel '+Y}</span><i><em style="width:${p*100}%"></em></i></div>`;
+  $('#goalCard').hidden=!goal;
+  $('#goalCard').innerHTML=`<b>${n} / ${goal}</b><div class="gb"><span>${esc(pace||'Jahresziel '+Y)}</span><i><em style="width:${p*100}%"></em></i></div>`;
+  const kp=(v,l,a)=>`<div class="kpi${a?' a':''}"><b>${v}</b><span>${l}</span></div>`;
+  const rd=all().filter(b=>status(b)==='lese');
+  $('#readingCard').hidden=!rd.length;
+  $('#reading').innerHTML=rd.map(b=>`<button data-id="${esc(b.id)}">${cover(b,1)}<small>${esc(b.title)}<br>seit ${fmtD(b.start)}</small></button>`).join('');
+  const aw=awards(),done=aw.filter(a=>a.done),next=aw.filter(a=>!a.done).sort((a,b)=>b.v/b.g-a.v/a.g)[0];
+  $('#lastAward').innerHTML=next?`<div class="row" style="flex-wrap:nowrap">${medal(next.col,1).replace('<svg','<svg style="width:56px;flex:none"')}<div><h3>Nächste Auszeichnung: ${esc(next.t)}</h3><p class="note" style="margin-top:4px">${esc(next.d)} Stand: ${nf(next.v)} von ${nf(next.g)}.</p></div></div>`:`<h3>Alle ${done.length} Auszeichnungen gesammelt!</h3>`;
+  /* regal */
+  shelfView(s,goal,n);
+  const qq=$('#q').value.trim().toLowerCase();
+  const cnt={};all().forEach(b=>{const t=status(b);cnt[t]=(cnt[t]||0)+1});
+  const F=[['regal','Jahresregal'],['lese','Lese ich'],['sub','SuB'],['wunsch','Wunschliste'],['gelesen','Gelesen'],['reihen','Reihen'],['alle','Alle']];
+  $('#rtabs').innerHTML=F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==='regal'?rmode==='jahr':rmode!=='jahr'&&filt===k}">${l}${cnt[k]?`<small>${cnt[k]}</small>`:''}</button>`).join('');
+  $('#wishBar').hidden=filt!=='wunsch';$('#subNote').hidden=filt!=='sub';$('#serBar').hidden=filt!=='reihen';
+  let L=all().filter(b=>filt==='alle'||filt==='jahr'?status(b)!=='wunsch':status(b)===filt);
+  if(filt==='jahr')L=L.filter(b=>[b.bought,b.start,b.end].some(d=>d&&d.startsWith(String(Y))));
+  if(qq)L=L.filter(b=>(b.title+' '+b.author).toLowerCase().includes(qq));
+  L.sort((a,b)=>(b.end||b.start||b.bought||'9')>(a.end||a.start||a.bought||'9')?1:-1);
+  if(filt==='reihen'){seriesView(qq)}else
+  $('#list').innerHTML=L.length?L.map(b=>{const t=status(b);return`<button class="book" data-id="${esc(b.id)}">${cover(b)}<div class="bi"><b>${esc(b.title)}</b><span class="au">${esc(b.author)}${b.year?' · '+esc(b.year):''}</span><div class="meta"><span class="tag ${t==='gelesen'?'r':t==='lese'?'l':''}">${t==='gelesen'?'Gelesen '+fmtD(b.end):t==='lese'?'Lese ich':t==='wunsch'?'Wunsch':'SuB'}</span>${b.series?`<span>${esc(b.series)}${b.vol?' · Bd. '+esc(b.vol):''}</span>`:''}<span>${FMT[b.format]||''}</span>${stars(b.rating)}${b.demo?'<span>Liste 2026</span>':''}</div></div></button>`}).join(''):
+   `<div class="empty">${emptyArt()}<p>${qq?'Nichts gefunden.':filt==='wunsch'?'Noch keine Wünsche. Tippe auf das Plus und wähle „Wunsch“.':'Hier ist noch Platz im Regal. Tippe auf das Plus, um dein erstes Buch einzustellen.'}</p></div>`;
+  /* stats */
+  $('#stTitle').textContent='Statistik '+Y;
+  $('#stKpis').innerHTML=kp(n,'gelesen',1)+kp(nf(s.pages),tl('Seiten','pages'))+kp(s.days,'Lesetage')+kp(s.best,'Tage am Stück')+kp(s.newAu,'neue Autor:innen')+kp(s.avg?s.avg.toFixed(1).replace('.',','):'–','Ø Sterne');
+  const perM=goal/12,mx=Math.max(1,perM,...s.pm.map(m=>m.g.length));
+  $('#months').innerHTML=s.pm.map((m,i)=>`<button class="mo" data-m="${i}" aria-pressed="${selM===i}" aria-label="${MONL[i]}: ${m.g.length} gelesen"><div class="bars"><i class="g" style="height:${m.g.length/mx*100}%;width:60%;max-width:20px"></i></div><span>${MON[i][0]}</span></button>`).join('')+(goal?`<div class="pace" style="bottom:${24+140*perM/mx}px"></div>`:'');
+  $('#paceLeg').hidden=!goal;
+  {const isCur=Y===cy,mDone=isCur?now.getMonth()+1:Y<cy?12:0,expect=Math.round(perM*mDone*10)/10;
+   $('#paceTxt').textContent=!goal?'':Y>cy?`Für ${goal} Bücher brauchst du etwa ${String(Math.round(perM*10)/10).replace('.',',')} pro Monat.`:
+    `Ziel-Tempo: ${String(Math.round(perM*10)/10).replace('.',',')} Bücher pro Monat. `+(n>=expect?`Du bist ${isCur?'gut dabei':'durchgekommen'}: ${n} statt ${String(expect).replace('.',',')} erwartet.`:`Bis ${isCur?'jetzt':'Jahresende'} wären ${String(expect).replace('.',',')} im Plan, du hast ${n}.`)+(isCur&&s.curRun>1?` Aktuell liest du seit ${s.curRun} Tagen am Stück.`:'')}
+  if(selM!==null){const m=s.pm[selM],top5=m.g.filter(b=>b.rating===5);$('#mlist').innerHTML=`<h3>${MONL[selM]} ${Y}</h3><p><b>Gelesen:</b> ${m.g.map(b=>esc(b.title)).join(', ')||'nichts'}</p><p class="note">${nf(m.g.reduce((a,b)=>a+(+b.pages||0),0))} Seiten${top5.length?`. ${top5.length>1?'Eselsöhrchen des Monats':'Eselsöhrchen des Monats'}: ${top5.map(b=>esc(b.title)).join(', ')}`:''}</p>`}
+  else{const best=s.pm.reduce((a,m,i)=>m.g.length>s.pm[a].g.length?i:a,0);$('#mlist').innerHTML=`<p class="note">${s.read.length?`Stärkster Lesemonat: ${MONL[best]} mit ${s.pm[best].g.length} Büchern. `:''}Tippe auf einen Monat für Details.</p>`}
+  favCard(s);
+  {const dc={};s.read.forEach(b=>{if(+b.year){const d=Math.floor(+b.year/10)*10;dc[d]=(dc[d]||0)+1}});const ks=Object.keys(dc).sort(),dm=Math.max(1,...Object.values(dc));
+   $('#decades').innerHTML=ks.length?ks.map(k=>`<div class="dec"><span>${k}er</span><i style="width:${dc[k]/dm*100}%"></i><b>${dc[k]}</b></div>`).join('')+`<p class="note">${ks.length} ${ks.length===1?'Jahrzehnt':'Jahrzehnte'} bereist, von den ${ks[0]}ern bis in die ${ks[ks.length-1]}er.</p>`:'<p class="note">Trag beim Buch das Erscheinungsjahr ein, dann startet die Reise.</p>'}
+  const fc={print:0,ebook:0,audio:0};s.read.forEach(b=>fc[b.format]=(fc[b.format]||0)+1);const ft=s.read.length||1,fcol={print:'var(--acc)',ebook:'var(--sec)',audio:'#c98fb0'};
+  $('#formats').innerHTML=`<div class="split">${Object.keys(fc).map(k=>`<i style="width:${fc[k]/ft*100}%;background:${fcol[k]}"></i>`).join('')}</div><div class="leg">${Object.keys(fc).map(k=>`<span><i style="background:${fcol[k]}"></i>${FMT[k]} ${fc[k]}</span>`).join('')}</div>`;
+  const R=s.read,dur=R.filter(b=>b.start).map(b=>({b,d:dnum(b.end)-dnum(b.start)+1}));
+  const thick=R.slice().sort((a,b)=>(+b.pages||0)-(+a.pages||0))[0],fast=dur.slice().sort((a,b)=>a.d-b.d)[0];
+  const au={};R.forEach(b=>b.author&&(au[b.author]=(au[b.author]||0)+1));const ta=Object.entries(au).sort((a,b)=>b[1]-a[1])[0];
+  const oldest=R.filter(b=>+b.year).sort((a,b)=>a.year-b.year)[0];
+  const fact=(v,l)=>`<div class="fact"><b>${v}</b><span>${l}</span></div>`;
+  $('#facts').innerHTML=R.length?fact(thick?esc(thick.title):'–','dickstes Buch'+(thick?.pages?' · '+nf(+thick.pages)+' S.':''))+fact(fast?esc(fast.b.title):'–','am schnellsten'+(fast?' · '+fast.d+(fast.d===1?' Tag':' Tage'):''))+fact(dur.length?Math.round(dur.reduce((a,x)=>a+x.d,0)/dur.length)+' Tage':'–','Ø pro Buch')+fact(ta?esc(ta[0]):'–','meistgelesen'+(ta?' · '+ta[1]+'×':''))+fact(oldest?esc(oldest.title):'–','ältestes Buch'+(oldest?' · '+esc(oldest.year):''))+fact(s.days?nf(Math.round(s.pages/s.days)):'–','Seiten pro Lesetag')
+    :'<p class="note">Sobald du ein Buch beendest, erscheinen hier deine Rekorde.</p>';
+  /* awards */
+  {const ys=years().filter(y=>y<=new Date().getFullYear()),hist={};ys.forEach(y=>awards(y).forEach(a=>{if(a.done)(hist[a.id]=hist[a.id]||[]).push(y)}));
+   $('#awTitle').textContent='Auszeichnungen '+Y;
+   $('#awSum').textContent=`${done.length} von ${aw.length} in ${Y} gesammelt. Jedes Jahr startet die Sammlung neu, frühere Jahre wählst du oben aus.`;
+   $('#awShot').hidden=!done.length;
+   $('#awards').innerHTML=aw.sort((a,b)=>b.done-a.done).map(a=>{const h=(hist[a.id]||[]).sort();return`<div class="aw${a.done?'':' lock'}">${medal(a.col,!a.done)}<b>${esc(a.t)}</b><p>${esc(a.d)}</p>${a.done?'':`<div class="pb"><i style="width:${a.v/a.g*100}%"></i></div><p>${nf(a.v)} / ${nf(a.g)}</p>`}${h.length?`<p class="yrs">${h.length>1?h.length+'× verdient: ':'Verdient: '}${h.join(', ')}</p>`:''}</div>`}).join('')}
+  applyPal();
+}
+function hx(h){h=(h||'#000000').replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)||0)}
+function mix(a,b,t){const x=hx(a),y=hx(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function lum(h){const[r,g,b]=hx(h);return(.299*r+.587*g+.114*b)/255}
+const PSEAS={weihnachten:'winter',winter:'winter',ostern:'fruehling',fruehling:'fruehling',sommer:'sommer',herbst:'herbst',halloween:'herbst'};
+const PDARK={fruehling:'bordeaux',sommer:'pflaume',herbst:'huette',winter:'bibliothek'};
+function palOf(){const p=S.settings.pal||'bibliothek';if(p==='auto-hell'||p==='auto-dunkel'){const se=PSEAS[seasonOf(new Date())]||'winter';return p==='auto-hell'?'l-'+se:PDARK[se]}return p}
+function applyPal(){const st=S.settings,r=document.documentElement,pal=palOf();r.dataset.pal=pal;
+  const P=['--bg','--bg2','--card','--card2','--line','--ink','--mute','--acc','--sec','--wood','--wood2','--wall','--rug','--chair'];
+  if(pal!=='eigen'){P.forEach(k=>r.style.removeProperty(k));r.style.removeProperty('color-scheme');return}
+  const c={};CK.forEach(k=>c[k[0]]=(st.custom||{})[k[0]]||k[2]);const light=lum(c.bg)>.6;
+  const v={'--bg':c.bg,'--bg2':mix(c.bg,light?'#ffffff':'#000000',.25),'--card':c.card,'--card2':mix(c.card,light?'#000000':'#ffffff',.07),'--line':mix(c.card,light?'#000000':'#ffffff',.18),
+   '--ink':light?'#2a211b':'#f3eadb','--mute':light?'#5f5448':'#c2b9a8','--acc':c.acc,'--sec':c.sec,'--wood':c.wood,'--wood2':mix(c.wood,'#000000',.3),'--wall':mix(c.bg,c.card,.5),'--rug':mix(c.chair,'#000000',.25),'--chair':c.chair};
+  Object.entries(v).forEach(([k,x])=>r.style.setProperty(k,x));r.style.setProperty('color-scheme',light?'light':'dark')}
+function emptyArt(){return`<svg viewBox="0 0 120 70"><rect x="10" y="60" width="100" height="5" rx="2" fill="var(--wood)"/><rect x="30" y="22" width="12" height="38" rx="2" fill="var(--acc)"/><rect x="44" y="28" width="10" height="32" rx="2" fill="var(--sec)"/><rect x="58" y="30" width="10" height="30" rx="2" fill="var(--line)" transform="rotate(14 63 60)"/></svg>`}
+
+/* ---------- routing ---------- */
+const VIEWS=['start','regal','statistik','erfolge'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));$$('nav.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- toast ---------- */
+let tT,undoFn=null;
+function toast(msg,undo){$('#tmsg').textContent=msg;undoFn=undo||null;$('#tundo').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:2600)}
+$('#tundo').onclick=()=>{undoFn&&undoFn();$('#toast').classList.remove('on')};
+
+/* ---------- persistence ---------- */
+/* changes wait in a queue (kept on the device) until the private store confirms them */
+let PEND={};try{PEND=JSON.parse(localStorage.getItem('readid.pend')||'{}')||{}}catch(_){PEND={}}
+const savePend=()=>{try{localStorage.setItem('readid.pend',JSON.stringify(PEND))}catch(_){}};
+let flushing=false,ready=false,retryT;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function flush(){
+  if(flushing||!cloud||localOnly||!ready)return;flushing=true;let stuck=false;
+  try{const done=new Set();let id;while((id=Object.keys(PEND).find(k=>!done.has(k+PEND[k])))){
+    const op=PEND[id];done.add(id+op);let ok=false,drop=false;
+    for(let t=0;t<4&&!ok&&!drop;t++){
+      try{if(op.startsWith('del'))await col.doc(id).delete();else{const b=S.books[id];if(b)await col.doc(id).set(JSON.parse(JSON.stringify(b)))}ok=true}
+      catch(e){cloudFail(e);if(localOnly)break;if(e?.code==='quota_exceeded'||e?.code==='invalid_argument')drop=true;else await wait(800*(t+1)+Math.random()*600)}}
+    if(localOnly)break;
+    if(!ok&&!drop){stuck=true;break}
+    if(PEND[id]===op){delete PEND[id];savePend()}}}
+  finally{flushing=false}
+  if(Object.keys(PEND).length&&!localOnly){clearTimeout(retryT);retryT=setTimeout(flush,stuck?15000:500)}}
+let pn=0;const mark=(id,op)=>{PEND[id]=op+':'+(++pn)+Date.now();savePend()};
+function putBook(b){S.books[b.id]=b;mark(b.id,'set');saveLocal();render();return flush()}
+function delBook(id){delete S.books[id];mark(id,'del');if(/^y26-/.test(id)){const g=S.settings.gone||[];if(!g.includes(id)){S.settings.gone=g.concat(id);putSettings()}}saveLocal();render();return flush()}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')flush()});
+addEventListener('online',flush);
+let setT;function putSettings(){S.settings._u=Date.now();saveLocal();clearTimeout(setT);setT=setTimeout(async()=>{for(let t=0;t<4&&cloud&&!localOnly;t++){try{await col.doc('_settings').set({...S.settings});break}catch(e){cloudFail(e);if(e?.code==='quota_exceeded'||e?.code==='invalid_argument')break;await wait(800*(t+1))}}},600)}
+function cloudFail(e){if(e&&(e.code==='invalid_argument'||e.code==='not_granted'||e.code==='revoked')){localOnly=true;showWhere()}else if(e&&e.code==='quota_exceeded')toast('Speicher voll: bitte ältere Cover entfernen.')}
+function showWhere(){$('#s-where').textContent=cloud&&!localOnly?'Deine Bücher werden in deinem privaten Bereich gespeichert und erscheinen auf jedem Gerät, auf dem du angemeldet bist. Niemand sonst kann sie sehen.':'Deine Bücher werden auf diesem Gerät gespeichert. Kopiere ab und zu eine Sicherung, damit nichts verloren geht.'}
+
+/* ---------- edit sheet ---------- */
+let cur=null,curCover='';
+const open=id=>{$('#'+id).classList.add('on');document.body.style.overflow='hidden'};
+const close=el=>{el.classList.remove('on');document.body.style.overflow=''};
+$$('[data-close]').forEach(b=>b.onclick=()=>close(b.closest('.sheet')));
+$$('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)close(s)}));
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.sheet.on').forEach(close)});
+function setSeg(sel,attr,val){$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===String(val)))}
+function rateUI(n){$('#f-rate').innerHTML=[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${i<=n?'on':''}" aria-label="${i} Sterne">${star}</button>`).join('');$('#f-rate').dataset.v=n}
+$('#f-rate').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.r;rateUI(+$('#f-rate').dataset.v===v?0:v)};
+let fWish=false;
+function stNow(){const g=k=>$('#f-'+k).value;return g('end')?'gelesen':g('start')?'lese':fWish&&!g('bought')?'wunsch':'sub'}
+function stSync(){const k=stNow();setSeg('#f-st','s',k);$('#f-stnote').hidden=k!=='sub'}
+function setSt(k){const f=x=>$('#f-'+x),t=today();fWish=k==='wunsch';
+  if(k==='wunsch'){['bought','price','start','end'].forEach(x=>f(x).value='')}
+  else{if(!f('bought').value&&!f('start').value&&!f('end').value)f('bought').value=t;
+    if(k==='sub'){f('start').value='';f('end').value=''}
+    if(k==='lese'){if(!f('start').value)f('start').value=t;f('end').value=''}
+    if(k==='gelesen'){if(!f('end').value)f('end').value=f('start').value&&f('start').value>t?f('start').value:t}}
+  stSync()}
+$('#f-st').onclick=e=>{const b=e.target.closest('button');if(b)setSt(b.dataset.s)};
+['#f-bought','#f-start','#f-end'].forEach(x=>$(x).addEventListener('input',()=>{if($(x).value)fWish=false;stSync()}));
+$('#f-format').onclick=e=>{const b=e.target.closest('button');if(b){setSeg('#f-format','f',b.dataset.f);covPrev()}};
+function covPrev(){$('#f-cov').innerHTML=cover({title:$('#f-title').value,author:$('#f-author').value,cover:curCover,format:$('#f-format [aria-pressed=true]')?.dataset.f},1);$('#f-covdel').hidden=!curCover}
+['#f-title','#f-author'].forEach(s=>$(s).addEventListener('input',()=>{if(!curCover)covPrev()}));
+function editBook(id){
+  const b=id?(S.books[id]||DEMO[id]):{format:'print'};cur=b;curCover=b.cover||'';
+  $('#edTitle').textContent=id?'Buch bearbeiten':'Buch hinzufügen';$('#lookupBox').hidden=!!id;$('#demoEdit').hidden=!b.demo;
+  $('#lq').value='';$('#lres').innerHTML='';$('#lnote').textContent='';
+  [['title'],['author'],['year'],['pages'],['bought'],['start'],['end'],['notes'],['series'],['vol']].forEach(([k])=>$('#f-'+k).value=b[k]??'');
+  fWish=!!(b.wish&&!b.bought);stSync();$('#seriesList').innerHTML=[...new Set(all().map(x=>x.series).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('');
+  $('#f-price').value=b.price!=null&&b.price!==''?String(b.price).replace('.',','):'';
+  setSeg('#f-format','f',b.format||'print');rateUI(b.rating||0);covPrev();$('#f-del').hidden=!id;$('#f-save').textContent='Speichern';
+  if(!id)setSt(rmode!=='jahr'&&['wunsch','sub','lese','gelesen'].includes(filt)?filt:'sub');open('edit');if(!id)setTimeout(()=>$('#lq').focus(),50)}
+$('#f-save').onclick=()=>{
+  const v=k=>$('#f-'+k).value.trim();const title=v('title');if(!title){$('#f-title').focus();toast('Bitte einen Titel eingeben.');return}
+  const start=v('start'),end=v('end');if(start&&end&&end<start){toast('Das Enddatum liegt vor dem Start.');return}
+  const pr=parseFloat(v('price').replace(',','.'));
+  const b={id:cur.id||'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,author:v('author'),year:v('year').replace(/\D/g,'').slice(0,4),pages:+v('pages').replace(/\D/g,'')||'',format:$('#f-format [aria-pressed=true]')?.dataset.f||'print',
+    price:isNaN(pr)?'':pr,bought:v('bought'),start,end,rating:+$('#f-rate').dataset.v||0,notes:$('#f-notes').value,series:v('series').slice(0,80),vol:+v('vol').replace(/\D/g,'')||'',wish:fWish&&!v('bought')&&!start&&!end,cover:curCover,created:cur.created||Date.now(),updated:Date.now()};
+  if(cur.demo&&S.settings.gone)S.settings.gone=S.settings.gone.filter(x=>x!==b.id);
+  const before=awards().filter(a=>a.done).length;const isNew=!cur.id;
+  putBook(b);close($('#edit'));
+  const after=awards().filter(a=>a.done);toast(after.length>before?'Neue Auszeichnung: '+after[after.length-1].t+'!':isNew?'Ins Regal gestellt.':'Gespeichert.');
+  if(b.end&&b.end.slice(0,4)!==String(Y)&&!isNew){}};
+$('#f-del').onclick=()=>{const b=cur;close($('#edit'));delBook(b.id);toast('„'+b.title+'“ gelöscht.',()=>{if(S.settings.gone){S.settings.gone=S.settings.gone.filter(x=>x!==b.id);putSettings()}if(!b.demo)putBook(b);else render()})};
+$('#f-covdel').onclick=()=>{curCover='';covPrev()};
+$('#f-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{curCover=await shrink(f);covPrev()}catch(_){toast('Das Bild ließ sich nicht laden.')}e.target.value=''};
+function shrink(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const w=240,h=Math.round(w*1.5),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const s=Math.max(w/im.width,h/im.height);x.drawImage(im,(w-im.width*s)/2,(h-im.height*s)/2,im.width*s,im.height*s);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=u})}
+
+/* ---------- lookup: Open Library where reachable, otherwise Claude ---------- */
+let found=[];
+async function olSearch(q){
+  const isbn=q.replace(/[^0-9X]/gi,'');const url=/^(97[89])?\d{9}[\dX]$/i.test(isbn)?`https://openlibrary.org/search.json?isbn=${isbn}&limit=6`:`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=6&fields=title,author_name,first_publish_year,number_of_pages_median,cover_i`;
+  const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
+  const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw 0;const j=await r.json();
+  return(j.docs||[]).map(d=>({title:d.title,author:(d.author_name||[]).join(', '),year:d.first_publish_year||'',pages:d.number_of_pages_median||'',coverUrl:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:''}))}
+async function aiSearch(q){
+  const sample=await window.claude?.use?.('sample');if(!sample)throw 0;
+  const v=await sample.json(`Du hilfst in einer Lese-App, ein Buch zu finden. Suchanfrage (Titel, Autor:in oder ISBN): "${q.replace(/"/g,"'")}". Gib bis zu 4 passende, real existierende Bücher als JSON-Array zurück, jedes Objekt mit: title (${tl('Titel der deutschen Ausgabe, falls es eine gibt','title of the English edition')}), author, year (Jahr der Erstveröffentlichung, Zahl), pages (ungefähre Seitenzahl der gängigen deutschen Ausgabe, Zahl). Wenn du dir bei einem Feld nicht sicher bist, setze null. Erfinde keine Bücher. Bei einer ISBN, die du nicht sicher kennst, gib ein leeres Array zurück.`,{modelTier:'quick'});
+  const arr=Array.isArray(v)?v:(v&&Array.isArray(v.books)?v.books:[]);
+  return arr.filter(x=>x&&x.title).map(x=>({title:String(x.title),author:String(x.author||''),year:x.year?String(x.year):'',pages:x.pages||''}))}
+$('#lgo').onclick=doLookup;$('#lq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doLookup()}});
+async function doLookup(){
+  const q=$('#lq').value.trim();if(!q)return;$('#lnote').textContent='Suche läuft …';$('#lres').innerHTML='';let src='Open Library';
+  try{found=await olSearch(q)}catch(_){try{src='Claude';found=await aiSearch(q)}catch(e){found=null}}
+  if(!found){$('#lnote').textContent='Die Suche ist hier gerade nicht erreichbar. Trag das Buch einfach von Hand ein.';return}
+  if(!found.length){$('#lnote').textContent='Nichts gefunden. Probier es mit weniger Wörtern oder trag es von Hand ein.';return}
+  $('#lnote').textContent=src==='Claude'?'Vorschläge von Claude. Bitte kurz prüfen, besonders Seitenzahl und Jahr.':'Ergebnisse von Open Library.';
+  $('#lres').innerHTML=found.map((r,i)=>`<button data-i="${i}">${r.coverUrl?`<img src="${esc(r.coverUrl)}" alt="" onerror="this.remove()">`:''}<span><b>${esc(r.title)}</b><br><span class="note">${esc(r.author)}${r.year?' · '+esc(r.year):''}${r.pages?' · '+esc(r.pages)+' S.':''}</span></span></button>`).join('')}
+$('#lres').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=found[+b.dataset.i];
+  $('#f-title').value=r.title;$('#f-author').value=r.author;$('#f-year').value=r.year||'';$('#f-pages').value=r.pages||'';
+  $('#lres').innerHTML='';$('#lnote').textContent='Übernommen. Ergänze jetzt Format und Daten.';covPrev();
+  if(r.coverUrl){try{const res=await fetch(r.coverUrl);if(res.ok){curCover=await shrink(await res.blob());covPrev()}}catch(_){}}};
+
+/* ---------- photo recognition ---------- */
+function toJpeg(blob,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=rej;im.src=u})}
+$('#f-scan').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  $('#lnote').textContent='Foto wird gelesen …';$('#lres').innerHTML='';
+  try{curCover=await shrink(f);covPrev()}catch(_){}
+  let sample=null;try{sample=await window.claude?.use?.('sample');const lim=sample&&await sample.limits?.();if(lim&&!lim.images)sample=null}catch(_){sample=null}
+  if(!sample){$('#lnote').textContent='Die Foto-Erkennung ist hier nicht verfügbar. Das Foto ist als Cover übernommen, Titel und Autor:in bitte von Hand eintragen.';return}
+  try{const img=await toJpeg(f,1280);
+    const v=await sample.json('Auf dem Foto ist ein Buch (Cover, Rückseite oder Impressum), ein E-Book-Cover oder ein Hörbuch-Cover. Lies ab, was zu sehen ist, und ergänze, was du sicher weißt. Antworte nur mit einem JSON-Objekt: {"title": Titel wie auf dem Cover, "author": Autor:in(nen), "year": Jahr der Erstveröffentlichung als Zahl oder null, "pages": ungefähre Seitenzahl der gängigen Ausgabe als Zahl oder null, "isbn": ISBN falls lesbar oder null, "format": "audio" wenn es eindeutig ein Hörbuch ist, sonst null}. Wenn kein Buch zu erkennen ist, gib {"title": null} zurück. Erfinde nichts.',{images:[img],modelTier:'default'});
+    if(!v||!v.title){$('#lnote').textContent='Auf dem Foto war kein Titel zu erkennen. Probier es mit mehr Licht und dem Cover formatfüllend.';return}
+    $('#f-title').value=String(v.title);if(v.author)$('#f-author').value=String(v.author);if(v.year)$('#f-year').value=String(v.year).replace(/\D/g,'').slice(0,4);if(v.pages)$('#f-pages').value=String(v.pages).replace(/\D/g,'');
+    if(v.format==='audio')setSeg('#f-format','f','audio');covPrev();
+    $('#lnote').textContent='Erkannt: „'+v.title+'“. Bitte kurz prüfen, besonders Jahr und Seitenzahl.'}
+  catch(err){$('#lnote').textContent=err&&err.code==='not_granted'?'Du hast die Foto-Erkennung nicht erlaubt. Titel und Autor:in bitte von Hand eintragen.':'Das hat gerade nicht geklappt. Versuch es gleich noch einmal oder trag das Buch von Hand ein.'}};
+
+/* ---------- shelf as image ---------- */
+let picBlob=null;
+let shotFmt='feed';
+async function shelfImage(fmt=shotFmt){
+  const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim()||'#000';
+  try{await Promise.all(['700 60px Fraunces','600 26px Fraunces','700 28px Nunito','600 24px Nunito'].map(f=>document.fonts.load(f)))}catch(_){}
+  const s=stats(Y),goal=+S.settings.goal||0,n=s.read.length,story=fmt==='story',W=1080,H=story?1920:1350,P=story?64:44;
+  const imgs={};await Promise.all([...new Set(MDECO)].map(k=>new Promise(r=>{const im=new Image();im.onload=()=>{imgs[k]=im;r()};im.onerror=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 92">${DECO[k]}</svg>`)})));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const acc=V('--acc');
+  x.fillStyle=V('--bg');x.fillRect(0,0,W,H);
+  /* header */
+  let y=P+(story?120:0);x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle=V('--ink');x.font=`700 ${story?78:62}px Fraunces, Georgia, serif`;x.fillText(tr('Mein Lesejahr '+Y),W/2,y+(story?70:56));y+=story?96:76;
+  if(S.settings.name){x.font=`600 ${story?32:26}px Nunito, sans-serif`;x.fillStyle=V('--mute');x.fillText(S.settings.name,W/2,y+(story?34:28));y+=story?60:48}
+  const msg=goal&&n>goal?`Ziel um ${n-goal} ${n-goal===1?'Buch':'Bücher'} übertroffen!`:goal&&n>=goal?'Jahresziel erreicht!':goal?`Noch ${goal-n} bis zum Ziel`:`${n} ${n===1?'Buch':'Bücher'} gelesen`;
+  {const big=goal?`${n} / ${goal}`:String(n);x.font=`700 ${story?64:52}px Fraunces, serif`;const bw=x.measureText(big).width;x.font=`700 ${story?32:27}px Nunito, sans-serif`;const mw=x.measureText(msg).width;
+   const tw=bw+28+mw,pw=tw+64,ph=story?96:80,px=(W-pw)/2;y+=6;x.fillStyle=V('--card');x.beginPath();x.roundRect?x.roundRect(px,y,pw,ph,ph/2):x.rect(px,y,pw,ph);x.fill();
+   x.textAlign='left';x.fillStyle=acc;x.font=`700 ${story?64:52}px Fraunces, serif`;x.textBaseline='middle';x.fillText(big,px+32,y+ph/2+3);
+   x.fillStyle=V('--ink');x.font=`700 ${story?32:27}px Nunito, sans-serif`;x.fillText(tr(msg),px+32+bw+28,y+ph/2+2);x.textBaseline='alphabetic';y+=ph+(story?44:26)}
+  /* bookcase: 3 x 4 grid of months */
+  const foot=story?150:62,FR=20,cx0=P,cw=W-2*P,ch=H-y-foot,COLS=3,ROWS=4,DIV=14,BOARD=14;
+  x.fillStyle=V('--wood2');x.beginPath();x.roundRect?x.roundRect(cx0,y,cw,ch,14):x.rect(cx0,y,cw,ch);x.fill();
+  const iw=(cw-2*FR-(COLS-1)*DIV)/COLS,ih=(ch-2*FR-(ROWS-1)*BOARD-BOARD)/ROWS;
+  const now=new Date(),cy=now.getFullYear(),last=Y<cy?11:Y>cy?-1:now.getMonth();
+  for(let i=0;i<12;i++){const col=i%COLS,row=Math.floor(i/COLS),bx=cx0+FR+col*(iw+DIV),by=y+FR+row*(ih+BOARD);
+    x.fillStyle=V('--bg2');x.fillRect(bx,by,iw,ih);
+    x.fillStyle='rgba(0,0,0,.22)';x.fillRect(bx,by,iw,8);
+    x.fillStyle=V('--wood');x.fillRect(bx-4,by+ih,iw+8,BOARD);
+    const bs=s.pm[i].g.slice().sort((a,b)=>a.end<b.end?-1:1);
+    x.textAlign='left';x.fillStyle=i>last?V('--mute'):V('--ink');x.font=`700 ${story?30:25}px Fraunces, serif`;x.fillText(MONL[i],bx+14,by+(story?44:36));
+    if(bs.length){x.textAlign='right';x.fillStyle=V('--mute');x.font=`600 ${story?24:20}px Nunito, sans-serif`;x.fillText(String(bs.length),bx+iw-14,by+(story?44:36))}
+    const top=by+(story?64:50),avH=by+ih-top-4,avW=iw-24;
+    if(!bs.length){if(i<=last){x.textAlign='center';x.fillStyle=V('--mute');x.font=`600 ${story?24:20}px Nunito, sans-serif`;x.fillText(tr('Lesepause'),bx+iw/2,by+ih/2+20)}continue}
+    /* spines at 2x css size, then scaled to fit */
+    const items=bs.map(b=>{const pg=+b.pages||300;return{b,h:Math.round(Math.min(168,Math.max(118,110+pg/12)))*2,w:Math.round(Math.min(48,Math.max(30,26+pg/50)))*2}});
+    const gap=6,sumW=items.reduce((a,it)=>a+it.w+gap,0)-gap,deco={deco:MDECO[i],w:128,h:184};
+    let f=Math.min(avH/336,avW/sumW,story?1.05:.9);const withDeco=(sumW+gap+deco.w)*f<=avW;const all=withDeco?(i%2?[...items,deco]:[deco,...items]):items;
+    const totW=all.reduce((a,it)=>a+it.w+gap,0)-gap;let rx=bx+(iw-totW*f)/2;const base=by+ih;
+    x.save();x.translate(rx,base);x.scale(f,f);let sx=0;
+    all.forEach(it=>{if(it.deco){imgs[it.deco]&&x.drawImage(imgs[it.deco],sx,-it.h,it.w,it.h)}else spineC(x,it,sx,0);sx+=it.w+gap});x.restore()}
+  x.textAlign='center';x.fillStyle=V('--mute');x.font=`600 ${story?28:22}px Nunito, sans-serif`;x.fillText(tr('Eselsohr · meine Leseecke'),W/2,H-foot/2+(story?-10:8));
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+function spineC(x,it,sx,base){const b=it.b,col=SPINE[hash(b.title+b.author)%12],dk=['#c08a3e','#b8a37a','#d1b07a'].includes(col),y0=base-it.h;
+  x.fillStyle=col;x.beginPath();x.roundRect?x.roundRect(sx,y0,it.w,it.h,[8,8,2,2]):x.rect(sx,y0,it.w,it.h);x.fill();
+  x.fillStyle='rgba(0,0,0,.18)';x.fillRect(sx+it.w-8,y0,8,it.h);x.fillStyle='rgba(255,255,255,.22)';x.fillRect(sx,y0+10,it.w,6);x.fillRect(sx,base-30,it.w,6);
+  if(b.rating===5){x.fillStyle=V2('--acc');x.beginPath();x.moveTo(sx+4,y0);x.lineTo(sx+18,y0);x.lineTo(sx+18,y0+44);x.lineTo(sx+11,y0+34);x.lineTo(sx+4,y0+44);x.fill()}
+  if((S.settings.favY||{})[(b.end||'').slice(0,4)]===b.id){x.save();x.shadowColor='rgba(255,213,138,.9)';x.shadowBlur=40;x.strokeStyle='#f3cf7a';x.lineWidth=5;x.strokeRect(sx-3,y0-3,it.w+6,it.h+6);x.restore()}
+  x.save();x.translate(sx+it.w/2,y0+24);x.rotate(Math.PI/2);x.fillStyle=dk?'#2a1d14':'#f8efe0';
+  const t=b.title||'Ohne Titel',maxL=it.h-60;let fs=t.length>34?21:t.length>20?24:27;x.font=`600 ${fs}px Fraunces, serif`;
+  const words=t.split(' '),lines=[''];words.forEach(w=>{const tr=(lines[lines.length-1]+' '+w).trim();if(x.measureText(tr).width<=maxL||!lines[lines.length-1])lines[lines.length-1]=tr;else lines.push(w)});
+  let L=lines.slice(0,it.w>=60?2:1);if(lines.length>L.length){let l=L[L.length-1];while(l&&x.measureText(l+' …').width>maxL)l=l.slice(0,-1);L[L.length-1]=l+' …'}
+  x.textBaseline='middle';x.textAlign='left';const lh=fs*1.1;L.forEach((l,k)=>x.fillText(l,0,(k-(L.length-1)/2)*lh));x.restore();
+  if(b.format==='audio'||b.format==='ebook'){x.fillStyle=dk?'rgba(42,29,20,.7)':'rgba(255,248,232,.8)';x.font='600 18px Nunito, sans-serif';x.textAlign='center';x.fillText(b.format==='audio'?'♪':'▯',sx+it.w/2,base-8);x.textAlign='left'}}
+async function showPic(){
+  $('#picImg').src=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(picBlob)});
+  let ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([picBlob],picName||'Eselsohr.png',{type:'image/png'})]}))}catch(_){}
+  $('#picShare').hidden=!ok;$('#picNote').textContent=ok?'Tipp auf „Teilen“ und wähle „Bild sichern“, dann landet es in deinen Fotos. Von dort kannst du es auch direkt posten.':'Auf dem Handy kannst du das Bild lange drücken und „Zu Fotos hinzufügen“ wählen.'}
+$('#picShare').onclick=async()=>{if(!picBlob)return;try{await navigator.share({files:[new File([picBlob],picName||'Eselsohr.png',{type:'image/png'})],title:picName.replace('.png','')})}catch(e){if(e&&e.name==='AbortError')return;$('#picShare').hidden=true;$('#picNote').textContent='Teilen ist hier leider gesperrt. Drück das Bild lange und wähle „Zu Fotos hinzufügen“, oder speichere es als Datei.'}};
+let picKind='shelf';
+async function drawShelfPic(){setSeg('#picFmt','f',shotFmt);const aw=picKind==='awards';picBlob=await(aw?awardImage(shotFmt):shelfImage(shotFmt));picName=(aw?tl('Auszeichnungen-','Awards-'):tl('Lesejahr-','Reading-year-'))+Y+(shotFmt==='story'?'-Story':'')+'.png';await showPic()}
+$('#picFmt').onclick=async e=>{const b=e.target.closest('button');if(!b||b.dataset.f===shotFmt)return;shotFmt=b.dataset.f;try{await drawShelfPic()}catch(_){toast('Das Bild ließ sich nicht erstellen.')}};
+const V2=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+document.addEventListener('click',async e=>{if(!e.target.closest('#shot'))return;const bt=e.target.closest('#shot');bt.disabled=true;bt.textContent='Bild wird gemalt …';
+  try{picKind='shelf';await drawShelfPic();$('#picTitle').textContent='Dein Lesejahr als Bild';$('#picFmt').hidden=false;$('#picSave').hidden=false;open('pic')}catch(err){toast('Das Bild ließ sich nicht erstellen.')}
+  bt.disabled=false;bt.textContent='Regal als Bild speichern'});
+$('#picSave').onclick=async()=>{if(!picBlob)return;const dl=await window.claude?.use?.('downloads');if(!dl){const u=URL.createObjectURL(picBlob),a=document.createElement('a');a.href=u;a.download=picName||('Lesejahr-'+Y+'.png');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return}try{await dl.save({filename:picName||('Lesejahr-'+Y+'.png'),data:picBlob});toast('Bild gespeichert.')}catch(e){if(e&&e.code==='host_unavailable')toast('Hier kann nicht gespeichert werden. Drück das Bild lange, um es zu sichern.');else if(e&&e.code!=='declined')toast('Speichern hat nicht geklappt.')}};
+
+async function awardImage(fmt=shotFmt){
+  const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim()||'#000';
+  try{await Promise.all(['700 60px Fraunces','600 26px Nunito'].map(f=>document.fonts.load(f)))}catch(_){}
+  const story=fmt==='story',won=awards(Y).filter(a=>a.done),W=1080,H=story?1920:1350,P=story?64:48;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle=V('--bg');x.fillRect(0,0,W,H);x.textAlign='center';
+  let y=P+(story?120:0);
+  x.fillStyle=V('--ink');x.font=`700 ${story?74:60}px Fraunces, Georgia, serif`;x.fillText(tr('Meine Auszeichnungen '+Y),W/2,y+(story?70:56));y+=story?136:110;
+  x.fillStyle=V('--acc');x.font=`700 ${story?34:29}px Nunito, sans-serif`;x.fillText(tr(`${won.length} von ${AW.length} gesammelt · ${stats(Y).read.length} Bücher gelesen`),W/2,y);y+=story?20:14;
+  if(S.settings.name){x.fillStyle=V('--mute');x.font=`600 ${story?30:25}px Nunito, sans-serif`;x.fillText(S.settings.name,W/2,y+(story?40:34));y+=story?52:44}
+  y+=story?44:28;
+  const foot=story?150:64,avH=H-y-foot,avW=W-2*P,gap=story?18:14,n=Math.max(1,won.length);
+  /* pick the column count that gives the biggest cards */
+  let best=null;for(let cols=2;cols<=5;cols++){const rows=Math.ceil(n/cols),cw=(avW-(cols-1)*gap)/cols,ch=Math.min(cw*1.08,(avH-(rows-1)*gap)/rows),k=Math.min(cw/320,ch/380);if(!best||k>best.k)best={cols,rows,cw,ch,k}}
+  const {cols,rows,cw,ch,k}=best,gridH=rows*ch+(rows-1)*gap;y+=Math.max(0,(avH-gridH)/2);
+  const imgs=await Promise.all(won.map(a=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(medal(a.col,false).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"').replace(/var\(--sec\)/g,V('--sec')))})));
+  const wrap=(t,max)=>{const w=t.split(' '),L=[''];w.forEach(z=>{const tt=(L[L.length-1]+' '+z).trim();if(x.measureText(tt).width<=max||!L[L.length-1])L[L.length-1]=tt;else L.push(z)});return L};
+  won.forEach((a,i)=>{const r=Math.floor(i/cols),inRow=Math.min(cols,won.length-r*cols),rowW=inRow*cw+(inRow-1)*gap,x0=(W-rowW)/2+(i%cols)*(cw+gap),y0=y+r*(ch+gap),cx=x0+cw/2;
+    x.fillStyle=V('--card');x.beginPath();x.roundRect?x.roundRect(x0,y0,cw,ch,26*k):x.rect(x0,y0,cw,ch);x.fill();
+    const ms=Math.min(cw*.6,ch*.52),fs=Math.max(20,Math.round(31*k));x.fillStyle=V('--ink');x.font=`700 ${fs}px Fraunces, serif`;
+    const L=wrap(a.t,cw-36*k).slice(0,3),contH=ms+fs*.5+L.length*fs*1.15,top=y0+(ch-contH)/2;
+    imgs[i]&&x.drawImage(imgs[i],cx-ms/2,top,ms,ms);const ty=top+ms+fs*1.15;L.forEach((l,q)=>x.fillText(l,cx,ty+q*fs*1.15))});
+  if(!won.length){x.fillStyle=V('--mute');x.font='600 30px Nunito, sans-serif';x.fillText(tl('Noch keine Auszeichnungen in diesem Jahr.','No awards yet this year.'),W/2,y+avH/2)}
+  x.fillStyle=V('--mute');x.font=`600 ${story?28:22}px Nunito, sans-serif`;x.fillText(tr('Eselsohr · meine Leseecke'),W/2,H-foot/2+(story?-10:8));
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+let picName='';
+$('#awShot').onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;bt.textContent='Bild wird gemalt …';
+  try{picKind='awards';await drawShelfPic();$('#picFmt').hidden=false;$('#picTitle').textContent='Deine Auszeichnungen als Bild';$('#picSave').hidden=false;open('pic')}catch(_){toast('Das Bild ließ sich nicht erstellen.')}
+  bt.disabled=false;bt.textContent='Auszeichnungen als Bild speichern'};
+
+/* ---------- series & wishlist ---------- */
+function seriesView(qq){const G={};all().filter(b=>b.series).forEach(b=>{const k=b.series.trim();(G[k]=G[k]||[]).push(b)});
+  let ks=Object.keys(G).sort((a,b)=>a.localeCompare(b,'de'));if(qq)ks=ks.filter(k=>(k+' '+G[k].map(b=>b.author).join(' ')).toLowerCase().includes(qq));
+  $('#list').innerHTML=ks.length?ks.map(k=>{const bs=G[k].sort((a,b)=>(+a.vol||99)-(+b.vol||99)),rd=bs.filter(b=>b.end).length,cur=bs.find(b=>status(b)==='lese'),next=bs.find(b=>!b.end&&!b.start);
+    const now=cur?`Du liest gerade Band ${esc(cur.vol||'?')}: ${esc(cur.title)}`:rd===bs.length?'Alle eingetragenen Bände gelesen. Gibt es mehr? Mit ＋ fügst du den nächsten Band hinzu.':next?`Als Nächstes: Band ${esc(next.vol||'?')}${next.wish&&!next.bought?' (auf der Wunschliste)':''}`:'';
+    return`<div class="ser"><h3>${esc(k)}</h3><span class="note">${esc(bs[0].author||'')}</span><div class="pb"><i style="width:${rd/bs.length*100}%"></i></div><p class="note" style="margin:0"><b style="color:var(--ink)">${rd} von ${bs.length} gelesen.</b> ${now}</p><div class="vols">${bs.map(b=>{const t=status(b);return`<button data-id="${esc(b.id)}" class="${t==='gelesen'?'g':t==='lese'?'l':t==='wunsch'?'w':''}" aria-label="Band ${esc(b.vol??'')}: ${esc(b.title)}">${esc(b.vol===''||b.vol==null?'·':b.vol)}</button>`}).join('')}<button class="addv" data-s="${esc(k)}" aria-label="Nächsten Band hinzufügen">＋</button></div></div>`}).join('')+'<p class="note">Gold: gelesen · Grün: liest du gerade · gestrichelt: Wunschliste</p>'
+   :`<div class="empty">${emptyArt()}<p>Noch keine Reihen. Lege eine an oder trag bei einem Buch die Reihe und den Band ein.</p></div>`}
+document.addEventListener('click',async e=>{const a=e.target.closest('.vols .addv');if(a){const k=a.dataset.s,bs=all().filter(b=>(b.series||'').trim()===k),mx=Math.max(0,...bs.map(b=>+b.vol||0)),f=bs[bs.length-1]||{};
+    await putBook({id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:`${k} – Band ${mx+1}`,author:f.author||'',series:k,vol:mx+1,format:f.format||'print',wish:true,bought:'',start:'',end:'',rating:0,notes:'',cover:'',year:'',pages:'',created:Date.now(),updated:Date.now()});
+    toast(`Band ${mx+1} auf die Wunschliste gesetzt. Tippe ihn an, um den Titel einzutragen.`);return}
+  const v=e.target.closest('.vols button');if(v&&v.dataset.id)editBook(v.dataset.id)});
+$('#serNew').onclick=async()=>{['name','author','titles'].forEach(k=>$('#r-'+k).value='');$('#r-n').value=3;$('#r-from').value=1;$('#r-note').textContent='';setSeg('#r-format','f','print');setSeg('#r-state','s','sub');open('ser');
+  const sm=await window.claude?.use?.('sample');$('#r-ai').hidden=!sm};
+$('#r-format').onclick=e=>{const b=e.target.closest('button');b&&setSeg('#r-format','f',b.dataset.f)};
+$('#r-state').onclick=e=>{const b=e.target.closest('button');b&&setSeg('#r-state','s',b.dataset.s)};
+$('#r-ai').onclick=async()=>{const name=$('#r-name').value.trim();if(!name){toast('Bitte zuerst den Namen der Reihe eintragen.');return}
+  $('#r-note').textContent='Claude sucht die Bände …';try{const sm=await window.claude.use('sample');
+  const v=await sm.json(`Buchreihe: "${name.replace(/"/g,"'")}"${$('#r-author').value?` von ${$('#r-author').value.replace(/"/g,"'")}`:''}. Gib die Bände der Reihe in Reihenfolge als JSON zurück: {"author": Autor:in, "books": [{"vol": Zahl, "title": ${tl('deutscher Titel falls vorhanden','English title')}, "year": Jahr der Erstveröffentlichung oder null, "pages": ungefähre Seitenzahl oder null}]}. Nur Bände, die du sicher kennst. Wenn du die Reihe nicht kennst: {"books": []}.`,{modelTier:'quick'});
+  const bs=(v&&Array.isArray(v.books)?v.books:[]).filter(x=>x&&x.title);if(!bs.length){$('#r-note').textContent='Claude kennt diese Reihe nicht sicher. Trag die Titel bitte selbst ein.';return}
+  aiSer=bs;$('#r-titles').value=bs.map(x=>String(x.title)).join('\n');$('#r-n').value=bs.length;$('#r-from').value=+bs[0].vol||1;if(v.author&&!$('#r-author').value)$('#r-author').value=String(v.author);
+  $('#r-note').textContent='Vorschlag übernommen. Bitte kurz prüfen.'}catch(e){$('#r-note').textContent='Das hat gerade nicht geklappt. Trag die Titel bitte selbst ein.'}};
+let aiSer=null;
+$('#r-titles').addEventListener('input',()=>{aiSer=null});
+$('#r-go').onclick=async()=>{const name=$('#r-name').value.trim().slice(0,80);if(!name){$('#r-name').focus();toast('Bitte einen Namen eingeben.');return}
+  const lines=$('#r-titles').value.split('\n').map(x=>x.trim()).filter(Boolean),n=Math.min(40,Math.max(1,lines.length||+$('#r-n').value||1)),from=Math.max(1,+$('#r-from').value||1);
+  const wish=$('#r-state [aria-pressed=true]')?.dataset.s==='wunsch',fmt=$('#r-format [aria-pressed=true]')?.dataset.f||'print',author=$('#r-author').value.trim();
+  for(let i=0;i<n;i++){const ai=aiSer&&aiSer[i];await putBook({id:'b'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,5),title:lines[i]||`${name} – Band ${from+i}`,author,series:name,vol:from+i,year:ai&&ai.year?String(ai.year):'',pages:ai&&+ai.pages||'',format:fmt,wish,bought:wish?'':today(),start:'',end:'',rating:0,notes:'',cover:'',created:Date.now(),updated:Date.now()})}
+  close($('#ser'));aiSer=null;filt='reihen';rmode='liste';render();toast(`${n} Bände von „${name}“ angelegt.`)};
+function wishText(){const W=all().filter(b=>status(b)==='wunsch').sort((a,b)=>(a.series||a.title).localeCompare(b.series||b.title,'de')||(+a.vol||0)-(+b.vol||0));
+  return(S.settings.name?tl(`Bücherwünsche von ${S.settings.name}`,`${S.settings.name}’s book wishes`):tl('Meine Bücherwünsche','My book wishes'))+'\n\n'+W.map(b=>`• ${b.title}${b.author?' – '+b.author:''}${b.series&&!b.title.includes(b.series)?` (${b.series}${b.vol?tl(', Band ',', vol. ')+b.vol:''})`:''}${b.format&&b.format!=='print'?' ['+FMT[b.format]+']':''}${b.isbn?' · ISBN '+b.isbn:''}`).join('\n')+tl('\n\nAus meiner Leseecke Eselsohr','\n\nFrom my reading nook Eselsohr')}
+$('#wishShare').onclick=async()=>{const W=all().filter(b=>status(b)==='wunsch');if(!W.length){toast('Deine Wunschliste ist noch leer.');return}const t=wishText();
+  try{if(navigator.share){await navigator.share({title:'Meine Bücherwünsche',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);toast('Wunschliste kopiert. Füge sie in eine Nachricht ein.')}catch(_){$('#wishTxt').hidden=false;$('#wishTxt').value=t;$('#wishTxt').select();toast('Text markiert: bitte selbst kopieren.')}};
+
+/* ---------- list clicks ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('.book,.reading button,.sp');if(b&&b.dataset.id)editBook(b.dataset.id);
+  const f=e.target.closest('#rtabs .chip');if(f){if(f.dataset.f==='regal')rmode='jahr';else{rmode='liste';filt=f.dataset.f}try{localStorage.setItem('readid.rmode',rmode)}catch(_){}render()}
+  const m=e.target.closest('.mo');if(m){selM=selM===+m.dataset.m?null:+m.dataset.m;render()}});
+$('#q').addEventListener('input',render);
+let rmode='jahr';try{rmode=localStorage.getItem('readid.rmode')||'jahr'}catch(_){}
+const FI={ebook:'<svg class="fi" viewBox="0 0 12 12"><rect x="2.5" y="1" width="7" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',audio:'<svg class="fi" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8V6a4 4 0 0 1 8 0v2"/><rect x="1.5" y="7" width="2.5" height="3.5" rx="1" fill="currentColor"/><rect x="8" y="7" width="2.5" height="3.5" rx="1" fill="currentColor"/></svg>',print:''};
+const POT='<path d="M16 70h32l-4 20H20z" fill="#8a6a3a"/><path d="M14 66h36v6H14z" fill="#a8834a"/>';
+const DECO={
+ tree:'<path d="M32 8l14 22h-6l10 18h-7l11 20H10l11-20h-7l10-18h-6z" fill="#2f5d50"/><path d="M32 8l14 22h-6l10 18h-7l11 20H32z" fill="rgba(0,0,0,.15)"/><circle cx="32" cy="7" r="3.5" fill="#f2c94c"/><circle cx="26" cy="36" r="2.2" fill="#d9534f"/><circle cx="38" cy="52" r="2.2" fill="#f2c94c"/><circle cx="22" cy="60" r="2.2" fill="#e8e1d0"/><circle cx="40" cy="30" r="2" fill="#e8e1d0"/><rect x="29" y="68" width="6" height="6" fill="#5a3826"/><path d="M20 74h24l-3 16H23z" fill="#8c3b32"/>',
+ tulip:'<path d="M24 66q-2-24 6-34M32 66v-36M40 66q2-24-6-34" stroke="#5c7a3a" stroke-width="2.5" fill="none"/><path d="M24 30q-6-10 2-16 3 4 4 0 6 6 0 16z" fill="#d9738f"/><path d="M28 26q-6-10 2-16 3 4 4 0 6 6 0 16z" transform="translate(4 2)" fill="#e58fa6"/><path d="M36 32q-6-10 2-16 3 4 4 0 6 6 0 16z" fill="#c95c79"/>'+POT,
+ fern:'<g fill="#6f9a6a">'+[...Array(7)].map((_,i)=>`<path d="M32 66Q${18+i*4} ${40-i*3} ${8+i*8} ${22+Math.abs(3-i)*5}Q${24+i*3} ${44-i} 32 66z"/>`).join('')+'</g>'+POT,
+ candle:'<rect x="18" y="44" width="12" height="40" rx="2" fill="#efe6d2"/><rect x="34" y="54" width="12" height="30" rx="2" fill="#e6d9bd"/><path d="M24 44q-4-6 0-12 4 6 0 12z" fill="#f6b24a"/><path d="M40 54q-4-6 0-12 4 6 0 12z" fill="#f6b24a"/><circle cx="24" cy="38" r="12" fill="#ffd58a" opacity=".18"/><rect x="12" y="84" width="40" height="5" rx="2" fill="#b8a37a"/>',
+ tea:'<path d="M14 56h28v18a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z" fill="#c8d6cf"/><path d="M42 60a6 6 0 0 1 0 12" stroke="#c8d6cf" stroke-width="3" fill="none"/><path d="M24 50q3-8 0-14M32 50q3-8 0-14" stroke="#efe6d2" stroke-width="1.5" fill="none" opacity=".6"/><rect x="8" y="84" width="44" height="4" rx="2" fill="#b8a37a"/>',
+ globe:'<circle cx="32" cy="40" r="22" fill="#3f6f86"/><path d="M20 30q8-4 10 4t-6 10q-4 4-2 10M40 24q8 6 2 14t6 14" stroke="#9fc08a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 40a24 24 0 0 0 48 0" stroke="#c08a3e" stroke-width="3" fill="none"/><path d="M32 64v14M20 86h24l-4-8H24z" fill="#c08a3e" stroke="#c08a3e" stroke-width="3"/>',
+ pumpkin:'<ellipse cx="22" cy="74" rx="12" ry="14" fill="#d8782f"/><ellipse cx="42" cy="74" rx="12" ry="14" fill="#d8782f"/><ellipse cx="32" cy="74" rx="11" ry="15" fill="#e88a3a"/><path d="M32 60q0-8 5-10" stroke="#5c7a3a" stroke-width="3" fill="none"/>',
+ sun:'<path d="M32 90V40" stroke="#5c7a3a" stroke-width="3"/><path d="M32 70q-12-4-14 4 8 4 14-4z" fill="#5c7a3a"/><g fill="#f2c94c">'+[...Array(10)].map((_,i)=>`<ellipse cx="32" cy="22" rx="4" ry="9" transform="rotate(${i*36} 32 32)"/>`).join('')+'</g><circle cx="32" cy="32" r="8" fill="#6b4430"/>'};
+const MDECO=['candle','tea','fern','tulip','tulip','sun','globe','fern','pumpkin','pumpkin','candle','tree'];
+function deco(i){return`<div class="slot" aria-hidden="true"><svg class="deco" viewBox="0 0 64 92">${DECO[MDECO[i]]}</svg></div>`}
+function spine(b){const pg=+b.pages||300,h=Math.round(Math.min(168,Math.max(118,110+pg/12))),w=Math.round(Math.min(48,Math.max(30,26+pg/50)));
+  const c=SPINE[hash(b.title+b.author)%12],t=b.title||'Ohne Titel',dk=['#c08a3e','#b8a37a','#d1b07a'].includes(c);
+  const yfv=(S.settings.favY||{})[(b.end||'').slice(0,4)]===b.id;
+  return`<div class="slot${yfv?' yfs':''}"><button class="sp${b.demo?' demo':''}${(S.settings.favY||{})[(b.end||'').slice(0,4)]===b.id?' yf':''}" data-id="${esc(b.id)}" style="height:${h}px;width:${w}px;background:${c};${dk?'color:#2a1d14;':''}font-size:${t.length>34?10.5:t.length>20?12:13.5}px" aria-label="${esc(t)}, beendet am ${fmtD(b.end)}"><span>${esc(t)}</span>${FI[b.format]||''}${b.rating===5?'<i class="rb"></i>':''}${(S.settings.favY||{})[(b.end||'').slice(0,4)]===b.id?'<i class="sh"></i>':''}</button></div>`}
+let favAll=false;
+function favCard(s){
+  const fy=(S.settings.favY||{})[Y],fav=fy&&s.read.find(b=>b.id===fy);
+  if(fav){$('#favCard').innerHTML=`<h3 style="margin-bottom:4px">Dein Eselsöhrchen ${Y}</h3><p class="note" style="margin:0 0 10px">Dein liebstes Buch des Jahres</p><button class="book" data-id="${esc(fav.id)}" style="background:var(--card2)">${cover(fav)}<div class="bi"><b>${esc(fav.title)}</b><span class="au">${esc(fav.author)}</span><div class="meta">${stars(fav.rating)}</div>${fav.notes?`<q>${esc(fav.notes.length>140?fav.notes.slice(0,140)+' …':fav.notes)}</q>`:''}</div></button><div class="acts" style="margin:10px 0 0"><button class="btn" id="favRe">Anders entscheiden</button></div>`;return}
+  if(!s.read.length){$('#favCard').innerHTML=`<h3>Dein Eselsöhrchen ${Y}</h3><p class="note">Sobald du Bücher ausgelesen hast, darfst du hier dein liebstes Buch des Jahres wählen.</p>`;return}
+  const ohr=s.read.filter(b=>b.rating===5).sort((a,b)=>a.end<b.end?-1:1),rest=s.read.filter(b=>b.rating!==5).sort((a,b)=>(b.rating||0)-(a.rating||0)||(a.end<b.end?-1:1));
+  const L=ohr.length&&!favAll?ohr:ohr.concat(rest);
+  const it=b=>`<button data-fav="${esc(b.id)}">${cover(b)}${esc(b.title.length>34?b.title.slice(0,32)+' …':b.title)}${b.rating===5?`<small>${MONL[+b.end.slice(5,7)-1]}</small>`:''}</button>`;
+  $('#favCard').innerHTML=`<h3 style="margin-bottom:4px">Welches war dein liebstes Buch ${Y}?</h3><p class="note" style="margin:0 0 10px">${ohr.length&&!favAll?'Hier sind deine 5-Sterne-Bücher, die Eselsöhrchen der Monate. Tipp auf dein liebstes.':'Tipp auf das Buch, das dir am meisten bedeutet hat.'}</p><div class="pick">${L.map(it).join('')}</div>${ohr.length&&!favAll&&rest.length?'<div class="acts" style="margin:6px 0 0"><button class="btn" id="favMore">Alle gelesenen Bücher zeigen</button></div>':''}`}
+$('#favCard').addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){e.stopPropagation();S.settings.favY={...(S.settings.favY||{}),[Y]:f.dataset.fav};favAll=false;putSettings();render();toast('Dein Eselsöhrchen '+Y+' ist gewählt.');return}
+  if(e.target.closest('#favMore')){favAll=true;render();return}
+  if(e.target.closest('#favRe')){const o={...(S.settings.favY||{})};delete o[Y];S.settings.favY=o;putSettings();render()}});
+function shelfView(s,goal,n){
+  $('#yshelf').hidden=rmode!=='jahr';$('#rlist').hidden=rmode==='jahr';if(rmode!=='jahr')return;
+  const now=new Date(),cy=now.getFullYear(),last=Y<cy?11:Y>cy?0:now.getMonth();
+  const msg=goal&&n>goal?`Glückwunsch! Ziel ${Y} um ${n-goal} ${n-goal===1?'Buch':'Bücher'} übertroffen.`:goal&&n>=goal?`Glückwunsch! Du hast dein Jahresziel ${Y} erreicht.`:Y>cy?'Ein neues Regal wartet auf dich. Das erste Buch kommt bestimmt bald.':goal?`Noch ${goal-n} ${goal-n===1?'Buch':'Bücher'} bis zum Ziel.`:'';
+  let h=`<div class="case">`;
+  const btn=`<div class="acts" style="margin:0 0 14px"><button class="btn p" id="shot">Regal als Bild speichern</button></div>`;h=h.replace('<div class="case">',btn+'<div class="case">');
+  for(let i=0;i<=last;i++){const bs=s.pm[i].g.slice().sort((a,b)=>a.end<b.end?-1:1);
+    const sp=bs.map(spine).join(''),d=deco(i);
+    h+=`<div class="mlab"><b>${MONL[i]}</b><span>${bs.length?bs.length+(bs.length===1?' Buch':' Bücher'):''}</span></div><div class="shelf">${i%2?sp+d:d+sp}${bs.length?'':'<div class="slot pause">Lesepause</div>'}</div>`}
+  $('#yshelf').innerHTML=h+'</div><p class="note">Jedes beendete Buch bekommt einen Platz im Monat, in dem du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.</p>'}
+$('#addBtn').onclick=()=>editBook(null);
+
+/* ---------- settings ---------- */
+const CK=[['bg','Hintergrund','#1d2822'],['card','Karten','#27352d'],['acc','Akzent','#e0ad5e'],['sec','Zweitfarbe','#9cc3b4'],['wood','Holz','#6b4430'],['chair','Sessel','#8a3f36']];
+const PALS=[['auto-hell','Mit der Jahreszeit · hell','#f5f0e6','#eef5f4','#f3ebdf','#eef1f4'],['auto-dunkel','Mit der Jahreszeit · dunkel','#2a1a1f','#251c2b','#23211b','#1d2822'],['l-fruehling','Frühlingsmorgen','#f5f0e6','#d9738f','#c95c79','#6f9a5a'],['l-sommer','Sommertag','#eef5f4','#3f8fa6','#e09a2a','#c49a6c'],['l-herbst','Herbstlicht','#f3ebdf','#a64b2a','#c0602f','#7d8a3a'],['l-winter','Wintermorgen','#eef1f4','#4a6b8c','#5b84ad','#b5535a'],['bibliothek','Bibliothek','#1d2822','#6b4430','#e0ad5e','#9cc3b4'],['bordeaux','Bordeaux','#2a1a1f','#7a5236','#ecc27a','#e79a9a'],['pflaume','Pflaume','#251c2b','#5e4636','#f0a08e','#b9c98f'],['huette','Waldhütte','#23211b','#6d5236','#a9c98f','#e7b779'],['eigen','Eigene Farben']];
+function setUI(){const st=S.settings;$('#s-name').value=st.name||'';$('#s-goal').value=st.goal||'';
+  {const se=PSEAS[seasonOf(new Date())]||'winter';$('#s-palnote').textContent=st.pal==='auto-hell'||st.pal==='auto-dunkel'?tl('Wechselt mit der Jahreszeit. Hell: Frühlingsmorgen, Sommertag, Herbstlicht, Wintermorgen. Dunkel: Bordeaux (Frühling), Pflaume (Sommer), Waldhütte (Herbst), Bibliothek (Winter). Gerade: ','Changes with the season. Light: Spring morning, Summer day, Autumn light, Winter morning. Dark: Bordeaux (spring), Plum (summer), Forest cabin (autumn), Library (winter). Now: ')+tr((PALS.find(p=>p[0]===palOf())||['',''])[1])+'.':''}
+  $('#s-pal').innerHTML=PALS.map(p=>`<button class="pal" data-p="${p[0]}" aria-pressed="${st.pal===p[0]}"><div class="sw">${(p[0]==='eigen'?CK.map(k=>(st.custom||{})[k[0]]||k[2]):p.slice(2)).map(c=>`<i style="background:${c}"></i>`).join('')}</div>${p[1]}</button>`).join('');
+  $('#s-motif').innerHTML=[['auto','Nach Kalender']].concat(Object.entries(SEASONS)).map(([k,l])=>`<button class="chip" data-m="${k}" aria-pressed="${motifOf()===k}">${l}</button>`).join('');$('#s-motifnote').textContent=motifOf()==='auto'?'Gerade zu sehen: '+SEASONS[seasonOf(new Date())]+'.':'';setSeg('#s-pet','t',petOf());setSeg('#s-demo','d',st.demo);$('#s-custom').hidden=st.pal!=='eigen';const cu=st.custom||{};$('#s-cols').innerHTML=CK.map(k=>`<label>${k[1]}<input type="color" id="c-${k[0]}" value="${esc(cu[k[0]]||k[2])}"></label>`).join('');$('#s-take').hidden=Object.keys(DEMO).every(k=>S.books[k]);showWhere()}
+function aboutUI(){$('#about').innerHTML=`<h3>Über Eselsohr</h3><p class="ver">Version ${esc(APP.version)} · ${esc(APP.date)}</p><p>Mit Liebe gemacht von ${esc(APP.maker)}, mit Hilfe von Claude.</p><p>Eselsohr hat keine Werbung und kein Tracking. Deine Bücher gehören dir. Bei der Buchsuche geht nur dein Suchbegriff oder das Foto an die Suche hinaus.</p><p>Cover stammen aus deinen eigenen Fotos oder von Open Library. Die Zitate sind gemeinfrei.</p><details class="news"><summary>Was ist neu</summary>${CHANGES.map(c=>`<div><b>Version ${c[0]}</b> <span>${c[1]}</span><ul>${(EN?c[3]:c[2]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details><p>${tl('Feedback, Ideen oder einen Fehler gefunden? Schreib an','Feedback, ideas or found a problem? Write to')} <a href="mailto:${APP.mail}" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">${APP.mail}</a>.</p><div class="acts"><a class="btn p" id="s-mail" target="_blank" rel="noopener" href="${mailHref()}" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">E-Mail schreiben</a><button class="btn" id="s-bug">Fehlerbericht teilen</button></div><textarea class="in" id="bugTxt" hidden readonly style="margin-top:10px;height:150px"></textarea>`}
+function mailHref(){return'mailto:'+APP.mail+'?subject='+encodeURIComponent(tl('Feedback zu Eselsohr','Feedback on Eselsohr'))+'&body='+encodeURIComponent(tl('Hallo Eselsohr-Team,\n\n…\n\n––','Hello Eselsohr team,\n\n…\n\n––')+bugText().split('––')[1])}
+function bugText(){if(EN)return`Problem in Eselsohr\n\nWhat happened?\n…\n\nWhat did you do before?\n…\n\n––\nVersion ${APP.version} (${APP.build})\nDevice: ${navigator.userAgent}\nScreen: ${screen.width}×${screen.height}\nSaved: ${cloud&&!localOnly?'private space':'on this device'}`;return`Fehler in Eselsohr\n\nWas ist passiert?\n…\n\nWas hast du davor gemacht?\n…\n\n––\nVersion ${APP.version} (${APP.build})\nGerät: ${navigator.userAgent}\nBildschirm: ${screen.width}×${screen.height}\nGespeichert: ${cloud&&!localOnly?'privater Bereich':'auf dem Gerät'}`}
+document.addEventListener('click',async e=>{if(!e.target.closest('#s-bug'))return;const t=bugText();
+  try{if(navigator.share){await navigator.share({title:tl('Fehler in Eselsohr','Problem in Eselsohr'),text:t});return}}catch(err){if(err&&err.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);toast('Text kopiert. Füg ihn in eine E-Mail an '+APP.mail+' ein.');return}catch(_){}
+  const ta=$('#bugTxt');ta.hidden=false;ta.value=t;ta.focus();ta.select();toast('Kopier den Text und schick ihn an '+APP.mail+'.')});
+$('#openSet').onclick=()=>{setUI();aboutUI();setSeg('#s-lang','l',LANG);open('sets')};
+$('#s-lang').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.l===LANG)return;try{localStorage.setItem('readid.lang',b.dataset.l)}catch(_){}S.settings.lang=b.dataset.l;putSettings();setTimeout(()=>location.reload(),900)};
+const upd=(k,v)=>{S.settings[k]=v;putSettings();render();setUI()};
+$('#s-pal').onclick=e=>{const b=e.target.closest('.pal');b&&upd('pal',b.dataset.p)};
+$('#s-motif').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');b&&upd('motif',b.dataset.m)};
+$('#s-pet').onclick=e=>{const b=e.target.closest('button');b&&upd('pet',b.dataset.t)};
+$('#s-demo').onclick=e=>{const b=e.target.closest('button');b&&upd('demo',+b.dataset.d)};
+$('#s-take').onclick=async()=>{const L=Object.values(DEMO).filter(b=>!S.books[b.id]);S.settings.demo=0;putSettings();for(const b of L){const c={...b,created:Date.now(),updated:Date.now()};delete c.demo;await putBook(c)}render();setUI();toast(L.length?L.length+' Bücher übernommen. Viel Spaß beim Bewerten!':'Die Liste ist schon übernommen.')};
+$('#s-cols').addEventListener('change',e=>{const k=e.target.id.slice(2);S.settings.custom={...(S.settings.custom||{}),[k]:e.target.value};putSettings();applyPal()});
+$('#s-hex').onchange=e=>{const hs=(e.target.value.match(/#?[0-9a-f]{6}\b/gi)||[]).map(h=>'#'+h.replace('#','').toLowerCase());if(!hs.length){toast('Keine Hex-Codes gefunden.');return}const c={...(S.settings.custom||{})};hs.slice(0,6).forEach((h,i)=>c[CK[i][0]]=h);S.settings.custom=c;e.target.value='';putSettings();applyPal();setUI();toast(Math.min(6,hs.length)+' Farben übernommen.')};
+$('#s-name').onchange=e=>upd('name',e.target.value.trim().slice(0,40));
+$('#s-goal').onchange=e=>upd('goal',Math.max(1,+e.target.value.replace(/\D/g,'')||24));
+$('#s-save').onclick=()=>close($('#sets'));
+$('#s-copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({readid:1,books:Object.values(S.books),settings:S.settings}));toast('Sicherung kopiert. Füge sie z. B. in eine Notiz ein.')}catch(_){$('#s-txt').hidden=false;$('#s-txt').value=JSON.stringify({readid:1,books:Object.values(S.books),settings:S.settings});$('#s-txt').select();toast('Text markiert: bitte selbst kopieren.')}};
+$('#s-imp').onclick=()=>{$('#s-txt').hidden=false;$('#s-txt').value='';$('#s-impact').hidden=false;$('#s-txt').focus()};
+$('#s-impgo').onclick=async()=>{try{const o=JSON.parse($('#s-txt').value);if(!Array.isArray(o.books))throw 0;let n=0;for(const b of o.books){if(b&&b.id&&b.title&&!b.demo){await putBook({...b});n++}}if(o.settings){Object.assign(S.settings,o.settings);putSettings()}render();setUI();$('#s-txt').hidden=true;$('#s-impact').hidden=true;toast(n+' Bücher importiert.')}catch(_){toast('Das sieht nicht nach einer Eselsohr-Sicherung aus.')}};
+
+/* ---------- boot ---------- */
+if(!window.claude){const r=$('#scanBtn')?.closest('.row');if(r)r.hidden=true}
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+route();render();
+(async()=>{
+  if(!window.claude?.use)return;
+  try{
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const id=u&&await u.id();if(!d||!id)return;
+    db=d;col=db.collection('data/users/'+id);cloud=true;showWhere();
+    const tm=setTimeout(()=>{$('#status').hidden=false;$('#status').textContent='Deine Bücher werden noch geladen …'},10000);
+    let first=true;
+    col.onSnapshot(snap=>{
+      if(snap.metadata.fromCache&&first&&snap.empty)return;
+      const books={};let set=null;
+      snap.docs.forEach(x=>{if(x.id==='_settings')set=x.data();else books[x.id]={...x.data(),id:x.id}});
+      if(!snap.metadata.fromCache){clearTimeout(tm);$('#status').hidden=true;
+        if(first){first=false;
+          /* move books kept only on this device into the private cloud store, once */
+          const localOnlyBooks=Object.values(S.books).filter(b=>!books[b.id]);
+          localOnlyBooks.forEach(b=>{books[b.id]=b;if(!PEND[b.id])mark(b.id,'set')});
+          if(!set&&!localOnly)col.doc('_settings').set({...S.settings}).catch(cloudFail);
+        }}
+      /* never let an older copy from the store overwrite a newer change made on this device */
+      for(const id of Object.keys(PEND)){if(PEND[id].startsWith('del'))delete books[id];else if(S.books[id])books[id]=S.books[id]}
+      for(const id in books){const l=S.books[id];if(l&&(l.updated||0)>(books[id].updated||0)){books[id]=l;if(!PEND[id])mark(id,'set')}}
+      S.books=books;if(set&&(set._u||0)>=(S.settings._u||0))Object.assign(S.settings,set);else if(set&&!snap.metadata.fromCache&&ready)putSettings();saveLocal();render();
+      if(set&&set.lang&&set.lang!==LANG){let has=null;try{has=localStorage.getItem('readid.lang')}catch(_){}let tried=null;try{tried=sessionStorage.getItem('readid.langtry')}catch(_){}
+        if(!has&&!tried){try{localStorage.setItem('readid.lang',set.lang);sessionStorage.setItem('readid.langtry','1')}catch(_){}location.reload()}}
+      if(!snap.metadata.fromCache&&!ready){ready=true;flush()}
+    },e=>{clearTimeout(tm);$('#status').hidden=true;cloudFail(e);if(!localOnly){localOnly=true;showWhere()}});
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
