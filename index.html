@@ -355,7 +355,9 @@ textarea.in{height:110px;padding:10px 12px;resize:vertical}
   <div hidden>  <label>Deine Liste 2026</label><div class="seg" id="s-demo"><button data-d="1">Anzeigen</button><button data-d="0">Ausblenden</button></div><div class="acts" style="margin-top:8px"><button class="btn" id="s-take">In meine Bücher übernehmen</button></div><p class="note">Danach kannst du jedes Buch bearbeiten, bewerten und Gedanken ergänzen.</p></div>
   <label>Sicherung</label>
   <p class="note" id="s-where"></p>
-  <div class="acts" style="margin-top:8px"><button class="btn" id="s-copy">Daten kopieren</button><button class="btn" id="s-imp">Daten einfügen</button></div>
+  <div class="acts" style="margin-top:8px"><button class="btn p" id="s-bk">Sicherung speichern</button><label class="btn" for="s-bkf" style="display:inline-flex;align-items:center;justify-content:center;margin:0;color:var(--ink)">Sicherung laden</label><input type="file" id="s-bkf" hidden></div>
+  <p class="note" id="s-bknote" style="margin-top:6px">Die Sicherung ist eine Datei mit all deinen Büchern, Covern und Einstellungen. Leg sie z. B. in iCloud, Google Drive oder schick sie dir per Mail. Auf einem neuen Handy lädst du sie mit „Sicherung laden“.</p>
+  <div class="acts" style="margin-top:4px"><button class="btn" id="s-copy">Als Text kopieren</button><button class="btn" id="s-imp">Text einfügen</button></div>
   <textarea class="in" id="s-txt" hidden placeholder="Kopierte Daten hier einfügen"></textarea>
   <div class="acts" id="s-impact" hidden><button class="btn p" id="s-impgo">Importieren</button></div>
   <div class="about" id="about"></div>
@@ -411,7 +413,7 @@ const DICT={
 'Bild der Leseecke':'Reading nook scene','Wer sitzt im Sessel?':'Who sits in the armchair?','Katze':'Cat','Hund':'Dog','Chamäleon':'Chameleon','Niemand':'Nobody',
 'Deine Liste 2026':'Your 2026 list','Anzeigen':'Show','Ausblenden':'Hide','In meine Bücher übernehmen':'Move into my books',
 'Danach kannst du jedes Buch bearbeiten, bewerten und Gedanken ergänzen.':'Then you can edit, rate and add thoughts to every book.',
-'Sicherung':'Backup','Daten kopieren':'Copy data','Daten einfügen':'Paste data','Importieren':'Import','Fertig':'Done','Sprache':'Language',
+'Sicherung':'Backup','Daten kopieren':'Copy data','Daten einfügen':'Paste data','Sicherung speichern':'Save backup','Sicherung laden':'Load backup','Als Text kopieren':'Copy as text','Text einfügen':'Paste text','Die Sicherung ist eine Datei mit all deinen Büchern, Covern und Einstellungen. Leg sie z. B. in iCloud, Google Drive oder schick sie dir per Mail. Auf einem neuen Handy lädst du sie mit „Sicherung laden“.':'The backup is a file with all your books, covers and settings. Keep it in iCloud or Google Drive, or email it to yourself. On a new phone, use “Load backup”.','Importieren':'Import','Fertig':'Done','Sprache':'Language',
 'Name der Reihe':'Series name','Anzahl Bände':'Number of volumes','Ab Band':'From volume','Die Bände sind …':'The volumes are …','schon gekauft':'already bought','auf der Wunschliste':'on the wishlist',
 'Titel der Bände (optional, einer pro Zeile)':'Volume titles (optional, one per line)','Bandtitel von Claude vorschlagen':'Let Claude suggest volume titles','Bände anlegen':'Add volumes',
 'Dein Lesejahr als Bild':'Your reading year as an image','Beitrag 4:5':'Post 4:5','Story 9:16':'Story 9:16',
@@ -562,7 +564,7 @@ const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov',
 const MONL=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const FMT=EN?{print:'Print',ebook:'E-book',audio:'Audiobook'}:{print:'Print',ebook:'E-Book',audio:'Hörbuch'};
 /* ---------- about: change version and credits here ---------- */
-const APP={build:'dev-1.5',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
+const APP={build:'dev-1.5.1',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
 const CHANGES=[
  ['1.0','Dezember 2026',['Gemütliche Leseecke, die mit den Jahreszeiten wechselt','Jahresregal, Statistik und Auszeichnungen, auch als Bild zum Teilen','Wunschliste, Reihen, Buchsuche und Erkennung per Foto','Helle und dunkle Farben, auf Wunsch passend zur Jahreszeit','Deutsch und Englisch'],['A cozy reading nook that changes with the seasons','Year shelf, stats and awards, also as images to share','Wishlist, series, book search and photo recognition','Light and dark colours, optionally matching the season','German and English']]];
 const LS='readid.v1';
@@ -932,7 +934,7 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
 addEventListener('online',flush);
 let setT;function putSettings(){S.settings._u=Date.now();saveLocal();clearTimeout(setT);setT=setTimeout(async()=>{for(let t=0;t<4&&cloud&&!localOnly;t++){try{await col.doc('_settings').set({...S.settings});break}catch(e){cloudFail(e);if(e?.code==='quota_exceeded'||e?.code==='invalid_argument')break;await wait(800*(t+1))}}},600)}
 function cloudFail(e){if(e&&(e.code==='invalid_argument'||e.code==='not_granted'||e.code==='revoked')){localOnly=true;showWhere()}else if(e&&e.code==='quota_exceeded')toast('Speicher voll: bitte ältere Cover entfernen.')}
-function showWhere(){$('#s-where').textContent=cloud&&!localOnly?'Deine Bücher werden in deinem privaten Bereich gespeichert und erscheinen auf jedem Gerät, auf dem du angemeldet bist. Niemand sonst kann sie sehen.':'Deine Bücher werden auf diesem Gerät gespeichert. Kopiere ab und zu eine Sicherung, damit nichts verloren geht.'}
+function showWhere(){$('#s-where').textContent=cloud&&!localOnly?'Deine Bücher werden in deinem privaten Bereich gespeichert und erscheinen auf jedem Gerät, auf dem du angemeldet bist. Niemand sonst kann sie sehen.':tl('Deine Bücher werden auf diesem Gerät gespeichert. Speichere ab und zu eine Sicherung, damit nichts verloren geht.','Your books are saved on this device. Save a backup now and then so nothing gets lost.')+(S.settings.lastBk?' '+tl('Letzte Sicherung: ','Last backup: ')+fmtD(S.settings.lastBk)+'.':'')}
 
 /* ---------- edit sheet ---------- */
 let cur=null,curCover='';
@@ -1267,7 +1269,15 @@ $('#s-goal').onchange=e=>upd('goal',Math.max(1,+e.target.value.replace(/\D/g,'')
 $('#s-save').onclick=()=>close($('#sets'));
 $('#s-copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({readid:1,books:Object.values(S.books),settings:S.settings}));toast('Sicherung kopiert. Füge sie z. B. in eine Notiz ein.')}catch(_){$('#s-txt').hidden=false;$('#s-txt').value=JSON.stringify({readid:1,books:Object.values(S.books),settings:S.settings});$('#s-txt').select();toast('Text markiert: bitte selbst kopieren.')}};
 $('#s-imp').onclick=()=>{$('#s-txt').hidden=false;$('#s-txt').value='';$('#s-impact').hidden=false;$('#s-txt').focus()};
-$('#s-impgo').onclick=async()=>{try{const o=JSON.parse($('#s-txt').value);if(!Array.isArray(o.books))throw 0;let n=0;for(const b of o.books){if(b&&b.id&&b.title&&!b.demo){await putBook({...b});n++}}if(o.settings){Object.assign(S.settings,o.settings);putSettings()}render();setUI();$('#s-txt').hidden=true;$('#s-impact').hidden=true;toast(n+' Bücher importiert.')}catch(_){toast('Das sieht nicht nach einer Eselsohr-Sicherung aus.')}};
+async function importObj(o){if(!o||!Array.isArray(o.books))throw 0;let n=0;for(const b of o.books){if(b&&b.id&&b.title&&!b.demo){await putBook({...b});n++}}if(o.settings){const st={...o.settings};delete st._u;Object.assign(S.settings,st);putSettings()}render();setUI();return n}
+$('#s-impgo').onclick=async()=>{try{const n=await importObj(JSON.parse($('#s-txt').value));$('#s-txt').hidden=true;$('#s-impact').hidden=true;toast(n+' Bücher importiert.')}catch(_){toast('Das sieht nicht nach einer Eselsohr-Sicherung aus.')}};
+$('#s-bk').onclick=async()=>{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const name='Eselsohr-Sicherung-'+day+'.json',txt=JSON.stringify({readid:1,app:'Eselsohr',saved:d.toISOString(),books:Object.values(S.books),settings:S.settings});
+  const blob=new Blob([txt],{type:'application/json'});const done=()=>{S.settings.lastBk=day;putSettings();showWhere();toast(tl('Sicherung gespeichert.','Backup saved.'))};
+  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});done();return}}catch(e){if(e&&e.name==='AbortError')return}
+  const dl=await window.claude?.use?.('downloads');if(dl){try{await dl.save({filename:name,data:blob});done()}catch(e){if(e&&e.code!=='declined')toast(tl('Speichern hat nicht geklappt. Nimm „Als Text kopieren“.','Saving did not work. Use “Copy as text”.'))}return}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);done()};
+$('#s-bkf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=await importObj(JSON.parse(await f.text()));toast(tl((n===1?'1 Buch':n+' Bücher')+' aus der Sicherung geladen.',n+(n===1?' book':' books')+' restored from the backup.'))}catch(_){toast('Das sieht nicht nach einer Eselsohr-Sicherung aus.')}};
 
 /* ---------- boot ---------- */
 if(!window.claude){$('#scanBtn').hidden=true;$('#scanNote').textContent='Scanne den Strichcode (ISBN) auf der Rückseite.';if(!canScan())$('#scanBtn').closest('.row').hidden=true}
