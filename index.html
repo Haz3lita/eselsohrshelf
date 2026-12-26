@@ -405,7 +405,7 @@ const DICT={
 'Fotografiere das Cover oder die Rückseite mit ISBN.':'Take a photo of the cover or the back with the ISBN.',
 'Dieses Buch stammt aus deiner Liste 2026. Sobald du speicherst, wandert es mit deinen Änderungen in deine eigenen Bücher.':'This book comes from your 2026 list. When you save, it moves into your own books with your changes.',
 'Titel':'Title','Autor:in':'Author','Erscheinungsjahr':'Year published','Seiten':'Pages','Reihe (optional)':'Series (optional)','Band':'Volume','Wunschliste':'Wishlist',
-'Wo steht das Buch?':'Where is this book?','ISBN scannen':'Scan ISBN','Abbrechen':'Cancel','Halte den Strichcode auf der Rückseite in den Rahmen.':'Hold the barcode on the back inside the frame.','Die Kamera ist nicht erlaubt. Erlaube sie in den Einstellungen deines Handys für den Browser und versuch es noch einmal.':'The camera is not allowed. Allow it for your browser in your phone settings and try again.','Die Kamera ließ sich nicht starten. Gib die ISBN einfach von Hand ein.':'The camera could not start. Just type in the ISBN.','Scanne den Strichcode (ISBN) auf der Rückseite.':'Scan the barcode (ISBN) on the back.','SuB heißt „Stapel ungelesener Bücher“: alles, was du schon hast, aber noch nicht angefangen hast.':'TBR means “to be read”: everything you already own but haven’t started yet.','SuB = Stapel ungelesener Bücher: Du hast es, aber noch nicht angefangen.':'TBR = to be read: you own it but haven’t started it yet.','Format':'Format','Hörbuch':'Audiobook','Cover':'Cover','Foto wählen':'Choose photo','Entfernen':'Remove',
+'Wo steht das Buch?':'Where is this book?','Nach Monaten':'By month','Fortlaufend':'Continuous','Hier ist Platz für dein erstes Buch.':'Here is room for your first book.','Jedes beendete Buch reiht sich ins Regal ein, in der Reihenfolge, in der du es ausgelesen hast.':'Every finished book joins the shelf in the order you finished it.','ISBN scannen':'Scan ISBN','Abbrechen':'Cancel','Halte den Strichcode auf der Rückseite in den Rahmen.':'Hold the barcode on the back inside the frame.','Die Kamera ist nicht erlaubt. Erlaube sie in den Einstellungen deines Handys für den Browser und versuch es noch einmal.':'The camera is not allowed. Allow it for your browser in your phone settings and try again.','Die Kamera ließ sich nicht starten. Gib die ISBN einfach von Hand ein.':'The camera could not start. Just type in the ISBN.','Scanne den Strichcode (ISBN) auf der Rückseite.':'Scan the barcode (ISBN) on the back.','SuB heißt „Stapel ungelesener Bücher“: alles, was du schon hast, aber noch nicht angefangen hast.':'TBR means “to be read”: everything you already own but haven’t started yet.','SuB = Stapel ungelesener Bücher: Du hast es, aber noch nicht angefangen.':'TBR = to be read: you own it but haven’t started it yet.','Format':'Format','Hörbuch':'Audiobook','Cover':'Cover','Foto wählen':'Choose photo','Entfernen':'Remove',
 'Ein Foto vom Buch oder ein Screenshot reicht.':'A photo of the book or a screenshot is enough.','Gekauft am':'Bought on','Preis (€, optional)':'Price (€, optional)',
 'Angefangen':'Started','Beendet':'Finished','Bewertung':'Rating','Gedanken zum Buch':'Thoughts on the book','Löschen':'Delete','Speichern':'Save','Einstellungen':'Settings',
 'Dein Name':'Your name','Jahresziel (Bücher)':'Yearly goal (books)','Farbpalette':'Colour palette',
@@ -564,7 +564,7 @@ const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov',
 const MONL=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const FMT=EN?{print:'Print',ebook:'E-book',audio:'Audiobook'}:{print:'Print',ebook:'E-Book',audio:'Hörbuch'};
 /* ---------- about: change version and credits here ---------- */
-const APP={build:'dev-1.5.1',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
+const APP={build:'dev-1.6',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
 const CHANGES=[
  ['1.0','Dezember 2026',['Gemütliche Leseecke, die mit den Jahreszeiten wechselt','Jahresregal, Statistik und Auszeichnungen, auch als Bild zum Teilen','Wunschliste, Reihen, Buchsuche und Erkennung per Foto','Helle und dunkle Farben, auf Wunsch passend zur Jahreszeit','Deutsch und Englisch'],['A cozy reading nook that changes with the seasons','Year shelf, stats and awards, also as images to share','Wishlist, series, book search and photo recognition','Light and dark colours, optionally matching the season','German and English']]];
 const LS='readid.v1';
@@ -1079,6 +1079,22 @@ async function shelfImage(fmt=shotFmt){
    const tw=bw+28+mw,pw=tw+64,ph=story?96:80,px=(W-pw)/2;y+=6;x.fillStyle=V('--card');x.beginPath();x.roundRect?x.roundRect(px,y,pw,ph,ph/2):x.rect(px,y,pw,ph);x.fill();
    x.textAlign='left';x.fillStyle=acc;x.font=`700 ${story?64:52}px Fraunces, serif`;x.textBaseline='middle';x.fillText(big,px+32,y+ph/2+3);
    x.fillStyle=V('--ink');x.font=`700 ${story?32:27}px Nunito, sans-serif`;x.fillText(tr(msg),px+32+bw+28,y+ph/2+2);x.textBaseline='alphabetic';y+=ph+(story?44:26)}
+  if(shelfMode()==='fort'){const foot=story?150:62,FR=22,cx0=P,cw=W-2*P,ch=H-y-foot;
+    const bs=s.pm.flatMap(m=>m.g).sort((a,b)=>a.end<b.end?-1:1),gap=6,BOARD=14;
+    const items=bs.map(b=>{const pg=+b.pages||300;return{b,h:Math.round(Math.min(168,Math.max(118,110+pg/12)))*2,w:Math.round(Math.min(48,Math.max(30,26+pg/50)))*2}});
+    const seq=[];items.forEach((it,k)=>{seq.push(it);if(k%7===6&&k<items.length-1)seq.push({deco:MDECO[(k/7|0)%12],w:128,h:184})});seq.unshift({deco:MDECO[new Date().getMonth()],w:128,h:184});
+    const avW=cw-2*FR-24;let best=null;
+    for(let rows=1;rows<=9;rows++){const rh=(ch-2*FR-rows*BOARD)/rows,f=Math.min(rh/360,story?1.05:.9);const L=[[]];let cur=0;
+      for(const it of seq){const w=(it.w+gap)*f;if(cur+w-gap*f>avW&&L[L.length-1].length){L.push([]);cur=0}L[L.length-1].push(it);cur+=w}
+      if(L.length<=rows){best={rows,f,L,rh};break}}
+    if(!best){const rows=9,rh=(ch-2*FR-rows*BOARD)/rows;best={rows,f:rh/360,L:[seq],rh}}
+    best.rows=Math.max(1,best.L.length);const caseH=2*FR+best.rows*(best.rh+BOARD)-4;y+=Math.max(0,(ch-caseH)/2);
+    x.fillStyle=V('--wood2');x.beginPath();x.roundRect?x.roundRect(cx0,y,cw,caseH,14):x.rect(cx0,y,cw,caseH);x.fill();
+    for(let r=0;r<best.rows;r++){const by=y+FR+r*(best.rh+BOARD),bx=cx0+FR;x.fillStyle=V('--bg2');x.fillRect(bx,by,cw-2*FR,best.rh);x.fillStyle='rgba(0,0,0,.22)';x.fillRect(bx,by,cw-2*FR,8);x.fillStyle=V('--wood');x.fillRect(bx-4,by+best.rh,cw-2*FR+8,BOARD);
+      const line=best.L[r]||[];x.save();x.translate(bx+12,by+best.rh);x.scale(best.f,best.f);let sx=0;
+      line.forEach(it=>{if(it.deco){imgs[it.deco]&&x.drawImage(imgs[it.deco],sx,-it.h,it.w,it.h)}else spineC(x,it,sx,0);sx+=it.w+gap});x.restore()}
+    x.textAlign='center';x.fillStyle=V('--mute');x.font=`600 ${story?28:22}px Nunito, sans-serif`;x.fillText(tr('Eselsohr · meine Leseecke'),W/2,H-foot/2+(story?-10:8));
+    return new Promise(r=>c.toBlob(r,'image/png'))}
   /* bookcase: 3 x 4 grid of months */
   const foot=story?150:62,FR=20,cx0=P,cw=W-2*P,ch=H-y-foot,COLS=3,ROWS=4,DIV=14,BOARD=14;
   x.fillStyle=V('--wood2');x.beginPath();x.roundRect?x.roundRect(cx0,y,cw,ch,14):x.rect(cx0,y,cw,ch);x.fill();
@@ -1234,11 +1250,18 @@ function shelfView(s,goal,n){
   const msg=goal&&n>goal?`Glückwunsch! Ziel ${Y} um ${n-goal} ${n-goal===1?'Buch':'Bücher'} übertroffen.`:goal&&n>=goal?`Glückwunsch! Du hast dein Jahresziel ${Y} erreicht.`:Y>cy?'Ein neues Regal wartet auf dich. Das erste Buch kommt bestimmt bald.':goal?`Noch ${goal-n} ${goal-n===1?'Buch':'Bücher'} bis zum Ziel.`:'';
   let h=`<div class="case">`;
   const btn=`<div class="acts" style="margin:0 0 14px"><button class="btn p" id="shot">Regal als Bild speichern</button></div>`;h=h.replace('<div class="case">',btn+'<div class="case">');
-  for(let i=0;i<=last;i++){const bs=s.pm[i].g.slice().sort((a,b)=>a.end<b.end?-1:1);
+  const fort=shelfMode()==='fort';
+  h=`<div class="seg" id="svw" style="margin:0 0 12px"><button data-v="monate" aria-pressed="${!fort}">Nach Monaten</button><button data-v="fort" aria-pressed="${fort}">Fortlaufend</button></div>`+h;
+  if(fort){const bs=s.pm.flatMap(m=>m.g).sort((a,b)=>a.end<b.end?-1:1);let row='';
+    bs.forEach((b,k)=>{row+=spine(b);if(k%7===6&&k<bs.length-1)row+=deco((k/7|0)%12)});
+    h+=`<div class="mlab"><b>${Y}</b><span>${bs.length?bs.length+(bs.length===1?' Buch':' Bücher'):''}</span></div><div class="shelf">${bs.length?deco(now.getMonth())+row:deco(now.getMonth())+'<div class="slot pause">Hier ist Platz für dein erstes Buch.</div>'}</div>`}
+  else for(let i=0;i<=last;i++){const bs=s.pm[i].g.slice().sort((a,b)=>a.end<b.end?-1:1);
     const sp=bs.map(spine).join(''),d=deco(i);
     h+=`<div class="mlab"><b>${MONL[i]}</b><span>${bs.length?bs.length+(bs.length===1?' Buch':' Bücher'):''}</span></div><div class="shelf">${i%2?sp+d:d+sp}${bs.length?'':'<div class="slot pause">Lesepause</div>'}</div>`}
-  $('#yshelf').innerHTML=h+'</div><p class="note">Jedes beendete Buch bekommt einen Platz im Monat, in dem du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.</p>'}
+  $('#yshelf').innerHTML=h+'</div><p class="note">'+(fort?tl('Jedes beendete Buch reiht sich ins Regal ein, in der Reihenfolge, in der du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.','Every finished book joins the shelf in the order you finished it. Height and width follow the page count, a bookmark ribbon marks 5-star books, and your dog-ear of the year shimmers gold. You choose it in Stats.'):'Jedes beendete Buch bekommt einen Platz im Monat, in dem du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.')+'</p>'}
 $('#addBtn').onclick=()=>editBook(null);
+const shelfMode=()=>S.settings.shelf==='fort'?'fort':'monate';
+document.addEventListener('click',e=>{const b=e.target.closest('#svw button');if(!b)return;S.settings.shelf=b.dataset.v;putSettings();render()});
 
 /* ---------- settings ---------- */
 const CK=[['bg','Hintergrund','#1d2822'],['card','Karten','#27352d'],['acc','Akzent','#e0ad5e'],['sec','Zweitfarbe','#9cc3b4'],['wood','Holz','#6b4430'],['chair','Sessel','#8a3f36']];
