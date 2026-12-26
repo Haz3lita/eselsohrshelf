@@ -565,7 +565,7 @@ const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov',
 const MONL=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const FMT=EN?{print:'Print',ebook:'E-book',audio:'Audiobook'}:{print:'Print',ebook:'E-Book',audio:'Hörbuch'};
 /* ---------- about: change version and credits here ---------- */
-const APP={build:'dev-1.6.1',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
+const APP={build:'dev-1.6.2',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
 const CHANGES=[
  ['1.0','Dezember 2026',['Gemütliche Leseecke, die mit den Jahreszeiten wechselt','Jahresregal, Statistik und Auszeichnungen, auch als Bild zum Teilen','Wunschliste, Reihen, Buchsuche und Erkennung per Foto','Helle und dunkle Farben, auf Wunsch passend zur Jahreszeit','Deutsch und Englisch'],['A cozy reading nook that changes with the seasons','Year shelf, stats and awards, also as images to share','Wishlist, series, book search and photo recognition','Light and dark colours, optionally matching the season','German and English']]];
 const LS='readid.v1';
@@ -1264,10 +1264,10 @@ function shelfView(s,goal,n){
   $('#yshelf').innerHTML=h+'</div><p class="note">'+(fort?tl('Jedes beendete Buch reiht sich ins Regal ein, in der Reihenfolge, in der du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.','Every finished book joins the shelf in the order you finished it. Height and width follow the page count, a bookmark ribbon marks 5-star books, and your dog-ear of the year shimmers gold. You choose it in Stats.'):'Jedes beendete Buch bekommt einen Platz im Monat, in dem du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.')+'</p>'}
 $('#addBtn').onclick=()=>editBook(null);
 let rsT;addEventListener('resize',()=>{if(shelfMode()!=='fort')return;clearTimeout(rsT);rsT=setTimeout(render,200)});
-/* continuous shelf: fewest boards, books spread evenly, decoration on both sides when there is room */
-function fortRows(ws,W,gap,dw){const n=ws.length;if(!n)return[{a:0,b:0,dl:1,dr:1}];
+/* continuous shelf: fewest boards, books spread evenly, one decoration per board, alternating sides (both sides when there is room) */
+function fortRows(ws,W,gap,dw){const n=ws.length;if(!n)return[{a:0,b:0,dl:1,dr:1}];const W0=W;W-=dw+gap;
   for(let r=1;r<=n;r++){const rows=[];let i=0,ok=true;for(let k=0;k<r;k++){const c=Math.floor(n/r)+(k>=r-n%r?1:0),a=i,b=i+c;i=b;const w=ws.slice(a,b).reduce((t,x)=>t+x+gap,0)-gap;if(w>W){ok=false;break}rows.push({a,b,w})}
-    if(ok){const room=rows.every(x=>W-x.w>=2*(dw+gap));rows.forEach(x=>{x.dl=x.dr=room});return rows}}
+    if(ok){rows.forEach((x,k)=>{const both=W0-x.w>=2*(dw+gap);x.dl=both||k%2===0;x.dr=both||k%2===1});return rows}}
   return ws.map((_,k)=>({a:k,b:k+1,dl:0,dr:0}))}
 const spW=b=>{const pg=+b.pages||300;return Math.round(Math.min(48,Math.max(30,26+pg/50)))};
 const shelfMode=()=>S.settings.shelf==='fort'?'fort':'monate';
