@@ -112,6 +112,7 @@ select.yr{height:44px;border-radius:12px;border:1px solid var(--line);background
 .mlab{display:flex;justify-content:space-between;padding:0 14px;font-size:13px;color:var(--mute);font-weight:700}
 .mlab b{font-family:Fraunces,serif;color:var(--ink);font-size:15px}
 .shelf{display:flex;flex-wrap:wrap;row-gap:12px;column-gap:3px;padding:0 10px 12px;margin-bottom:12px;box-shadow:0 8px 10px -6px rgba(0,0,0,.5);background:repeating-linear-gradient(to bottom,transparent 0 172px,var(--wood) 172px 184px)}
+.shelf.ctr{justify-content:center}
 .slot{height:172px;display:flex;align-items:flex-end}
 .sp{position:relative;display:flex;justify-content:center;align-items:flex-start;-webkit-appearance:none;appearance:none;border:0;padding:8px 0 18px;border-radius:4px 4px 1px 1px;color:#f8efe0;font:600 13px/1.15 Fraunces,serif;text-align:start;overflow:hidden;box-shadow:inset -4px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.1)}
 .sp span{display:block;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:mixed;height:100%;max-height:100%;max-width:2.35em;overflow:hidden;overflow-wrap:anywhere}
@@ -564,7 +565,7 @@ const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov',
 const MONL=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const FMT=EN?{print:'Print',ebook:'E-book',audio:'Audiobook'}:{print:'Print',ebook:'E-Book',audio:'Hörbuch'};
 /* ---------- about: change version and credits here ---------- */
-const APP={build:'dev-1.6',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
+const APP={build:'dev-1.6.1',mail:'esel.und.ohr@gmail.com',version:'1.0',date:EN?'December 2026':'Dezember 2026',maker:'Venita'};
 const CHANGES=[
  ['1.0','Dezember 2026',['Gemütliche Leseecke, die mit den Jahreszeiten wechselt','Jahresregal, Statistik und Auszeichnungen, auch als Bild zum Teilen','Wunschliste, Reihen, Buchsuche und Erkennung per Foto','Helle und dunkle Farben, auf Wunsch passend zur Jahreszeit','Deutsch und Englisch'],['A cozy reading nook that changes with the seasons','Year shelf, stats and awards, also as images to share','Wishlist, series, book search and photo recognition','Light and dark colours, optionally matching the season','German and English']]];
 const LS='readid.v1';
@@ -1082,16 +1083,15 @@ async function shelfImage(fmt=shotFmt){
   if(shelfMode()==='fort'){const foot=story?150:62,FR=22,cx0=P,cw=W-2*P,ch=H-y-foot;
     const bs=s.pm.flatMap(m=>m.g).sort((a,b)=>a.end<b.end?-1:1),gap=6,BOARD=14;
     const items=bs.map(b=>{const pg=+b.pages||300;return{b,h:Math.round(Math.min(168,Math.max(118,110+pg/12)))*2,w:Math.round(Math.min(48,Math.max(30,26+pg/50)))*2}});
-    const seq=[];items.forEach((it,k)=>{seq.push(it);if(k%7===6&&k<items.length-1)seq.push({deco:MDECO[(k/7|0)%12],w:128,h:184})});seq.unshift({deco:MDECO[new Date().getMonth()],w:128,h:184});
-    const avW=cw-2*FR-24;let best=null;
-    for(let rows=1;rows<=9;rows++){const rh=(ch-2*FR-rows*BOARD)/rows,f=Math.min(rh/360,story?1.05:.9);const L=[[]];let cur=0;
-      for(const it of seq){const w=(it.w+gap)*f;if(cur+w-gap*f>avW&&L[L.length-1].length){L.push([]);cur=0}L[L.length-1].push(it);cur+=w}
-      if(L.length<=rows){best={rows,f,L,rh};break}}
-    if(!best){const rows=9,rh=(ch-2*FR-rows*BOARD)/rows;best={rows,f:rh/360,L:[seq],rh}}
-    best.rows=Math.max(1,best.L.length);const caseH=2*FR+best.rows*(best.rh+BOARD)-4;y+=Math.max(0,(ch-caseH)/2);
+    const avW=cw-2*FR-24,mo=new Date().getMonth();let best=null;
+    const mk=(rows,f,rh)=>({rows,f,rh,L:rows.map((r,k)=>[...(r.dl?[{deco:MDECO[(mo+2*k)%12],w:128,h:184}]:[]),...items.slice(r.a,r.b),...(r.dr?[{deco:MDECO[(mo+2*k+6)%12],w:128,h:184}]:[])])});
+    for(let R=1;R<=9;R++){let rh=(ch-2*FR-R*BOARD)/R;const f=Math.min(rh/360,story?1.3:1.15);rh=Math.min(rh,372*f);const rows=fortRows(items.map(i=>i.w),avW/f,gap,128);
+      if(rows.length<=R){best=mk(rows,f,rh);break}}
+    if(!best){const R=9,rh=(ch-2*FR-R*BOARD)/R,f=rh/360;best=mk(fortRows(items.map(i=>i.w),avW/f,gap,128),f,rh)}
+    best.rows=Math.max(1,best.L.length);if(!items.length){best.L=[[{deco:MDECO[mo],w:128,h:184}]]}const caseH=2*FR+best.rows*(best.rh+BOARD)-4;y+=Math.max(0,(ch-caseH)/2);
     x.fillStyle=V('--wood2');x.beginPath();x.roundRect?x.roundRect(cx0,y,cw,caseH,14):x.rect(cx0,y,cw,caseH);x.fill();
     for(let r=0;r<best.rows;r++){const by=y+FR+r*(best.rh+BOARD),bx=cx0+FR;x.fillStyle=V('--bg2');x.fillRect(bx,by,cw-2*FR,best.rh);x.fillStyle='rgba(0,0,0,.22)';x.fillRect(bx,by,cw-2*FR,8);x.fillStyle=V('--wood');x.fillRect(bx-4,by+best.rh,cw-2*FR+8,BOARD);
-      const line=best.L[r]||[];x.save();x.translate(bx+12,by+best.rh);x.scale(best.f,best.f);let sx=0;
+      const line=best.L[r]||[],lw=(line.reduce((t,it)=>t+it.w+gap,0)-gap)*best.f;x.save();x.translate(bx+Math.max(12,(cw-2*FR-lw)/2),by+best.rh);x.scale(best.f,best.f);let sx=0;
       line.forEach(it=>{if(it.deco){imgs[it.deco]&&x.drawImage(imgs[it.deco],sx,-it.h,it.w,it.h)}else spineC(x,it,sx,0);sx+=it.w+gap});x.restore()}
     x.textAlign='center';x.fillStyle=V('--mute');x.font=`600 ${story?28:22}px Nunito, sans-serif`;x.fillText(tr('Eselsohr · meine Leseecke'),W/2,H-foot/2+(story?-10:8));
     return new Promise(r=>c.toBlob(r,'image/png'))}
@@ -1252,14 +1252,24 @@ function shelfView(s,goal,n){
   const btn=`<div class="acts" style="margin:0 0 14px"><button class="btn p" id="shot">Regal als Bild speichern</button></div>`;h=h.replace('<div class="case">',btn+'<div class="case">');
   const fort=shelfMode()==='fort';
   h=`<div class="seg" id="svw" style="margin:0 0 12px"><button data-v="monate" aria-pressed="${!fort}">Nach Monaten</button><button data-v="fort" aria-pressed="${fort}">Fortlaufend</button></div>`+h;
-  if(fort){const bs=s.pm.flatMap(m=>m.g).sort((a,b)=>a.end<b.end?-1:1);let row='';
-    bs.forEach((b,k)=>{row+=spine(b);if(k%7===6&&k<bs.length-1)row+=deco((k/7|0)%12)});
-    h+=`<div class="mlab"><b>${Y}</b><span>${bs.length?bs.length+(bs.length===1?' Buch':' Bücher'):''}</span></div><div class="shelf">${bs.length?deco(now.getMonth())+row:deco(now.getMonth())+'<div class="slot pause">Hier ist Platz für dein erstes Buch.</div>'}</div>`}
+  if(fort){const bs=s.pm.flatMap(m=>m.g).sort((a,b)=>a.end<b.end?-1:1);
+    const cw=($('#yshelf').clientWidth||Math.min(innerWidth,600)-32)-44;
+    const rows=fortRows(bs.map(spW),cw,3,64);
+    h+=`<div class="mlab"><b>${Y}</b><span>${bs.length?bs.length+(bs.length===1?' Buch':' Bücher'):''}</span></div>`;
+    rows.forEach((r,k)=>{const m1=(now.getMonth()+2*k)%12,m2=(now.getMonth()+2*k+6)%12;
+      h+=`<div class="shelf ctr">${r.dl?deco(m1):''}${bs.length?bs.slice(r.a,r.b).map(spine).join(''):'<div class="slot pause">Hier ist Platz für dein erstes Buch.</div>'}${r.dr?deco(m2):''}</div>`})}
   else for(let i=0;i<=last;i++){const bs=s.pm[i].g.slice().sort((a,b)=>a.end<b.end?-1:1);
     const sp=bs.map(spine).join(''),d=deco(i);
     h+=`<div class="mlab"><b>${MONL[i]}</b><span>${bs.length?bs.length+(bs.length===1?' Buch':' Bücher'):''}</span></div><div class="shelf">${i%2?sp+d:d+sp}${bs.length?'':'<div class="slot pause">Lesepause</div>'}</div>`}
   $('#yshelf').innerHTML=h+'</div><p class="note">'+(fort?tl('Jedes beendete Buch reiht sich ins Regal ein, in der Reihenfolge, in der du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.','Every finished book joins the shelf in the order you finished it. Height and width follow the page count, a bookmark ribbon marks 5-star books, and your dog-ear of the year shimmers gold. You choose it in Stats.'):'Jedes beendete Buch bekommt einen Platz im Monat, in dem du es ausgelesen hast. Höhe und Breite richten sich nach der Seitenzahl, ein Lesezeichen markiert 5-Sterne-Bücher, und dein Eselsöhrchen des Jahres schimmert golden. Das wählst du in der Statistik.')+'</p>'}
 $('#addBtn').onclick=()=>editBook(null);
+let rsT;addEventListener('resize',()=>{if(shelfMode()!=='fort')return;clearTimeout(rsT);rsT=setTimeout(render,200)});
+/* continuous shelf: fewest boards, books spread evenly, decoration on both sides when there is room */
+function fortRows(ws,W,gap,dw){const n=ws.length;if(!n)return[{a:0,b:0,dl:1,dr:1}];
+  for(let r=1;r<=n;r++){const rows=[];let i=0,ok=true;for(let k=0;k<r;k++){const c=Math.floor(n/r)+(k>=r-n%r?1:0),a=i,b=i+c;i=b;const w=ws.slice(a,b).reduce((t,x)=>t+x+gap,0)-gap;if(w>W){ok=false;break}rows.push({a,b,w})}
+    if(ok){const room=rows.every(x=>W-x.w>=2*(dw+gap));rows.forEach(x=>{x.dl=x.dr=room});return rows}}
+  return ws.map((_,k)=>({a:k,b:k+1,dl:0,dr:0}))}
+const spW=b=>{const pg=+b.pages||300;return Math.round(Math.min(48,Math.max(30,26+pg/50)))};
 const shelfMode=()=>S.settings.shelf==='fort'?'fort':'monate';
 document.addEventListener('click',e=>{const b=e.target.closest('#svw button');if(!b)return;S.settings.shelf=b.dataset.v;putSettings();render()});
 
